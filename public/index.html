@@ -72,6 +72,11 @@ input.f:focus{outline:2px solid var(--green);outline-offset:1px}
 .err{color:var(--warn);font-size:14px;margin-top:6px}
 .hint{color:var(--muted);font-size:14px;margin:10px 0 0;text-align:center}
 textarea.copy{width:100%;min-height:160px;font:inherit;font-size:14px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);margin-top:10px}
+.send{background:var(--soft)}
+.sub{color:var(--muted);text-align:center;font-size:17px;margin:0 0 22px}
+label.up{text-transform:uppercase;letter-spacing:.04em;font-size:14px;color:var(--muted)}
+.okmark{width:56px;height:56px;border-radius:50%;background:var(--green);color:var(--green-ink);display:grid;place-items:center;font-size:30px;font-weight:800;margin:0 auto 14px}
+.btn[disabled]{opacity:.6;cursor:default}
 .note{color:var(--muted);font-size:13px;text-align:center;margin-top:24px}
 </style>
 </head>
@@ -83,12 +88,7 @@ textarea.copy{width:100%;min-height:160px;font:inherit;font-size:14px;padding:12
   <p class="lead">Колесо здоровья показывает, насколько сбалансированы рацион и пищевые привычки, насколько здоров образ жизни, а также насколько согласованно работают основные системы организма — пищеварительная, нервная, эндокринная и опорно-двигательная.</p>
 
   <section id="intro" class="panel">
-    <div style="margin-bottom:18px">
-      <label class="f" for="name">Ваше имя</label>
-      <input class="f" id="name" autocomplete="name" placeholder="Например, Айгерим">
-      <div class="err hidden" id="nameErr">Пожалуйста, напишите имя</div>
-    </div>
-    <p class="axes" style="margin-bottom:20px">12 разделов. Отметьте галочкой всё, что про вас. В конце вы увидите своё колесо и сможете отправить результат.</p>
+    <p class="axes" style="margin-bottom:20px">12 разделов. Отметьте галочкой всё, что про вас. В конце вы увидите своё колесо и сможете отправить заявку.</p>
     <div class="center"><button class="btn primary" id="start">Начать <span aria-hidden="true">→</span></button></div>
   </section>
 
@@ -120,18 +120,24 @@ textarea.copy{width:100%;min-height:160px;font:inherit;font-size:14px;padding:12
       <div class="index-l"><span>0%</span><span>50%</span><span>100%</span></div>
     </section>
 
-    <section class="panel" id="sendBox">
-      <h2 style="margin-bottom:12px">Отправить результат</h2>
-      <label class="f" for="name2">Ваше имя</label>
-      <input class="f" id="name2" autocomplete="name">
-      <div class="err hidden" id="name2Err">Пожалуйста, напишите имя</div>
-      <div style="margin-top:16px"><a class="btn primary wide" id="send" href="#" target="_blank" rel="noopener">Отправить результат <span aria-hidden="true">→</span></a></div>
-      <p class="hint">Откроется ваша почта с готовым письмом — останется нажать «Отправить».</p>
-      <details style="margin-top:14px;color:var(--muted);font-size:15px">
-        <summary style="cursor:pointer;font-weight:600;color:var(--ink)">Почта не открылась?</summary>
-        <p style="margin:8px 0 0">Скопируйте текст ниже и отправьте его на <b id="mailTxt"></b> или в мессенджер.</p>
-        <textarea class="copy" id="copyTxt" readonly></textarea>
-      </details>
+    <section class="panel send" id="sendBox">
+      <div id="sendForm">
+        <h2 style="margin-bottom:12px">Отправьте заявку с опросником</h2>
+        <p class="sub">Пожалуйста, заполните контактные данные — мы свяжемся с Вами, чтобы обсудить результаты теста и дать персональные рекомендации для улучшения здоровья и уровня энергии.</p>
+        <label class="f up" for="name2">Полное имя *</label>
+        <input class="f" id="name2" autocomplete="name" placeholder="Введите Ваше имя">
+        <div class="err hidden" id="name2Err">Пожалуйста, напишите имя</div>
+        <label class="f up" for="phone" style="margin-top:18px">Телефон *</label>
+        <input class="f" id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__">
+        <div class="err hidden" id="phoneErr">Пожалуйста, напишите номер полностью</div>
+        <div style="margin-top:20px"><button class="btn primary wide" id="send"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg><span id="sendTxt">Отправить заявку</span></button></div>
+        <div class="err hidden" id="sendErr" style="text-align:center">Не получилось отправить. Проверьте интернет и попробуйте ещё раз.</div>
+      </div>
+      <div id="sentBox" class="hidden" style="text-align:center">
+        <div class="okmark" aria-hidden="true">✓</div>
+        <h2 style="margin-bottom:10px">Спасибо, заявка отправлена!</h2>
+        <p class="sub" style="margin-bottom:0">Мы свяжемся с Вами по указанному телефону, чтобы обсудить результаты.</p>
+      </div>
     </section>
 
     <section class="panel">
@@ -149,7 +155,7 @@ textarea.copy{width:100%;min-height:160px;font:inherit;font-size:14px;padding:12
 </div>
 
 <script>
-const EMAIL='clinic.nutritionist.aa@gmail.com';
+const FORM_KEY='70269ae7-dbb8-481e-8d21-ff80d6e9bd5a'; // ключ Web3Forms: заявки приходят на почту, привязанную к ключу
 const SECTIONS = [
   {title:'Вода', short:'Вода', items:[
     'Пью минимум 30 мл/кг чистой воды в день',
@@ -273,7 +279,7 @@ const SECTIONS = [
   ]}
 ];
 const KEY='health-wheel:v2';
-const fresh=()=>({step:0, name:'', ans:SECTIONS.map(s=>s.items.map(()=>false)), view:'intro'});
+const fresh=()=>({step:0, name:'', phone:'', sent:false, ans:SECTIONS.map(s=>s.items.map(()=>false)), view:'intro'});
 let state=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY)); if(s&&Array.isArray(s.ans)&&s.ans.length===SECTIONS.length&&s.ans.every((a,i)=>a.length===SECTIONS[i].items.length)) state=s;}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
@@ -286,9 +292,15 @@ const total=()=>SECTIONS.reduce((a,_,i)=>a+score(i),0);
 const CHECK='<svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
 const toTop=el=>{const y=el.getBoundingClientRect().top+scrollY-12; if(scrollY>y) scrollTo({top:y,behavior:'smooth'});};
 
-$('name').value=state.name||'';
-$('name').addEventListener('input',e=>{state.name=e.target.value;save();$('nameErr').classList.add('hidden');});
-$('name2').addEventListener('input',e=>{state.name=e.target.value;save();$('name2Err').classList.add('hidden');updateSend();});
+$('name2').addEventListener('input',e=>{state.name=e.target.value;save();$('name2Err').classList.add('hidden');});
+const phoneDigits=v=>{v=String(v);let d=v.replace(/\D/g,'');if(v.trim().startsWith('+7'))d=d.slice(1);else if(d.length===11&&/^[78]/.test(d))d=d.slice(1);return d.slice(0,10);};
+const fmtPhone=d=>{if(!d)return '';let t='+7 ('+d.slice(0,3);if(d.length>3)t+=') '+d.slice(3,6);if(d.length>6)t+='-'+d.slice(6,8);if(d.length>8)t+='-'+d.slice(8,10);return t;};
+let prevPhone='',plusOnly=false;
+$('phone').addEventListener('input',e=>{const v=e.target.value;let d=phoneDigits(v);
+  if(!v.trim().startsWith('+7')&&v.replace(/\D/g,'')==='8')d='';
+  if(plusOnly&&d==='7')d='';plusOnly=v.trim()==='+';
+  e.target.value=d?fmtPhone(d):(v&&v.length>prevPhone.length?'+7 (':'');
+  prevPhone=e.target.value;state.phone=e.target.value;save();$('phoneErr').classList.add('hidden');});
 
 function show(v){state.view=v;save();['intro','quiz','result'].forEach(x=>$(x).classList.toggle('hidden',x!==v));if(v==='quiz')renderStep();if(v==='result')renderResult();}
 
@@ -344,8 +356,9 @@ function renderResult(){
   $('totalNum').textContent=tt; $('totalMax').textContent=TOTAL_MAX; $('totalPct').textContent=pct+'%';
   $('idxMark').style.left=pct+'%';
   $('name2').value=state.name||'';
-  $('mailTxt').textContent=EMAIL;
-  updateSend();
+  $('phone').value=state.phone||'';prevPhone=$('phone').value;
+  $('sendForm').classList.toggle('hidden',!!state.sent);
+  $('sentBox').classList.toggle('hidden',!state.sent);
   const order=SECTIONS.map((_,i)=>i).sort((a,b)=>score(a)/maxOf(a)-score(b)/maxOf(b));
   $('resList').innerHTML='';
   order.forEach(i=>{
@@ -364,37 +377,45 @@ function renderResult(){
   });
 }
 
+const LEVELS=[[2,'Критический дефицит (0-2)'],[4,'Дефицит (3-4)'],[6,'Средний уровень (5-6)'],[8,'Хороший уровень (7-8)']];
+const level=sc=>(LEVELS.find(([mx])=>sc<=mx)||LEVELS[LEVELS.length-1])[1];
 function reportText(){
-  const nm=(state.name||'').trim();
+  const nm=(state.name||'').trim(), d=phoneDigits(state.phone||'');
   const tt=total(), pct=Math.round(tt/TOTAL_MAX*100);
-  let t=`Колесо здоровья — результат\nИмя: ${nm}\nОбщий результат: ${tt} из ${TOTAL_MAX} (${pct}%)\n\n`;
+  const now=new Date().toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  let t=`Имя: ${nm}\n\nТелефон: ${d?'+7'+d:''}\n\nЦели: (Заявка с результатами теста «Колесо здоровья»)\n\nДата заявки: ${now}\n\nРезультаты теста Колесо здоровья:\n\nОБЩИЙ РЕЗУЛЬТАТ: ${tt}/${TOTAL_MAX} (${pct}%)\n\n`;
   SECTIONS.forEach((s,i)=>{
-    t+=`${s.title}: ${score(i)} из ${maxOf(i)}\n`;
-    const miss=s.items.filter((_,j)=>!state.ans[i][j]);
-    if(miss.length) t+=miss.map(m=>`  — не отмечено: ${m}`).join('\n')+'\n';
-    t+='\n';
+    t+=`${s.title.toUpperCase()}: ${score(i)}/${maxOf(i)} - ${level(score(i))}\n`;
+    t+=s.items.map((m,j)=>`  [${state.ans[i][j]?'+':'-'}] ${m}`).join('\n')+'\n\n';
   });
   return t.trim();
 }
-function updateSend(){
-  const nm=(state.name||'').trim();
-  const body=reportText();
-  $('copyTxt').value=body;
-  const subj=`Колесо здоровья — ${nm||'результат'}`;
-  $('send').href=`mailto:${EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
-}
-$('send').addEventListener('click',e=>{
-  if(!(state.name||'').trim()){e.preventDefault();$('name2Err').classList.remove('hidden');$('name2').focus();}
+$('send').addEventListener('click',async()=>{
+  const nm=(state.name||'').trim(), ph=state.phone||'';
+  let bad=false;
+  if(phoneDigits(ph).length<10){$('phoneErr').classList.remove('hidden');$('phone').focus();bad=true;}
+  if(!nm){$('name2Err').classList.remove('hidden');$('name2').focus();bad=true;}
+  if(bad) return;
+  $('sendErr').classList.add('hidden');
+  $('send').disabled=true;$('sendTxt').textContent='Отправляем…';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({access_key:FORM_KEY,subject:`Заявка «Колесо здоровья» — ${nm}`,from_name:'Колесо здоровья',message:reportText()})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.success) throw new Error(j.message||r.status);
+    state.sent=true;save();
+    $('sendForm').classList.add('hidden');$('sentBox').classList.remove('hidden');
+  }catch(e){$('sendErr').classList.remove('hidden');}
+  finally{$('send').disabled=false;$('sendTxt').textContent='Отправить заявку';}
 });
 
 $('start').onclick=()=>{
-  if(!(state.name||'').trim()){$('nameErr').classList.remove('hidden');$('name').focus();return;}
   state.step=0;show('quiz');toTop($('quiz'));
 };
 $('next').onclick=()=>{if(state.step<SECTIONS.length-1){state.step++;save();renderStep();toTop($('quiz'));}else{show('result');toTop($('result'));}};
 $('back').onclick=()=>{if(state.step>0){state.step--;save();renderStep();toTop($('quiz'));}else show('intro');};
-$('edit').onclick=()=>{state.step=0;show('quiz');toTop($('quiz'));};
-$('restart').onclick=()=>{const nm=state.name;state=fresh();state.name=nm;save();show('intro');scrollTo({top:0,behavior:'smooth'});};
+$('edit').onclick=()=>{state.step=0;state.sent=false;show('quiz');toTop($('quiz'));};
+$('restart').onclick=()=>{const nm=state.name,ph=state.phone;state=fresh();state.name=nm;state.phone=ph;save();show('intro');scrollTo({top:0,behavior:'smooth'});};
 show(state.view||'intro');
 </script>
 
