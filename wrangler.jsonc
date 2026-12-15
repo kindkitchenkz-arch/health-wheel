@@ -1,0 +1,6 @@
+// Cloudflare Workers: a static site (public/index.html), no server code.
+{
+  "name": "healthwheel",
+  "compatibility_date": "2025-11-01",
+  "assets": { "directory": "./public" }
+}
