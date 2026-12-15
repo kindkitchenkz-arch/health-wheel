@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
+  --z1:#dc3545; --z2:#e8601c; --z3:#d9a816; --z4:#7cc61f; --z5:#2ecc5b;
   --bg:#ffffff; --card:#ffffff; --soft:#f5f7f6; --ink:#1b211e; --muted:#6b7570; --line:#e3e7e5;
   --green:#3c6b55; --green-ink:#ffffff; --check:#3c6b55; --fill:rgba(60,107,85,.28); --warn:#b4472e;
 }
@@ -54,16 +55,16 @@ h2{text-align:center;font-size:clamp(24px,6vw,32px);margin:0 0 22px;font-weight:
 .legend span{display:inline-flex;align-items:center;gap:8px}
 .total{text-align:center;color:var(--muted);font-size:clamp(18px,4.5vw,22px);margin:0 0 8px}
 .total b{color:var(--green);font-weight:800}
-.index{position:relative;height:14px;border-radius:8px;background:linear-gradient(90deg,#d9534f,#f0ad4e 40%,#e8d44d 60%,#5cb85c);margin:18px 0 8px}
-.index i{position:absolute;top:-6px;width:4px;height:26px;border-radius:2px;background:var(--ink);transform:translateX(-50%)}
+.index{position:relative;height:40px;border-radius:10px;background:linear-gradient(90deg,var(--z1) 0 30%,var(--z2) 30% 50%,var(--z3) 50% 70%,var(--z4) 70% 90%,var(--z5) 90%);margin:18px 0 8px}
+.index i{position:absolute;top:-4px;width:4px;height:48px;border-radius:2px;background:var(--ink);transform:translateX(-50%)}
 .index-l{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
 .res{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
 .res-h{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:17px}
 .meter{height:8px;background:var(--soft);border-radius:8px;overflow:hidden;margin:10px 0 4px}
 .meter i{display:block;height:100%;border-radius:8px;background:var(--green)}
-.res details{margin-top:8px;color:var(--muted);font-size:15px}
-.res summary{cursor:pointer;font-weight:600;color:var(--ink)}
-.res ul{margin:8px 0 0;padding-left:20px}
+.card details,.res details{margin-top:8px;color:var(--muted);font-size:15px}
+.card summary,.res summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.card ul,.res ul{margin:8px 0 0;padding-left:20px}
 .res li{margin:4px 0}
 .allok{color:var(--muted);font-size:15px;margin-top:6px}
 label.f{display:block;font-weight:600;margin:0 0 6px}
@@ -77,6 +78,18 @@ textarea.copy{width:100%;min-height:160px;font:inherit;font-size:14px;padding:12
 label.up{text-transform:uppercase;letter-spacing:.04em;font-size:14px;color:var(--muted)}
 .okmark{width:56px;height:56px;border-radius:50%;background:var(--green);color:var(--green-ink);display:grid;place-items:center;font-size:30px;font-weight:800;margin:0 auto 14px}
 .btn[disabled]{opacity:.6;cursor:default}
+.zpct{text-align:center;font-size:48px;font-weight:800;margin:18px 0 0;line-height:1.1}
+.zname{text-align:center;font-size:20px;font-weight:700;margin:4px 0 22px}
+.zone{background:var(--soft);border-radius:12px;padding:14px 16px;margin-bottom:12px;border-left:4px solid transparent}
+.zone b{display:flex;align-items:center;gap:10px;font-size:16px}
+.zone b::before{content:"";flex:0 0 12px;height:12px;border-radius:50%;background:var(--c)}
+.zone p{margin:6px 0 0 22px;color:var(--muted);font-size:15px}
+.zone.cur{border-left-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card))}
+.card h3{margin:0 0 12px;font-size:22px;font-weight:800}
+.lvl{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--c)}
+.pill{background:var(--c);color:#fff;border-radius:999px;padding:3px 12px;font-size:15px}
+.card .meter i{background:var(--c)}
+.card .desc{color:var(--muted);font-size:15px;margin:10px 0 0}
 .note{color:var(--muted);font-size:13px;text-align:center;margin-top:24px}
 </style>
 </head>
@@ -117,8 +130,13 @@ label.up{text-transform:uppercase;letter-spacing:.04em;font-size:14px;color:var(
     <section class="panel">
       <h2 style="margin-bottom:6px">Индекс здоровья</h2>
       <div class="index"><i id="idxMark"></i></div>
-      <div class="index-l"><span>0%</span><span>50%</span><span>100%</span></div>
+      <div class="index-l"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+      <div class="zpct" id="zPct"></div>
+      <div class="zname" id="zName"></div>
+      <div id="zones"></div>
     </section>
+
+    <div id="resList"></div>
 
     <section class="panel send" id="sendBox">
       <div id="sendForm">
@@ -140,14 +158,10 @@ label.up{text-transform:uppercase;letter-spacing:.04em;font-size:14px;color:var(
       </div>
     </section>
 
-    <section class="panel">
-      <h2 style="margin-bottom:16px">По разделам</h2>
-      <div id="resList"></div>
-      <div class="nav">
-        <button class="btn" id="edit"><span aria-hidden="true">←</span> Изменить ответы</button>
-        <button class="btn" id="restart">Пройти заново</button>
-      </div>
-    </section>
+    <div style="display:grid;gap:12px">
+      <button class="btn wide" id="edit"><span aria-hidden="true">←</span> Изменить ответы</button>
+      <button class="btn wide" id="restart"><span aria-hidden="true">↻</span> Пройти заново</button>
+    </div>
   </div>
 
   <p class="axes" style="margin-top:20px">Оси колеса: Вода, Белки, Жиры, Углеводы, Клетчатка и пробиотики, Пищевод и желудок, Желчный, Дефекация, Факторы токсической нагрузки, Физическая активность, Стресс, Сон и восстановление</p>
@@ -359,31 +373,48 @@ function renderResult(){
   $('phone').value=state.phone||'';prevPhone=$('phone').value;
   $('sendForm').classList.toggle('hidden',!!state.sent);
   $('sentBox').classList.toggle('hidden',!state.sent);
-  const order=SECTIONS.map((_,i)=>i).sort((a,b)=>score(a)/maxOf(a)-score(b)/maxOf(b));
+  const z=zoneOf(pct);
+  $('zPct').textContent=pct+'%';$('zPct').style.color=z.c;
+  $('zName').textContent=z.name;$('zName').style.color=z.c;
+  $('zones').innerHTML=ZONES.map(x=>`<div class="zone${x===z?' cur':''}" style="--c:${x.c}"><b>${x.range} — ${x.name}</b><p>${x.d}</p></div>`).join('');
   $('resList').innerHTML='';
-  order.forEach(i=>{
-    const s=SECTIONS[i], sc=score(i), mx=maxOf(i);
+  SECTIONS.forEach((s,i)=>{
+    const sc=score(i), mx=maxOf(i), L=lvlOf(sc);
     const miss=s.items.filter((_,j)=>!state.ans[i][j]);
-    const d=document.createElement('div');d.className='res';
-    d.innerHTML=`<div class="res-h"><span></span><span>${sc} из ${mx}</span></div><div class="meter"><i style="width:${sc/mx*100}%"></i></div>`;
-    d.querySelector('.res-h span').textContent=s.title;
+    const d=document.createElement('section');d.className='panel card';d.style.setProperty('--c',L.c);
+    d.innerHTML=`<h3></h3><div class="lvl"><span class="pill">${sc}/${mx}</span><span>${L.name}</span></div><div class="meter"><i style="width:${sc/mx*100}%"></i></div><p class="desc">${L.d}</p>`;
+    d.querySelector('h3').textContent=s.title;
     if(miss.length){
       const det=document.createElement('details');
       det.innerHTML=`<summary>Над чем поработать (${miss.length})</summary><ul></ul>`;
       miss.forEach(t=>{const li=document.createElement('li');li.textContent=t;det.querySelector('ul').appendChild(li);});
       d.appendChild(det);
-    } else { const p=document.createElement('div');p.className='allok';p.textContent='Все пункты отмечены — отлично!';d.appendChild(p); }
+    }
     $('resList').appendChild(d);
   });
 }
 
-const LEVELS=[[2,'Критический дефицит (0-2)'],[4,'Дефицит (3-4)'],[6,'Средний уровень (5-6)'],[8,'Хороший уровень (7-8)']];
-const level=sc=>(LEVELS.find(([mx])=>sc<=mx)||LEVELS[LEVELS.length-1])[1];
+const LEVELS=[
+  {max:2,name:'Критический дефицит (0-2)',c:'var(--z1)',d:'Критический дефицит. Это знак, что баланс в теле нарушен и стоит глубже посмотреть на состояние здоровья в целом. Действуйте последовательно и бережно. Важно начать изменения и при необходимости обратиться к специалисту.'},
+  {max:4,name:'Требует внимания (3-4)',c:'var(--z2)',d:'Зона внимания. Это сигнал обратить внимание на данный компонент колеса. Возможно, именно здесь тело нуждается в поддержке. Начните с базовых шагов, регулярно наблюдайте за изменениями и поддерживайте себя без излишней строгости.'},
+  {max:6,name:'Умеренно (5-6)',c:'var(--z3)',d:'Умеренный уровень баланса. Есть основа и понимание принципов, но не хватает стабильности или регулярности. Выберите 1–2 конкретных шага для укрепления сферы и внедряйте их постепенно в течение ближайших недель.'},
+  {max:8,name:'Сбалансировано (7-8)',c:'var(--z4)',d:'Сфера сбалансирована. Ось в хорошем состоянии — привычки устойчивы, чувствуется внутренний и внешний баланс. Поддерживайте достигнутый уровень, развивайте детали и помогайте другим сферам выровняться по этому примеру.'}
+];
+const lvlOf=sc=>LEVELS.find(l=>sc<=l.max)||LEVELS[LEVELS.length-1];
+const level=sc=>lvlOf(sc).name;
+const ZONES=[
+  {min:90,range:'90–100%',name:'Оптимум',c:'var(--z5)',d:'Гармония тела и привычек. Человек управляет ресурсами, профилактика дает результат — высокая энергия и здоровье вдолгую'},
+  {min:70,range:'70–90%',name:'Осознанное здоровье',c:'var(--z4)',d:'Здоровый образ жизни встроен в повседневность. Есть мелкие недочеты, но баланс сохранен'},
+  {min:50,range:'50–70%',name:'Условная норма',c:'var(--z3)',d:'Видимость здоровья при скрытых дефицитах и разбалансировании. Хаотичное питание, стресс, нерегулярность. Пора строить устойчивую базу'},
+  {min:30,range:'30–50%',name:'Дисбаланс и истощение',c:'var(--z2)',d:'Усталость, плохой сон, скачки веса, ЖКТ-проблемы. Образ жизни частично поддерживает здоровье, но ресурс падает. Важно вовремя начать изменения'},
+  {min:0,range:'0–30%',name:'Опасная зона',c:'var(--z1)',d:'Здоровье подорвано, деструктивные привычки, уже есть жалобы. Нужна быстрая и системная коррекция'}
+];
+const zoneOf=p=>ZONES.find(z=>p>=z.min);
 function reportText(){
   const nm=(state.name||'').trim(), d=phoneDigits(state.phone||'');
   const tt=total(), pct=Math.round(tt/TOTAL_MAX*100);
   const now=new Date().toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
-  let t=`Имя: ${nm}\n\nТелефон: ${d?'+7'+d:''}\n\nЦели: (Заявка с результатами теста «Колесо здоровья»)\n\nДата заявки: ${now}\n\nРезультаты теста Колесо здоровья:\n\nОБЩИЙ РЕЗУЛЬТАТ: ${tt}/${TOTAL_MAX} (${pct}%)\n\n`;
+  let t=`Имя: ${nm}\n\nТелефон: ${d?'+7'+d:''}\n\nЦели: (Заявка с результатами теста «Колесо здоровья»)\n\nДата заявки: ${now}\n\nРезультаты теста Колесо здоровья:\n\nОБЩИЙ РЕЗУЛЬТАТ: ${tt}/${TOTAL_MAX} (${pct}%) - ${zoneOf(pct).name}\n\n`;
   SECTIONS.forEach((s,i)=>{
     t+=`${s.title.toUpperCase()}: ${score(i)}/${maxOf(i)} - ${level(score(i))}\n`;
     t+=s.items.map((m,j)=>`  [${state.ans[i][j]?'+':'-'}] ${m}`).join('\n')+'\n\n';
