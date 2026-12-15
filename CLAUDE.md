@@ -2,7 +2,7 @@
 
 Пользователь не программист и пишет по-русски. Объяснять простыми словами, по шагам.
 
-- Один статический файл `public/index.html` (без сборки). Cloudflare Workers (`wrangler.jsonc`, имя `healthwheel`) выкладывает сайт сам после пуша в `main`. Адрес — `healthwheel.<поддомен>.workers.dev` (цель: поддомен `biohacker`, отдельный аккаунт Cloudflare, не тот, где Plan Space).
+- Один статический файл `public/index.html` (без сборки). Сайт: **healthwheel.biohacker.workers.dev** — Worker `healthwheel` в отдельном аккаунте Cloudflare (clinic.nutritionist.aa, поддомен `biohacker`; не тот, где Plan Space). Пользователь решила (15 дек 2026) держать всё на clinic.nutritionist.aa: Cloudflare НЕ подключён к этому репозиторию, сайт загружен вручную («Upload your static files»). После правки — прислать пользователю новый `index.html` и объяснить: «Workers & Pages» → healthwheel → «New deployment» / загрузить файл заново. Репозиторий — только копия-архив.
 - 12 разделов по 8 пунктов (как на скриншотах пользователя), имя обязательно, в конце колесо, «Индекс здоровья», «Над чем поработать».
 - «Отправить результат» открывает письмо (mailto) на clinic.nutritionist.aa@gmail.com — адрес дала пользователь. Ниже — текст результата для копирования.
 - Ответы хранятся только в браузере человека (`localStorage` `health-wheel:v2`), никуда не отправляются, пока он сам не нажмёт «Отправить».
