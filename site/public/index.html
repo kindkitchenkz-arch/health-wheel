@@ -24,7 +24,7 @@ h2{font-size:clamp(32px,8vw,44px);font-weight:700;text-align:center}
 .btn[disabled]{opacity:.6;cursor:default}
 
 /* hero */
-.hero{min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(180deg,#4a4c4b 0%,#6b6d6c 55%,#4f5150 100%);color:#fff;padding:0}
+.hero{min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,.55),rgba(0,0,0,.7)),url(img/hero.jpg) center/cover #4a4c4b;color:#fff;padding:0}
 .brand{letter-spacing:.32em;font-size:15px;font-weight:500;padding:36px 20px 0;max-width:760px;margin:0 auto;width:100%}
 .hero .in{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px 80px;max-width:760px;margin:0 auto}
 .hero h1{font-size:clamp(34px,9vw,56px);font-weight:700}
@@ -62,7 +62,7 @@ input.f:focus,textarea.f:focus{outline:2px solid var(--green);outline-offset:1px
 /* team */
 .team h2{text-transform:uppercase}
 .person{margin-top:40px;text-align:center}
-.person img{width:100%;height:auto;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.12);display:block}
+.person img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.12);display:block}
 .person h3{font-size:clamp(26px,7vw,32px);margin-top:18px;font-weight:700}
 .block{margin-top:56px}
 .block h3{font-size:clamp(26px,7vw,34px);font-weight:700}
@@ -192,8 +192,8 @@ footer .copy{color:var(--muted);font-size:13px;margin-top:28px}
   <div class="wrap">
     <h2>Наша команда</h2>
     <p class="lead">Междисциплинарные исследователи в области обязательств, прав, ответственности, этики, здоровья человека, старения и долголетия.</p>
-    <div class="person"><img src="img/aigerim.jpg" alt="Айгерим Адиль" width="900" height="1241"><h3>Айгерим Адиль</h3></div>
-    <div class="person"><img src="img/dinara.jpg" alt="Динара Байдала" width="900" height="1241"><h3>Динара Байдала</h3></div>
+    <div class="person"><img src="img/aigerim.jpg" alt="Айгерим Адиль" width="900" height="1200"><h3>Айгерим Адиль</h3></div>
+    <div class="person"><img src="img/dinara.jpg" alt="Динара Байдала" width="900" height="1379"><h3>Динара Байдала</h3></div>
 
     <div class="block">
       <h3>Опыт нашей команды</h3>
