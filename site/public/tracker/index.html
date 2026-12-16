@@ -94,6 +94,9 @@ table.at th{text-align:left;color:var(--muted);font-weight:500;padding:8px 10px 
 table.at td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
 table.at td.nw{white-space:nowrap}
 table.at .thumb{width:44px;height:44px}
+.only-wide{display:none}
+@media (min-width:760px){.only-wide{display:block;margin-top:12px}.only-narrow{display:none}}
+@media (min-width:900px){.top .in{flex-wrap:nowrap;align-items:flex-start}.brand{flex:0 0 auto;padding-top:10px;margin-right:24px}.hello{order:0;flex:1 1 auto;flex-basis:auto;margin:0}.hbtns{order:1;flex:0 0 auto;padding-top:4px}}
 .tag{display:inline-block;background:#f6e7c8;color:#7a5a17;border-radius:6px;padding:1px 8px;font-size:13px}
 .client small{color:var(--muted);display:block;font-weight:400}
 .big{position:fixed;inset:0;background:rgba(0,0,0,.8);display:grid;place-items:center;z-index:9;padding:16px;cursor:zoom-out}
@@ -108,7 +111,7 @@ footer a{color:inherit}
     <div class="brand"><a href="/" id="homeLink">BIO-HACKER.ONE</a></div>
     <div class="hbtns">
       <button class="hb" data-lang="en">EN</button><button class="hb" data-lang="ru">RU</button>
-      <button class="hb hidden" id="clientsBtn" data-t="clients"></button>
+      <button class="hb hidden" id="clientsBtn" data-t="admin"></button>
       <button class="hb hidden" id="outBtn" data-t="signOut"></button>
     </div>
     <div class="hello">
@@ -175,7 +178,7 @@ const T={
   hello:'Привет, {0}!',helloAnon:'Трекер здоровья',loading:'Загрузка…',signIn:'Вход',signUp:'Регистрация',name:'Имя',email:'Почта',password:'Пароль (не меньше 6 символов)',
   goIn:'Войти',goUp:'Зарегистрироваться',privacy:'Ваши записи видите только вы и ваш специалист.',checkMail:'Подтвердите почту',
   waitTxt:'Мы отправили письмо на {0}. Откройте его и нажмите ссылку подтверждения. Потом вернитесь сюда — вход произойдёт сам.',back:'Назад',
-  signOut:'Выйти',clients:'Клиенты',myDiary:'Мой дневник',backToClients:'← К списку клиентов',clientDiary:'Дневник: {0}',
+  signOut:'Выйти',admin:'Админ',clients:'Клиенты',myDiary:'Мой дневник',backToClients:'← К списку клиентов',clientDiary:'Дневник: {0}',
   food:'Еда',drink:'Напитки',sport:'Спорт',sleep:'Сон',stool:'Стул',
   foodTitle:'Дневник питания',drinkTitle:'Вода и другие напитки',sportTitle:'Физическая активность',sleepTitle:'Сон',stoolTitle:'Стул',
   addfood:'Добавить приём пищи',adddrink:'Добавить напиток',addsport:'Добавить активность',addsleep:'Добавить сон',addstool:'Добавить запись',cancel:'Отмена',
@@ -199,7 +202,7 @@ const T={
   hello:'Hello, {0}!',helloAnon:'Health tracker',loading:'Loading…',signIn:'Sign in',signUp:'Sign up',name:'Name',email:'Email',password:'Password (at least 6 characters)',
   goIn:'Sign in',goUp:'Create account',privacy:'Only you and your specialist can see your entries.',checkMail:'Confirm your email',
   waitTxt:'We sent an email to {0}. Open it and click the confirmation link. Then come back here — you will be signed in automatically.',back:'Back',
-  signOut:'Sign out',clients:'Clients',myDiary:'My diary',backToClients:'← Back to clients',clientDiary:'Diary: {0}',
+  signOut:'Sign out',admin:'Admin',clients:'Clients',myDiary:'My diary',backToClients:'← Back to clients',clientDiary:'Diary: {0}',
   food:'Food',drink:'Drinks',sport:'Activity',sleep:'Sleep',stool:'Stool',
   foodTitle:'Food diary',drinkTitle:'Water and other drinks',sportTitle:'Physical activity',sleepTitle:'Sleep',stoolTitle:'Stool',
   addfood:'Add a meal',adddrink:'Add a drink',addsport:'Add activity',addsleep:'Add sleep',addstool:'Add entry',cancel:'Cancel',
@@ -259,7 +262,7 @@ function renderTabs(){
 function renderDiary(){
   renderTabs();
   const k=S.tab, ro=!!S.viewing;
-  $('secTitle').textContent=t(k+'Title');
+  $('secTitle').textContent=ICON[k]+'  '+t(k+'Title');
   $('addBtn').classList.toggle('hidden',ro);
   $('addBtn').textContent=S.form?t('cancel'):'+ '+t('add'+k);
   $('addBtn').classList.toggle('ghost',!!S.form);
@@ -273,7 +276,7 @@ function renderDiary(){
   if(!list.length){$('list').innerHTML=`<p class="empty">${esc(ro?t('emptyView'):t('empty',[t('add'+k)]))}</p>`;return;}
   let html='',day='';
   for(const e of list){const d=new Date(e.at),dk=ymd(d);if(dk!==day){day=dk;html+=`<div class="day">${esc(fmtDay(d))}</div>`;}html+=rowHtml(e,ro);}
-  $('list').innerHTML=html;
+  $('list').innerHTML=`<div class="only-narrow">${html}</div><div class="only-wide">${kindTable(k,list,!ro)}</div>`;
   $('list').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{S.editing=S.entries.find(e=>e.id===b.dataset.edit);S.form=k;renderDiary();$('formBox').scrollIntoView({behavior:'smooth',block:'center'});});
   $('list').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delEntry(b.dataset.del));
   $('list').querySelectorAll('img.thumb').forEach(im=>im.onclick=()=>{const o=document.createElement('div');o.className='big';o.innerHTML=`<img src="${im.src}" alt="">`;o.onclick=()=>o.remove();document.body.appendChild(o);});
@@ -404,25 +407,28 @@ async function openClients(){
     catch(err){body.innerHTML=`<p class="err">${esc(dbErr(err)||t('errGeneric',[err.message]))}</p>`;}
   });
 }
-// все разделы клиента таблицами, как в старой версии
-function adminTables(list){
+function kindTable(k,rows,acts){
   const D=d=>d.toLocaleDateString(T[lang].locale,{day:'2-digit',month:'2-digit',year:'numeric'});
   const td=(v,c)=>`<td${c?' class="nw"':''}>${v===''||v==null?'—':v}</td>`;
-  const ICON={food:'🍴',drink:'💧',sport:'🏃',sleep:'🌙',stool:'📋'};
   const COLS={food:['date','time','thFood','thFeel','photo','thComment'],drink:['date','time','volume','thDrink','thComment'],
     sport:['date','thType','thDur','thWell','thComment'],sleep:['date','thBed','thWake','thQual','nocturia','thComment'],stool:['date','time','thCons','pain','thComment']};
-  return KINDS.map(k=>{const rows=list.filter(e=>e.kind===k);
-    let h=`<h3>${ICON[k]} ${esc(t(k))} (${rows.length})</h3>`;
-    if(!rows.length)return h+`<p class="note">—</p>`;
-    h+=`<div class="tw"><table class="at"><thead><tr>${COLS[k].map(c=>`<th>${esc(t(c).replace(/ \(.*\)$/,''))}</th>`).join('')}</tr></thead><tbody>`;
+  let h=`<div class="tw"><table class="at"><thead><tr>${COLS[k].map(c=>`<th>${esc(t(c).replace(/ \(.*\)$/,''))}</th>`).join('')}${acts?'<th></th>':''}</tr></thead><tbody>`;
     for(const e of rows){const d=new Date(e.at),x=e.data||{};let r=td(esc(D(d)),1);
       if(k==='food')r+=td(esc(hm(d)),1)+td(esc(x.food))+td(esc(showPreset('feelFood',x.feel)))+td(x.photo?`<img class="thumb" data-photo="${esc(x.photo)}" src="${esc(S.photos[x.photo]||'data:,')}" alt="">`:'')+td(esc(x.comment));
       if(k==='drink')r+=td(esc(hm(d)),1)+td(esc(x.ml),1)+td(esc(showPreset('drink',x.drink)))+td(esc(x.comment));
       if(k==='sport')r+=td(esc(showPreset('sport',x.activity)))+td(esc(t('min',[x.minutes||0])),1)+td(esc(showPreset('feelSport',x.feel)))+td(esc(x.comment));
       if(k==='sleep')r+=td(esc(hm(new Date(x.bed))),1)+td(esc(hm(new Date(x.wake))),1)+td(esc((x.quality||0)+'/5'),1)+td(x.nocturia?`<span class="tag">${esc(t('woke'))}</span>`:x.nocturia===false?esc(t('wasNot')):'')+td(esc(x.comment));
       if(k==='stool')r+=td(esc(hm(d)),1)+td(esc(P('cons')[(x.consistency||3)-1]))+td(esc(t(x.pain?'yes':'no')))+td(esc(x.comment));
+      if(acts)r+=`<td class="nw"><div class="acts"><button class="ib" title="${esc(t('edit'))}" aria-label="${esc(t('edit'))}" data-edit="${e.id}">✎</button><button class="ib" title="${esc(t('delBtn'))}" aria-label="${esc(t('delBtn'))}" data-del="${e.id}">🗑</button></div></td>`;
       h+=`<tr>${r}</tr>`;}
-    return h+'</tbody></table></div>';}).join('');
+  return h+'</tbody></table></div>';
+}
+const ICON={food:'🍴',drink:'💧',sport:'🏃',sleep:'🌙',stool:'📋'};
+// все разделы клиента таблицами, как в старой версии
+function adminTables(list){
+  return KINDS.map(k=>{const rows=list.filter(e=>e.kind===k);
+    const h=`<h3>${ICON[k]} ${esc(t(k))} (${rows.length})</h3>`;
+    return h+(rows.length?kindTable(k,rows,false):`<p class="note">—</p>`);}).join('');
 }
 $('clientsList').addEventListener('click',ev=>{const im=ev.target.closest('img.thumb');if(!im)return;const o=document.createElement('div');o.className='big';o.innerHTML=`<img src="${im.src}" alt="">`;o.onclick=()=>o.remove();document.body.appendChild(o);});
 
