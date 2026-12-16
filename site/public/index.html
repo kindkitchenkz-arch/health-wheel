@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIO-HACKER.ONE — здоровье с персональным подходом</title>
+<meta name="description" content="Индивидуальные консультации и сопровождение по питанию и образу жизни. Тест «Колесо здоровья».">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1f1e;--muted:#6f7471;--line:#e3e6e4;--soft:#f5f6f5;--page:#fafafa;--green:#386651;--green-ink:#fff;--gold:#a8834a;--card:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--card);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+h1,h2,h3{line-height:1.2;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(32px,8vw,44px);font-weight:700;text-align:center}
+.lead{color:var(--muted);font-size:clamp(17px,4.5vw,19px);text-align:center;margin:14px auto 0;max-width:620px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;font:inherit;font-size:18px;font-weight:500;border:1px solid var(--green);background:var(--green);color:var(--green-ink);border-radius:12px;padding:16px 28px;cursor:pointer;text-decoration:none}
+.btn.wide{width:100%}
+.btn[disabled]{opacity:.6;cursor:default}
+
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(180deg,#4a4c4b 0%,#6b6d6c 55%,#4f5150 100%);color:#fff;padding:0}
+.brand{letter-spacing:.32em;font-size:15px;font-weight:500;padding:36px 20px 0;max-width:760px;margin:0 auto;width:100%}
+.hero .in{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px 80px;max-width:760px;margin:0 auto}
+.hero h1{font-size:clamp(34px,9vw,56px);font-weight:700}
+.hero p{font-size:clamp(16px,4.3vw,19px);opacity:.9;margin:22px 0 36px}
+.hero .btn{border-radius:999px;padding:22px 40px;font-size:clamp(18px,5vw,21px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+
+/* lists */
+ul.dots{list-style:none;padding:0;margin:24px 0 0}
+ul.dots li{position:relative;padding-left:28px;margin:0 0 16px;color:var(--muted);font-size:17px}
+ul.dots li::before{content:"";position:absolute;left:4px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--green)}
+ul.dots li b{display:block;color:var(--ink);font-weight:600}
+h3.sub{font-size:22px;font-weight:700;margin:40px 0 0;text-align:center}
+
+.svc{border:1.5px solid var(--green);border-radius:20px;padding:32px 24px;margin-top:32px;background:var(--card)}
+.svc.alt{border-width:3px;background:var(--soft)}
+.svc h3{font-size:clamp(26px,6.5vw,32px);text-align:center;font-weight:700}
+.svc .intro{color:var(--muted);font-size:17px;margin:14px 0 0}
+.svc h4{font-size:19px;margin:28px 0 0}
+.svc hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.svc .fmt{color:var(--muted);font-size:16px;margin:0}
+.svc .price{color:var(--green);font-size:34px;font-weight:800;margin:14px 0 0}
+
+/* forms */
+.form{background:var(--page)}
+label.f{display:block;font-size:14px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;margin:24px 0 8px}
+input.f,textarea.f{width:100%;font:inherit;font-size:17px;padding:14px 18px;border:1px solid #d6d9d7;border-radius:12px;background:#fff;color:var(--ink)}
+textarea.f{min-height:170px;resize:vertical}
+input.f:focus,textarea.f:focus{outline:2px solid var(--green);outline-offset:1px}
+.err{color:#b4472e;font-size:14px;margin-top:6px}
+.small{color:var(--muted);font-size:14px;text-align:center;margin:18px 0 0}
+.hidden{display:none !important}
+.done{text-align:center;padding:24px 0}
+.okmark{width:56px;height:56px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:30px;font-weight:800;margin:0 auto 14px}
+
+/* team */
+.team h2{text-transform:uppercase}
+.person{margin-top:40px;text-align:center}
+.person img{width:100%;height:auto;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.12);display:block}
+.person h3{font-size:clamp(26px,7vw,32px);margin-top:18px;font-weight:700}
+.block{margin-top:56px}
+.block h3{font-size:clamp(26px,7vw,34px);font-weight:700}
+.block p{color:var(--muted);font-size:17px}
+.tags{font-weight:700;font-size:18px;color:var(--ink) !important;margin-top:18px}
+.block p b{color:var(--ink)}
+
+/* wheel card */
+.wheel{border:1.5px solid #cfdcd5;border-radius:20px;padding:36px 24px;text-align:center;background:var(--card)}
+.wicon{width:120px;height:120px;border-radius:50%;background:#edf1ef;display:grid;place-items:center;margin:0 auto 28px;box-shadow:0 8px 20px rgba(0,0,0,.06)}
+.wheel h3{font-size:30px;font-weight:700}
+.wheel .tag{color:var(--muted);font-size:19px;margin:12px 0 0}
+.wheel p{color:var(--muted);font-size:17px}
+.wheel form{text-align:left;max-width:420px;margin:0 auto}
+
+.mission{background:var(--page)}
+.mbox{border:2px solid var(--green);border-radius:22px;padding:40px 28px;text-align:center;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.mbox h2{margin-bottom:22px}
+.mbox p{font-size:clamp(19px,5vw,22px);margin:0}
+
+footer{border-top:1px solid var(--line);padding:48px 0 64px}
+footer h3{font-size:22px;margin-bottom:18px}
+footer a{display:block;color:var(--muted);text-decoration:none;font-size:17px;margin:0 0 14px}
+footer .copy{color:var(--muted);font-size:13px;margin-top:28px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="brand">BIO-HACKER.ONE</div>
+  <div class="in">
+    <h1>Преобразите свое здоровье с персональным подходом</h1>
+    <p>Наша цель — не просто устранить симптомы, а выявить их первопричину, восстановить баланс организма и обеспечить его оптимальное функционирование, чтобы тело не отвлекало от жизненных задач. У Вас будет питание и образ жизни, основанные на научных данных и глубоком понимании биохимии организма, которые поддерживают здоровье, красоту и высокий уровень энергии.</p>
+    <a class="btn" href="#zayavka">Записаться на консультацию</a>
+  </div>
+</header>
+
+<section id="uslugi">
+  <div class="wrap">
+    <h2>Услуги</h2>
+    <p class="lead">Выберите подходящий формат работы</p>
+    <h3 class="sub">Для кого подходит? Если у вас:</h3>
+    <ul class="dots">
+      <li>хроническая усталость, снижение уровня энергии, ощущение истощения</li>
+      <li>изменения состояния кожи (акне, жирность, сухость, пигментация и др.)</li>
+      <li>ухудшение состояния волос и ногтей (выпадение, ломкость, замедленный рост)</li>
+      <li>колебания массы тела: набор, снижение или сложности с удержанием веса</li>
+      <li>гормональные и метаболические дисбалансы (щитовидная железа, инсулиновая регуляция)</li>
+      <li>нарушения пищеварения, сна, концентрации и внимания</li>
+      <li>склонность к воспалительным и аллергическим реакциям</li>
+      <li>нарушения микробиоты кишечника и слизистых (включая кандидозоподобные и другие дисбиотические состояния)</li>
+      <li>дискомфорт и воспалительные проявления в суставах</li>
+      <li>повышенная стрессовая нагрузка и признаки перегрузки нервной системы</li>
+      <li>набор и поддержание мышечной массы, восстановление после физических нагрузок</li>
+      <li>восстановление после заболеваний, операций или длительных периодов истощения</li>
+      <li>желание выстроить питание как инструмент здоровья, восстановления и профилактики</li>
+    </ul>
+
+    <div class="svc" id="konsultaciya">
+      <h3>Индивидуальная консультация</h3>
+      <p class="intro">Персональная диагностическая встреча, на которой Вы получаете понимание состояния своего здоровья и практические ориентиры для улучшения самочувствия.</p>
+      <h4>Что включает консультация?</h4>
+      <ul class="dots">
+        <li>Комплексный разбор текущего состояния здоровья, жалоб и индивидуальных запросов</li>
+        <li>Анализ здоровья, питания и образа жизни по тесту «Здоровье, питание и образ жизни»</li>
+        <li>Индивидуальные рекомендации по питанию, режиму дня и базовым привычкам здоровья</li>
+        <li>Предварительная оценка дефицитных состояний и функциональных нарушений</li>
+        <li>Подробные ответы на Ваши вопросы</li>
+      </ul>
+      <hr>
+      <h4 style="margin-top:0">Уже по итогам первой встречи Вы получаете</h4>
+      <ul class="dots">
+        <li>Понимание причин текущего состояния и факторов, влияющих на Ваше самочувствие</li>
+        <li>Конкретные шаги, которые можно начать внедрять сразу после консультации</li>
+        <li>Понимание, нужен ли вам формат долгосрочного сопровождения</li>
+      </ul>
+      <hr>
+      <p class="fmt">Формат: встреча или созвон (2 часа)</p>
+      <p class="price">30 000 ₸</p>
+    </div>
+
+    <div class="svc alt" id="soprovozhdenie">
+      <h3>Индивидуальное сопровождение<br>8 недель</h3>
+      <h4>Что Вы получите?</h4>
+      <ul class="dots">
+        <li><b>Персональный клинический подход</b>Разбор биохимических анализов, симптомов и функционального состояния организма. Работа с первопричинами воспаления и дисбалансов.</li>
+        <li><b>Понимание принципов питания как основы здоровья, энергии и красоты</b>Глубокое понимание роли макро- и микронутриентов, витаминов и минералов, их биодоступности и оптимальных сочетаний.</li>
+        <li><b>Формирование полезного рациона</b>Навык выстраивания сбалансированного питания на ежедневной основе с учётом индивидуальных потребностей без сложных расчётов, с разбором и снижением факторов пищевой токсической нагрузки.</li>
+        <li><b>Другие ключевые факторы здоровья</b>Биоритмы, сон и восстановление, физическая активность, управление стрессом, гигиена и экология питания — объяснение и поэтапная коррекция этих параметров для улучшения самочувствия.</li>
+        <li><b>Детокс-меню на 14 дней</b>Сбалансированные и вкусные рецепты, направленные на поддержку здоровья и естественных процессов детоксикации организма.</li>
+        <li><b>Онлайн-дневник здоровья с ежедневным персональным сопровождением</b>Питание, водный режим, сон и физическая активность — формирование устойчивых привычек и выстраивание стабильной системы заботы о здоровье.</li>
+        <li><b>Постоянное профессиональное сопровождение</b>Постоянный контакт, ответы на вопросы, поддержка и персональные рекомендации на каждом этапе работы.</li>
+      </ul>
+      <hr>
+      <p class="fmt">Формат: ежедневное сопровождение + еженедельные индивидуальные встречи или созвоны</p>
+      <p class="price">200 000 ₸</p>
+    </div>
+  </div>
+</section>
+
+<section class="form" id="zayavka">
+  <div class="wrap">
+    <h2>Начните свой путь к здоровью</h2>
+    <div id="leadForm">
+      <label class="f" for="lName">Полное имя *</label>
+      <input class="f" id="lName" autocomplete="name" placeholder="Введите Ваше имя">
+      <div class="err hidden" id="lNameErr">Пожалуйста, напишите имя</div>
+      <label class="f" for="lPhone">Телефон *</label>
+      <input class="f" id="lPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__">
+      <div class="err hidden" id="lPhoneErr">Пожалуйста, напишите номер полностью</div>
+      <label class="f" for="lGoals">Ваши цели и жалобы по здоровью *</label>
+      <textarea class="f" id="lGoals" placeholder="Укажите Ваши основные цели: снижение веса, улучшение состояния кожи, нормализация пищеварения, повышение энергии, улучшение сна, набор мышечной массы или другое."></textarea>
+      <div class="err hidden" id="lGoalsErr">Пожалуйста, напишите пару слов о целях</div>
+      <div style="margin-top:28px"><button class="btn wide" id="lSend">Отправить заявку</button></div>
+      <div class="err hidden" id="lSendErr" style="text-align:center">Не получилось отправить. Проверьте интернет и попробуйте ещё раз.</div>
+      <p class="small">Ваши данные защищены и не будут переданы третьим лицам</p>
+    </div>
+    <div id="leadDone" class="done hidden">
+      <div class="okmark" aria-hidden="true">✓</div>
+      <h3 style="font-size:26px">Спасибо, заявка отправлена!</h3>
+      <p class="lead">Мы свяжемся с Вами для согласования времени консультации.</p>
+    </div>
+  </div>
+</section>
+
+<section class="team" id="komanda">
+  <div class="wrap">
+    <h2>Наша команда</h2>
+    <p class="lead">Междисциплинарные исследователи в области обязательств, прав, ответственности, этики, здоровья человека, старения и долголетия.</p>
+    <div class="person"><img src="img/aigerim.jpg" alt="Айгерим Адиль" width="900" height="1241"><h3>Айгерим Адиль</h3></div>
+    <div class="person"><img src="img/dinara.jpg" alt="Динара Байдала" width="900" height="1241"><h3>Динара Байдала</h3></div>
+
+    <div class="block">
+      <h3>Опыт нашей команды</h3>
+      <p>С какими состояниями обращались люди, которых мы сопровождали:</p>
+      <ul class="dots">
+        <li>болезнь Паркинсона</li><li>гипотиреоз</li><li>астма</li><li>жировой гепатоз</li><li>хронические циститы</li>
+        <li>хронический рецидивирующий кандидоз</li><li>избыточная масса тела</li><li>аллергия</li><li>хронические головные боли</li>
+        <li>воспалительные заболевания кожи</li><li>акне</li><li>сухость кожи</li><li>ломкость волос</li><li>ломкость ногтей</li><li>снижение уровня энергии</li>
+      </ul>
+      <p>Этот опыт — результат глубокого понимания физиологии, системного анализа и многолетней практики. Мы знаем, что делаем, и понимаем, почему выбранный подход работает.</p>
+    </div>
+
+    <div class="block">
+      <h3>Исследовательские направления</h3>
+      <p class="tags">Здоровье человека · Старение · Долголетие · Обязательства · Права · Ответственность · Этика</p>
+      <p>От законов, определяющих здоровье человека, — к законам, определяющим здоровье общества.</p>
+    </div>
+
+    <div class="block">
+      <h3>Профессиональный подход</h3>
+      <p><b>Научность</b> — опора на современные научные данные, биохимию и физиологию.</p>
+      <p><b>Системность</b> — рассмотрение здоровья как взаимосвязанной системы, а не набора отдельных симптомов.</p>
+    </div>
+  </div>
+</section>
+
+<section id="koleso" style="padding-top:16px">
+  <div class="wrap">
+    <div class="wheel">
+      <div class="wicon"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="var(--gold)" stroke-width="5"/><circle cx="32" cy="32" r="6" fill="var(--gold)"/></svg></div>
+      <h3>Колесо здоровья</h3>
+      <p class="tag">Здоровье, питание и образ жизни</p>
+      <p>Пройдите тест и узнайте, насколько гармоничен Ваш рацион, в каких сферах организма сейчас всё в балансе, а где требуется больше внимания.</p>
+      <p>По результатам мы сможем дать Вам первые бесплатные персональные рекомендации для улучшения здоровья.</p>
+      <form id="wForm" novalidate>
+        <label class="f" for="wName">Полное имя *</label>
+        <input class="f" id="wName" autocomplete="name" placeholder="Введите Ваше имя">
+        <div class="err hidden" id="wNameErr">Пожалуйста, напишите имя</div>
+        <label class="f" for="wPhone">Телефон *</label>
+        <input class="f" id="wPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__">
+        <div class="err hidden" id="wPhoneErr">Пожалуйста, напишите номер полностью</div>
+        <div style="margin-top:28px;text-align:center"><button class="btn" type="submit">Пройти тест <span aria-hidden="true">→</span></button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="mission">
+  <div class="wrap">
+    <div class="mbox">
+      <h2>Миссия</h2>
+      <p>Восстановить баланс организма и оптимизировать его работу, чтобы тело поддерживало, а не отвлекало от жизненных целей.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h3>Услуги</h3>
+    <a href="#konsultaciya">Индивидуальная консультация</a>
+    <a href="#soprovozhdenie">Индивидуальное сопровождение 8 недель</a>
+    <a href="#uslugi">Стоимость консультаций</a>
+    <a href="#koleso">Колесо здоровья</a>
+    <p class="copy">© BIO-HACKER.ONE. Информация на сайте не заменяет консультацию врача.</p>
+  </div>
+</footer>
+
+<script>
+const FORM_KEY='70269ae7-dbb8-481e-8d21-ff80d6e9bd5a'; // ключ Web3Forms, письма приходят на почту клиники
+const $=id=>document.getElementById(id);
+const phoneDigits=v=>{v=String(v);let d=v.replace(/\D/g,'');if(v.trim().startsWith('+7'))d=d.slice(1);else if(d.length===11&&/^[78]/.test(d))d=d.slice(1);return d.slice(0,10);};
+const fmtPhone=d=>{if(!d)return '';let t='+7 ('+d.slice(0,3);if(d.length>3)t+=') '+d.slice(3,6);if(d.length>6)t+='-'+d.slice(6,8);if(d.length>8)t+='-'+d.slice(8,10);return t;};
+function phoneMask(el,errId){
+  let prev='',plusOnly=false;
+  el.addEventListener('input',()=>{const v=el.value;let d=phoneDigits(v);
+    if(!v.trim().startsWith('+7')&&v.replace(/\D/g,'')==='8')d='';
+    if(plusOnly&&d==='7')d='';plusOnly=v.trim()==='+';
+    el.value=d?fmtPhone(d):(v&&v.length>prev.length?'+7 (':'');prev=el.value;$(errId).classList.add('hidden');});
+}
+phoneMask($('lPhone'),'lPhoneErr');phoneMask($('wPhone'),'wPhoneErr');
+['lName','lGoals','wName'].forEach(id=>$(id).addEventListener('input',()=>$(id+'Err').classList.add('hidden')));
+const need=(ok,id)=>{if(!ok){$(id+'Err').classList.remove('hidden');$(id).focus();}return ok;};
+
+$('lSend').addEventListener('click',async()=>{
+  const nm=$('lName').value.trim(), d=phoneDigits($('lPhone').value), goals=$('lGoals').value.trim();
+  const ok=[need(!!goals,'lGoals'),need(d.length===10,'lPhone'),need(!!nm,'lName')].every(Boolean);
+  if(!ok) return;
+  $('lSendErr').classList.add('hidden');$('lSend').disabled=true;$('lSend').textContent='Отправляем…';
+  const now=new Date().toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({access_key:FORM_KEY,subject:`Заявка на консультацию — ${nm}`,from_name:'BIO-HACKER.ONE',
+        message:`Имя: ${nm}\n\nТелефон: +7${d}\n\nЦели: ${goals}\n\nДата заявки: ${now}`})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.success) throw new Error(j.message||r.status);
+    $('leadForm').classList.add('hidden');$('leadDone').classList.remove('hidden');
+  }catch(e){$('lSendErr').classList.remove('hidden');}
+  finally{$('lSend').disabled=false;$('lSend').textContent='Отправить заявку';}
+});
+
+$('wForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const nm=$('wName').value.trim(), ph=$('wPhone').value, d=phoneDigits(ph);
+  const ok=[need(d.length===10,'wPhone'),need(!!nm,'wName')].every(Boolean);
+  if(!ok) return;
+  location.href='https://healthwheel.biohacker.workers.dev/?name='+encodeURIComponent(nm)+'&phone='+encodeURIComponent(fmtPhone(d));
+});
+</script>
+</body>
+</html>
