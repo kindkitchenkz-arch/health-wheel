@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Трекер здоровья — BIO-HACKER.ONE</title>
+<meta name="description" content="Дневник питания, воды, активности, сна и стула.">
+<meta name="theme-color" content="#386651">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1f1e;--muted:#6f7471;--line:#e3e6e4;--soft:#f3f5f4;--bg:#fafafa;--card:#fff;--green:#386651;--green-ink:#fff;--sand:#d9c7a5;--warn:#b4472e;--chip:#e9f0ec}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#eef2f0;--muted:#9aa5a0;--line:#2f3733;--soft:#222826;--bg:#141816;--card:#1b201d;--green:#5d9a7c;--green-ink:#0f1411;--warn:#e88a73;--chip:#24312b}}
+:root[data-theme="dark"]{--ink:#eef2f0;--muted:#9aa5a0;--line:#2f3733;--soft:#222826;--bg:#141816;--card:#1b201d;--green:#5d9a7c;--green-ink:#0f1411;--warn:#e88a73;--chip:#24312b}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+.hidden{display:none !important}
+header.top{background:#386651;color:#fff;padding:18px 16px 22px}
+.top .in{max-width:860px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.brand{letter-spacing:.3em;font-size:13px;font-weight:500;opacity:.9;flex:1 1 auto}
+.brand a{color:inherit;text-decoration:none}
+.hbtns{display:flex;gap:8px;flex-wrap:wrap}
+.hb{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none}
+.hb.on{background:#fff;color:#1d1f1e;border-color:#fff}
+.hello{flex-basis:100%;margin:6px 0 0}
+.hello h1{font-size:clamp(24px,6vw,30px);margin:0;line-height:1.2}
+.hello p{margin:6px 0 0;opacity:.85;font-size:15px;max-width:640px}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:18px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;border:0;background:none;padding:10px 14px;border-radius:10px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;font-size:15px}
+.tab.on{background:var(--green);color:var(--green-ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.chead h2{font-size:20px;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--green);background:var(--green);color:var(--green-ink);border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer;font-size:15px}
+.btn.ghost{background:transparent;color:var(--green)}
+.btn.wide{width:100%}
+.btn[disabled]{opacity:.6;cursor:default}
+.note{color:var(--muted);font-size:14px;margin:8px 0 0}
+form.entry{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form.entry .full{grid-column:1/-1}
+@media (max-width:560px){form.entry{grid-template-columns:1fr}}
+label.f{display:block;font-size:14px;font-weight:500;color:var(--muted);margin-bottom:6px}
+input.f,select.f,textarea.f{width:100%;font-size:16px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+textarea.f{min-height:70px;resize:vertical}
+input.f:focus,select.f:focus,textarea.f:focus{outline:2px solid var(--green);outline-offset:1px}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px;cursor:pointer;font-weight:500}
+.seg button.on{background:var(--green);color:var(--green-ink);border-color:var(--green)}
+.range{display:flex;align-items:center;gap:12px}
+.range input{flex:1;accent-color:var(--green)}
+.range b{min-width:20px;text-align:center}
+.rlab{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.photo-in{display:flex;align-items:center;gap:12px}
+.photo-in img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.err{color:var(--warn);font-size:14px;margin-top:6px}
+.sum{margin-top:14px;padding:12px 14px;background:var(--chip);border-radius:12px;font-weight:600}
+.day{font-size:14px;font-weight:700;color:var(--muted);margin:22px 0 6px;text-transform:capitalize}
+.row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .t{min-width:52px;color:var(--muted);font-size:14px;padding-top:1px}
+.row .m{flex:1;min-width:0}
+.row .m b{font-weight:600;word-wrap:break-word}
+.row .s{color:var(--muted);font-size:14px;margin-top:2px;word-wrap:break-word}
+.row .thumb{width:56px;height:56px;object-fit:cover;border-radius:10px;cursor:pointer;background:var(--soft)}
+.pill{display:inline-block;background:var(--chip);border-radius:999px;padding:2px 10px;font-size:13px;margin:4px 6px 0 0}
+.acts{display:flex;gap:4px}
+.ib{border:0;background:none;color:var(--muted);cursor:pointer;padding:6px;border-radius:8px;font-size:16px;line-height:1}
+.ib:hover{background:var(--soft)}
+.empty{color:var(--muted);text-align:center;padding:24px 0 8px}
+.auth{max-width:420px;margin:24px auto}
+.auth .seg{margin-bottom:18px}
+.auth .fld{margin-bottom:14px}
+.okmark{width:56px;height:56px;border-radius:50%;background:var(--green);color:var(--green-ink);display:grid;place-items:center;font-size:28px;font-weight:700;margin:0 auto 12px}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--chip);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-weight:600}
+.client{display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:14px 4px;cursor:pointer}
+.client:last-child{border-bottom:0}
+.client small{color:var(--muted);display:block;font-weight:400}
+.big{position:fixed;inset:0;background:rgba(0,0,0,.8);display:grid;place-items:center;z-index:9;padding:16px;cursor:zoom-out}
+.big img{max-width:100%;max-height:100%;border-radius:12px}
+footer{text-align:center;color:var(--muted);font-size:13px;letter-spacing:.12em;padding:0 16px 40px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <div class="brand"><a href="/" id="homeLink">BIO-HACKER.ONE</a></div>
+    <div class="hbtns">
+      <button class="hb" data-lang="en">EN</button><button class="hb" data-lang="ru">RU</button>
+      <button class="hb hidden" id="clientsBtn" data-t="clients"></button>
+      <button class="hb hidden" id="outBtn" data-t="signOut"></button>
+    </div>
+    <div class="hello">
+      <h1 id="helloTxt"></h1>
+      <p data-t="tagline"></p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="loading" class="empty" data-t="loading"></div>
+
+  <!-- вход и регистрация -->
+  <section id="authBox" class="auth card hidden">
+    <div class="seg"><button id="modeIn" class="on" data-t="signIn"></button><button id="modeUp" data-t="signUp"></button></div>
+    <div class="fld hidden" id="nameFld"><label class="f" for="aName" data-t="name"></label><input class="f" id="aName" autocomplete="name"></div>
+    <div class="fld"><label class="f" for="aEmail" data-t="email"></label><input class="f" id="aEmail" type="email" autocomplete="email" inputmode="email"></div>
+    <div class="fld"><label class="f" for="aPass" data-t="password"></label><input class="f" id="aPass" type="password" autocomplete="current-password"></div>
+    <button class="btn wide" id="aGo"></button>
+    <div class="err hidden" id="aErr"></div>
+    <p class="note" data-t="privacy"></p>
+  </section>
+
+  <!-- ожидание подтверждения почты -->
+  <section id="waitBox" class="auth card hidden" style="text-align:center">
+    <div class="okmark">✉</div>
+    <h2 style="margin:0 0 8px" data-t="checkMail"></h2>
+    <p class="note" id="waitTxt"></p>
+    <button class="btn ghost" id="waitBack" style="margin-top:14px" data-t="back"></button>
+  </section>
+
+  <!-- дневник -->
+  <section id="app" class="hidden">
+    <div id="viewBanner" class="banner hidden"><span id="viewName"></span><button class="btn ghost" id="viewBack" data-t="backToClients"></button></div>
+    <div id="clientsBox" class="card hidden">
+      <div class="chead"><h2 data-t="clients"></h2><button class="btn ghost" id="clientsClose" data-t="myDiary"></button></div>
+      <div id="clientsList"></div>
+    </div>
+    <div id="diary">
+      <nav class="tabs" id="tabs"></nav>
+      <div class="card">
+        <div class="chead"><h2 id="secTitle"></h2><button class="btn" id="addBtn"></button></div>
+        <div id="formBox"></div>
+        <div id="summary"></div>
+        <div id="list"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><a href="/">BIO-HACKER.ONE</a></footer>
+
+<script src="supabase.js"></script>
+<script>
+const SUPABASE_URL='https://cjqwqngxreahfntpwcvb.supabase.co';
+const SUPABASE_KEY='sb_publishable_4CFhMPLm9ksgvAKrm38myg_fDu4MP_R'; // публичный ключ; данные защищены правилами в tracker/schema.sql
+const BUCKET='hh-photos';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storageKey:'hh-tracker-auth'}});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- тексты ---------- */
+const T={
+ ru:{tagline:'Ежедневные действия, ведущие к улучшению здоровья. Наша цель — восстановить баланс организма и оптимизировать его работу, чтобы тело поддерживало, а не отвлекало от жизненных целей.',
+  hello:'Привет, {0}!',helloAnon:'Трекер здоровья',loading:'Загрузка…',signIn:'Вход',signUp:'Регистрация',name:'Имя',email:'Почта',password:'Пароль (не меньше 6 символов)',
+  goIn:'Войти',goUp:'Зарегистрироваться',privacy:'Ваши записи видите только вы и ваш специалист.',checkMail:'Подтвердите почту',
+  waitTxt:'Мы отправили письмо на {0}. Откройте его и нажмите ссылку подтверждения. Потом вернитесь сюда — вход произойдёт сам.',back:'Назад',
+  signOut:'Выйти',clients:'Клиенты',myDiary:'Мой дневник',backToClients:'← К списку клиентов',clientDiary:'Дневник: {0}',
+  food:'Еда',drink:'Напитки',sport:'Спорт',sleep:'Сон',stool:'Стул',
+  foodTitle:'Дневник питания',drinkTitle:'Вода и другие напитки',sportTitle:'Физическая активность',sleepTitle:'Сон',stoolTitle:'Стул',
+  addfood:'Добавить приём пищи',adddrink:'Добавить напиток',addsport:'Добавить активность',addsleep:'Добавить сон',addstool:'Добавить запись',cancel:'Отмена',
+  date:'Дата',time:'Время',foodDesc:'Что вы ели (можно кратко) и/или фото блюда',foodPh:'напр. Авокадо тост',photo:'Фото еды',choosePhoto:'Выбрать фото',removePhoto:'Убрать фото',
+  feelFood:'Ощущение после еды (через 30–60 мин)',pick:'Выберите или введите свой вариант',comment:'Комментарий (необязательно)',commentPh:'Дополнительные заметки…',
+  save:'Сохранить',add:'Добавить',saving:'Сохраняем…',volume:'Объём (мл)',drinkName:'Напиток',activity:'Вид активности',minutes:'Длительность (мин)',feelSport:'Самочувствие после',
+  wakeDate:'Дата (день, когда проснулись)',bed:'Лёг(ла) спать',wake:'Встал(а)',quality:'Качество сна (1–5)',q1:'Беспокойно',q5:'Глубокий и восстанавливающий',
+  nocturia:'Ночное мочеиспускание',was:'Было',wasNot:'Не было',consistency:'Консистенция',chooseCons:'Выберите консистенцию',pain:'Боль',yes:'Да',no:'Нет',
+  empty:'Пока нет записей. Нажмите «{0}».',emptyView:'У клиента пока нет записей в этом разделе.',min:'{0} мин',ml:'{0} мл',
+  waterToday:'Сегодня выпито: {0} мл (воды: {1} мл)',slept:'{0} ч {1} мин',del:'Удалить запись?',delBtn:'Удалить',edit:'Изменить',
+  needFood:'Напишите, что ели, или добавьте фото',needVal:'Заполните это поле',errSave:'Не получилось сохранить. Проверьте интернет и попробуйте ещё раз.',
+  errDb:'База трекера ещё не настроена (нужно выполнить tracker/schema.sql в Supabase).',errLogin:'Неверная почта или пароль.',errNotConfirmed:'Почта ещё не подтверждена — откройте письмо и нажмите ссылку.',
+  errEmail:'Проверьте почту',errPass:'Пароль — не меньше 6 символов',errName:'Напишите имя',errExists:'Такая почта уже зарегистрирована — войдите.',errGeneric:'Ошибка: {0}',
+  noClients:'Клиентов пока нет.',entries:'записей: {0}',lastEntry:'последняя: {0}',never:'записей нет',you:'вы',
+  presets:{feelFood:['Лёгкость / стабильная энергия','Сонливость / туман в голове','Слабость / упадок энергии','Тяжесть в желудке','Вздутие / бурление','Колики / спазмы','Тошнота'],
+   drink:['Вода','Чай','Кофе','Сок','Молоко','Смузи','Другое'],sport:['Йога','Ходьба','Бег','Бассейн','Силовые тренировки'],
+   feelSport:['Лёгкость в теле','Приятная усталость','Стабильная энергия / бодрость','Разбитость или сильная усталость','Тошнота / головокружение','Дрожь в мышцах или тяжёлое дыхание'],
+   cons:['Очень плотный, трудно выйти','Плотный, «колбаской»','Нормальный, мягкий, оформленный','Мягкий, кашицеобразный','Жидкий / почти вода']},
+  locale:'ru-RU'},
+ en:{tagline:'Daily actions that lead to better health. Our goal is to restore your body’s balance and optimize how it works, so that your body supports you rather than distracts you from your life goals.',
+  hello:'Hello, {0}!',helloAnon:'Health tracker',loading:'Loading…',signIn:'Sign in',signUp:'Sign up',name:'Name',email:'Email',password:'Password (at least 6 characters)',
+  goIn:'Sign in',goUp:'Create account',privacy:'Only you and your specialist can see your entries.',checkMail:'Confirm your email',
+  waitTxt:'We sent an email to {0}. Open it and click the confirmation link. Then come back here — you will be signed in automatically.',back:'Back',
+  signOut:'Sign out',clients:'Clients',myDiary:'My diary',backToClients:'← Back to clients',clientDiary:'Diary: {0}',
+  food:'Food',drink:'Drinks',sport:'Activity',sleep:'Sleep',stool:'Stool',
+  foodTitle:'Food diary',drinkTitle:'Water and other drinks',sportTitle:'Physical activity',sleepTitle:'Sleep',stoolTitle:'Stool',
+  addfood:'Add a meal',adddrink:'Add a drink',addsport:'Add activity',addsleep:'Add sleep',addstool:'Add entry',cancel:'Cancel',
+  date:'Date',time:'Time',foodDesc:'What you ate (briefly) and/or a photo of the meal',foodPh:'e.g. Avocado toast',photo:'Meal photo',choosePhoto:'Choose photo',removePhoto:'Remove photo',
+  feelFood:'How you felt after eating (30–60 min later)',pick:'Choose or type your own',comment:'Comment (optional)',commentPh:'Additional notes…',
+  save:'Save',add:'Add',saving:'Saving…',volume:'Volume (ml)',drinkName:'Drink',activity:'Type of activity',minutes:'Duration (min)',feelSport:'How you felt after',
+  wakeDate:'Date (the day you woke up)',bed:'Went to bed',wake:'Woke up',quality:'Sleep quality (1–5)',q1:'Restless',q5:'Deep and restorative',
+  nocturia:'Night-time urination',was:'Yes',wasNot:'No',consistency:'Consistency',chooseCons:'Choose consistency',pain:'Pain',yes:'Yes',no:'No',
+  empty:'No entries yet. Tap “{0}”.',emptyView:'This client has no entries in this section yet.',min:'{0} min',ml:'{0} ml',
+  waterToday:'Drunk today: {0} ml (water: {1} ml)',slept:'{0} h {1} min',del:'Delete this entry?',delBtn:'Delete',edit:'Edit',
+  needFood:'Write what you ate or add a photo',needVal:'Please fill in this field',errSave:'Could not save. Please check your internet connection and try again.',
+  errDb:'The tracker database is not set up yet (run tracker/schema.sql in Supabase).',errLogin:'Wrong email or password.',errNotConfirmed:'Your email is not confirmed yet — open the email and click the link.',
+  errEmail:'Please check your email',errPass:'Password must be at least 6 characters',errName:'Please enter your name',errExists:'This email is already registered — please sign in.',errGeneric:'Error: {0}',
+  noClients:'No clients yet.',entries:'entries: {0}',lastEntry:'last: {0}',never:'no entries',you:'you',
+  presets:{feelFood:['Lightness / steady energy','Sleepiness / brain fog','Weakness / low energy','Heaviness in the stomach','Bloating / rumbling','Colic / cramps','Nausea'],
+   drink:['Water','Tea','Coffee','Juice','Milk','Smoothie','Other'],sport:['Yoga','Walking','Running','Swimming','Strength training'],
+   feelSport:['Lightness in the body','Pleasant tiredness','Steady energy / alertness','Exhaustion or severe fatigue','Nausea / dizziness','Muscle trembling or heavy breathing'],
+   cons:['Very hard, difficult to pass','Firm, sausage-shaped','Normal, soft, well-formed','Soft, mushy','Liquid / almost water']},
+  locale:'en-GB'}
+};
+let lang=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ru')return q;try{const s=localStorage.getItem('hh-lang');if(s==='en'||s==='ru')return s;}catch(e){}return (navigator.language||'').startsWith('ru')?'ru':'en';})();
+const t=(k,a=[])=>String(T[lang][k]??k).replace(/\{(\d)\}/g,(_,i)=>a[i]??'');
+const P=k=>T[lang].presets[k];
+// готовый вариант показываем на текущем языке, даже если записан на другом
+function showPreset(group,v){if(!v)return '';for(const l of ['ru','en']){const i=T[l].presets[group].indexOf(v);if(i>=0)return P(group)[i];}return v;}
+
+/* ---------- состояние ---------- */
+const KINDS=['food','drink','sport','sleep','stool'];
+const S={user:null,name:'',admin:false,tab:'food',entries:[],viewing:null,viewName:'',form:null,editing:null,photos:{},clients:null};
+try{const s=localStorage.getItem('hh-tab');if(KINDS.includes(s))S.tab=s;}catch(e){}
+
+/* ---------- даты ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const hm=d=>`${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const join=(day,time)=>new Date(`${day}T${time||'00:00'}`);
+const fmtDay=d=>d.toLocaleDateString(T[lang].locale,{weekday:'short',day:'numeric',month:'long'});
+const fmtShort=d=>d.toLocaleDateString(T[lang].locale,{day:'numeric',month:'short'});
+
+/* ---------- отрисовка ---------- */
+function applyTexts(){
+  document.documentElement.lang=lang;
+  document.title=(lang==='ru'?'Трекер здоровья':'Health tracker')+' — BIO-HACKER.ONE';
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
+  document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+  $('homeLink').href=lang==='en'?'/en/':'/';
+  $('aName').placeholder='';$('aGo').textContent=t(authMode==='up'?'goUp':'goIn');
+  $('helloTxt').textContent=S.user?t('hello',[S.name||S.user.email]):t('helloAnon');
+}
+function show(which){['loading','authBox','waitBox','app'].forEach(id=>$(id).classList.toggle('hidden',id!==which));
+  $('outBtn').classList.toggle('hidden',!S.user);$('clientsBtn').classList.toggle('hidden',!S.admin);applyTexts();}
+
+function renderTabs(){
+  $('tabs').innerHTML=KINDS.map(k=>`<button class="tab${k===S.tab?' on':''}" data-k="${k}">${esc(t(k))}</button>`).join('');
+  $('tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{S.tab=b.dataset.k;S.form=null;S.editing=null;try{localStorage.setItem('hh-tab',S.tab)}catch(e){}renderDiary();});
+}
+function renderDiary(){
+  renderTabs();
+  const k=S.tab, ro=!!S.viewing;
+  $('secTitle').textContent=t(k+'Title');
+  $('addBtn').classList.toggle('hidden',ro);
+  $('addBtn').textContent=S.form?t('cancel'):'+ '+t('add'+k);
+  $('addBtn').classList.toggle('ghost',!!S.form);
+  $('formBox').innerHTML='';if(S.form&&!ro)renderForm();
+  const list=S.entries.filter(e=>e.kind===k);
+  // сводка воды за сегодня
+  if(k==='drink'){const today=ymd(new Date());const td=list.filter(e=>ymd(new Date(e.at))===today);
+    const all=td.reduce((a,e)=>a+(+e.data.ml||0),0), w=td.filter(e=>showPreset('drink',e.data.drink)===P('drink')[0]).reduce((a,e)=>a+(+e.data.ml||0),0);
+    $('summary').innerHTML=all?`<div class="sum">${esc(t('waterToday',[all.toLocaleString(T[lang].locale),w.toLocaleString(T[lang].locale)]))}</div>`:'';}
+  else $('summary').innerHTML='';
+  if(!list.length){$('list').innerHTML=`<p class="empty">${esc(ro?t('emptyView'):t('empty',[t('add'+k)]))}</p>`;return;}
+  let html='',day='';
+  for(const e of list){const d=new Date(e.at),dk=ymd(d);if(dk!==day){day=dk;html+=`<div class="day">${esc(fmtDay(d))}</div>`;}html+=rowHtml(e,ro);}
+  $('list').innerHTML=html;
+  $('list').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{S.editing=S.entries.find(e=>e.id===b.dataset.edit);S.form=k;renderDiary();$('formBox').scrollIntoView({behavior:'smooth',block:'center'});});
+  $('list').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delEntry(b.dataset.del));
+  $('list').querySelectorAll('img.thumb').forEach(im=>im.onclick=()=>{const o=document.createElement('div');o.className='big';o.innerHTML=`<img src="${im.src}" alt="">`;o.onclick=()=>o.remove();document.body.appendChild(o);});
+  loadPhotos(list);
+}
+function rowHtml(e,ro){
+  const d=new Date(e.at),x=e.data||{};let main='',sub=[],pills=[],thumb='';
+  if(e.kind==='food'){main=x.food||'—';if(x.feel)pills.push(showPreset('feelFood',x.feel));if(x.photo)thumb=`<img class="thumb" data-photo="${esc(x.photo)}" src="${esc(S.photos[x.photo]||'data:,')}" alt="">`;}
+  if(e.kind==='drink'){main=showPreset('drink',x.drink)||'—';pills.push(t('ml',[x.ml||0]));}
+  if(e.kind==='sport'){main=showPreset('sport',x.activity)||'—';pills.push(t('min',[x.minutes||0]));if(x.feel)pills.push(showPreset('feelSport',x.feel));}
+  if(e.kind==='sleep'){const b=new Date(x.bed),w=new Date(x.wake),m=Math.max(0,Math.round((w-b)/60000));
+    main=`🌙 ${hm(b)} → ☀ ${hm(w)}`;sub.push(t('slept',[Math.floor(m/60),m%60]));pills.push('★'.repeat(x.quality||0)+'☆'.repeat(5-(x.quality||0)));
+    if(x.nocturia!=null)pills.push(t('nocturia')+': '+t(x.nocturia?'was':'wasNot'));}
+  if(e.kind==='stool'){main=P('cons')[(x.consistency||3)-1];pills.push(t('pain')+': '+t(x.pain?'yes':'no'));}
+  if(x.comment)sub.push(x.comment);
+  const acts=ro?'':`<div class="acts"><button class="ib" title="${esc(t('edit'))}" aria-label="${esc(t('edit'))}" data-edit="${e.id}">✎</button><button class="ib" title="${esc(t('delBtn'))}" aria-label="${esc(t('delBtn'))}" data-del="${e.id}">🗑</button></div>`;
+  return `<div class="row"><div class="t">${e.kind==='sleep'?'':esc(hm(d))}</div><div class="m"><b>${esc(main)}</b>${sub.map(s=>`<div class="s">${esc(s)}</div>`).join('')}${pills.length?'<div>'+pills.map(p=>`<span class="pill">${esc(p)}</span>`).join('')+'</div>':''}</div>${thumb}${acts}</div>`;
+}
+async function loadPhotos(list){
+  const need=list.map(e=>e.data&&e.data.photo).filter(p=>p&&!S.photos[p]);
+  if(!need.length)return;
+  const {data}=await sb.storage.from(BUCKET).createSignedUrls(need,3600);
+  (data||[]).forEach(r=>{if(r.signedUrl)S.photos[r.path]=r.signedUrl;});
+  document.querySelectorAll('img.thumb').forEach(im=>{const u=S.photos[im.dataset.photo];if(u&&im.src!==u)im.src=u;});
+}
+
+/* ---------- формы ---------- */
+const field=(label,inner,full)=>`<div class="${full?'full':''}"><label class="f">${esc(label)}</label>${inner}</div>`;
+const combo=(id,group,val)=>`<input class="f" id="${id}" list="${id}L" placeholder="${esc(t('pick'))}" value="${esc(showPreset(group,val))}" autocomplete="off"><datalist id="${id}L">${P(group).map(v=>`<option value="${esc(v)}">`).join('')}</datalist>`;
+const seg=(id,a,b,val)=>`<div class="seg" id="${id}" data-v="${val==null?'':val}"><button type="button" data-v="1" class="${val===true?'on':''}">${esc(a)}</button><button type="button" data-v="0" class="${val===false?'on':''}">${esc(b)}</button></div>`;
+let pendingPhoto=null; // {blob, url} или 'remove'
+function renderForm(){
+  const k=S.tab,e=S.editing,x=(e&&e.data)||{},d=e?new Date(e.at):new Date();
+  const dt=field(t('date'),`<input class="f" id="fDate" type="date" value="${ymd(d)}">`)+field(t('time'),`<input class="f" id="fTime" type="time" value="${hm(d)}">`);
+  const cm=field(t('comment'),`<textarea class="f" id="fComment" placeholder="${esc(t('commentPh'))}">${esc(x.comment||'')}</textarea>`,1);
+  let h='';
+  if(k==='food')h=dt+field(t('foodDesc'),`<input class="f" id="fFood" placeholder="${esc(t('foodPh'))}" value="${esc(x.food||'')}">`)
+    +field(t('photo'),`<div class="photo-in"><img id="fPrev" class="${x.photo?'':'hidden'}" src="${esc(S.photos[x.photo]||'')}" alt=""><label class="btn ghost" style="cursor:pointer">${esc(t('choosePhoto'))}<input id="fPhoto" type="file" accept="image/*" class="hidden"></label><button type="button" class="ib ${x.photo?'':'hidden'}" id="fNoPhoto" title="${esc(t('removePhoto'))}">✕</button></div>`)
+    +field(t('feelFood'),combo('fFeel','feelFood',x.feel),1)+cm;
+  if(k==='drink')h=dt+field(t('volume'),`<input class="f" id="fMl" type="number" inputmode="numeric" min="1" max="5000" value="${x.ml||250}">`)+field(t('drinkName'),combo('fDrink','drink',x.drink??P('drink')[0]))+cm;
+  if(k==='sport')h=field(t('date'),`<input class="f" id="fDate" type="date" value="${ymd(d)}">`,1)+field(t('activity'),combo('fAct','sport',x.activity))
+    +field(t('minutes'),`<input class="f" id="fMin" type="number" inputmode="numeric" min="1" max="1440" value="${x.minutes||30}">`)+field(t('feelSport'),combo('fFeel','feelSport',x.feel),1)+cm;
+  if(k==='sleep'){const b=x.bed?new Date(x.bed):null,w=x.wake?new Date(x.wake):null;
+    h=field(t('wakeDate'),`<input class="f" id="fDate" type="date" value="${ymd(w||d)}">`,1)+field('🌙 '+t('bed'),`<input class="f" id="fBed" type="time" value="${b?hm(b):'22:30'}">`)+field('☀ '+t('wake'),`<input class="f" id="fWake" type="time" value="${w?hm(w):'07:00'}">`)
+    +field(t('quality'),`<div class="range"><input id="fQ" type="range" min="1" max="5" step="1" value="${x.quality||3}"><b id="fQv">${x.quality||3}</b></div><div class="rlab"><span>${esc(t('q1'))}</span><span>${esc(t('q5'))}</span></div>`,1)
+    +field(t('nocturia'),seg('fNoc',t('was'),t('wasNot'),x.nocturia??null),1)+cm;}
+  if(k==='stool')h=dt+field(t('consistency'),`<select class="f" id="fCons"><option value="">${esc(t('chooseCons'))}</option>${P('cons').map((v,i)=>`<option value="${i+1}"${x.consistency===i+1?' selected':''}>${esc(v)}</option>`).join('')}</select>`)
+    +field(t('pain'),seg('fPain',t('yes'),t('no'),x.pain??false))+cm;
+  h+=`<div class="full"><button class="btn wide" id="fSave" type="submit">${esc(t(e?'save':'add'))}</button><div class="err hidden" id="fErr"></div></div>`;
+  $('formBox').innerHTML=`<form class="entry" id="fForm" novalidate>${h}</form>`;
+  pendingPhoto=null;
+  document.querySelectorAll('#fForm .seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.onclick=()=>{s.dataset.v=b.dataset.v;s.querySelectorAll('button').forEach(o=>o.classList.toggle('on',o===b));}));
+  if($('fQ'))$('fQ').oninput=()=>$('fQv').textContent=$('fQ').value;
+  if($('fPhoto'))$('fPhoto').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;const blob=await shrink(f);pendingPhoto={blob,url:URL.createObjectURL(blob)};$('fPrev').src=pendingPhoto.url;$('fPrev').classList.remove('hidden');$('fNoPhoto').classList.remove('hidden');};
+  if($('fNoPhoto'))$('fNoPhoto').onclick=()=>{pendingPhoto='remove';$('fPrev').classList.add('hidden');$('fNoPhoto').classList.add('hidden');$('fPhoto').value='';};
+  $('fForm').onsubmit=ev=>{ev.preventDefault();saveEntry();};
+}
+// уменьшаем фото до 1280 px, чтобы быстро загружалось
+function shrink(file){return new Promise(res=>{const img=new Image();img.onload=()=>{const m=1280,s=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>res(b||file),'image/jpeg',.82);URL.revokeObjectURL(img.src);};img.onerror=()=>res(file);img.src=URL.createObjectURL(file);});}
+const val=id=>($(id)?.value||'').trim();
+const segVal=id=>{const v=$(id).dataset.v;return v===''?null:v==='1';};
+function fail(msg){$('fErr').textContent=msg;$('fErr').classList.remove('hidden');}
+async function saveEntry(){
+  const k=S.tab,e=S.editing,old=(e&&e.data)||{};let at,data;
+  const day=val('fDate')||ymd(new Date());
+  if(k==='food'){data={food:val('fFood'),feel:val('fFeel'),comment:val('fComment'),photo:old.photo||null};at=join(day,val('fTime'));
+    if(!data.food&&!data.photo&&!(pendingPhoto&&pendingPhoto.blob))return fail(t('needFood'));}
+  if(k==='drink'){data={drink:val('fDrink'),ml:Math.max(0,parseInt(val('fMl'))||0),comment:val('fComment')};at=join(day,val('fTime'));if(!data.drink||!data.ml)return fail(t('needVal'));}
+  if(k==='sport'){data={activity:val('fAct'),minutes:Math.max(0,parseInt(val('fMin'))||0),feel:val('fFeel'),comment:val('fComment')};at=join(day,e?hm(new Date(e.at)):hm(new Date()));if(!data.activity)return fail(t('needVal'));}
+  if(k==='sleep'){const w=join(day,val('fWake')||'07:00');let b=join(day,val('fBed')||'22:30');if(b>=w)b=new Date(b.getTime()-864e5); // легли накануне
+    data={bed:b.toISOString(),wake:w.toISOString(),quality:+$('fQ').value,nocturia:segVal('fNoc'),comment:val('fComment')};at=w;}
+  if(k==='stool'){data={consistency:parseInt(val('fCons'))||0,pain:!!segVal('fPain'),comment:val('fComment')};at=join(day,val('fTime'));if(!data.consistency)return fail(t('needVal'));}
+  $('fSave').disabled=true;$('fSave').textContent=t('saving');
+  try{
+    if(k==='food'&&pendingPhoto){
+      if(old.photo)await sb.storage.from(BUCKET).remove([old.photo]);
+      data.photo=null;
+      if(pendingPhoto.blob){const path=`${S.user.id}/${crypto.randomUUID()}.jpg`;
+        const up=await sb.storage.from(BUCKET).upload(path,pendingPhoto.blob,{contentType:'image/jpeg'});if(up.error)throw up.error;
+        data.photo=path;S.photos[path]=pendingPhoto.url;}
+    }
+    const row={kind:k,at:at.toISOString(),data};
+    const r=e?await sb.from('hh_entries').update(row).eq('id',e.id).select().single():await sb.from('hh_entries').insert(row).select().single();
+    if(r.error)throw r.error;
+    S.entries=S.entries.filter(x=>x.id!==r.data.id).concat(r.data).sort((a,b)=>new Date(b.at)-new Date(a.at));
+    S.form=null;S.editing=null;renderDiary();
+  }catch(err){console.error(err);fail(dbErr(err)||t('errSave'));$('fSave').disabled=false;$('fSave').textContent=t(e?'save':'add');}
+}
+function dbErr(err){const m=String(err&&(err.message||err.code)||'');return /hh_|relation|schema cache|bucket/i.test(m)?t('errDb'):'';}
+async function delEntry(id){
+  if(!confirm(t('del')))return;
+  const e=S.entries.find(x=>x.id===id);
+  const r=await sb.from('hh_entries').delete().eq('id',id);
+  if(r.error){alert(t('errSave'));return;}
+  if(e&&e.data&&e.data.photo)sb.storage.from(BUCKET).remove([e.data.photo]);
+  S.entries=S.entries.filter(x=>x.id!==id);renderDiary();
+}
+
+/* ---------- загрузка данных ---------- */
+async function loadEntries(uid){
+  const r=await sb.from('hh_entries').select('*').eq('user_id',uid).order('at',{ascending:false}).limit(2000);
+  if(r.error)throw r.error;return r.data||[];
+}
+async function openDiary(uid,name){
+  S.viewing=uid&&uid!==S.user.id?uid:null;S.viewName=name||'';S.form=null;S.editing=null;
+  $('clientsBox').classList.add('hidden');$('diary').classList.remove('hidden');
+  $('viewBanner').classList.toggle('hidden',!S.viewing);$('viewName').textContent=S.viewing?t('clientDiary',[name]):'';
+  $('list').innerHTML=`<p class="empty">${esc(t('loading'))}</p>`;
+  try{S.entries=await loadEntries(S.viewing||S.user.id);}catch(err){S.entries=[];renderDiary();$('list').innerHTML=`<p class="err">${esc(dbErr(err)||t('errGeneric',[err.message]))}</p>`;return;}
+  renderDiary();
+}
+async function openClients(){
+  $('diary').classList.add('hidden');$('viewBanner').classList.add('hidden');$('clientsBox').classList.remove('hidden');
+  $('clientsList').innerHTML=`<p class="empty">${esc(t('loading'))}</p>`;
+  const [p,e]=await Promise.all([sb.from('hh_profiles').select('*').order('name'),sb.from('hh_entries').select('user_id,at').order('at',{ascending:false}).limit(20000)]);
+  if(p.error||e.error){$('clientsList').innerHTML=`<p class="err">${esc(dbErr(p.error||e.error)||t('errSave'))}</p>`;return;}
+  const stat={};(e.data||[]).forEach(r=>{const s=stat[r.user_id]||(stat[r.user_id]={n:0,last:r.at});s.n++;});
+  const ps=(p.data||[]).slice().sort((a,b)=>((stat[b.user_id]||{}).last||'').localeCompare((stat[a.user_id]||{}).last||''));
+  if(!ps.length){$('clientsList').innerHTML=`<p class="empty">${esc(t('noClients'))}</p>`;return;}
+  $('clientsList').innerHTML=ps.map(c=>{const s=stat[c.user_id];const nm=c.name||'—';
+    return `<button class="client" data-u="${c.user_id}" data-n="${esc(nm)}"><span><b>${esc(nm)}</b>${c.user_id===S.user.id?` <small style="display:inline">(${esc(t('you'))})</small>`:''}<small>${esc(s?t('entries',[s.n])+' · '+t('lastEntry',[fmtShort(new Date(s.last))]):t('never'))}</small></span><span aria-hidden="true">›</span></button>`;}).join('');
+  $('clientsList').querySelectorAll('.client').forEach(b=>b.onclick=()=>openDiary(b.dataset.u,b.dataset.n));
+}
+
+/* ---------- вход ---------- */
+let authMode='in',waitTimer=null,waitCreds=null;
+function setMode(m){authMode=m;$('modeIn').classList.toggle('on',m==='in');$('modeUp').classList.toggle('on',m==='up');$('nameFld').classList.toggle('hidden',m!=='up');
+  $('aPass').autocomplete=m==='up'?'new-password':'current-password';$('aErr').classList.add('hidden');applyTexts();}
+$('modeIn').onclick=()=>setMode('in');$('modeUp').onclick=()=>setMode('up');
+function aFail(m){$('aErr').textContent=m;$('aErr').classList.remove('hidden');}
+$('aGo').onclick=async()=>{
+  const email=$('aEmail').value.trim(),password=$('aPass').value,name=$('aName').value.trim();
+  if(authMode==='up'&&!name)return aFail(t('errName'));
+  if(!/^\S+@\S+\.\S+$/.test(email))return aFail(t('errEmail'));
+  if(password.length<6)return aFail(t('errPass'));
+  $('aErr').classList.add('hidden');$('aGo').disabled=true;
+  try{
+    if(authMode==='in'){const r=await sb.auth.signInWithPassword({email,password});
+      if(r.error)return aFail(/confirm/i.test(r.error.message)?t('errNotConfirmed'):/invalid/i.test(r.error.message)?t('errLogin'):t('errGeneric',[r.error.message]));}
+    else{const r=await sb.auth.signUp({email,password,options:{data:{name},emailRedirectTo:location.origin+location.pathname}});
+      if(r.error)return aFail(/registered|exists/i.test(r.error.message)?t('errExists'):t('errGeneric',[r.error.message]));
+      if(r.data.user&&Array.isArray(r.data.user.identities)&&!r.data.user.identities.length)return aFail(t('errExists'));
+      if(!r.data.session)startWait(email,password);}
+  }finally{$('aGo').disabled=false;}
+};
+$('aPass').onkeydown=e=>{if(e.key==='Enter')$('aGo').click();};
+// после регистрации пробуем войти каждые 15 с — как только почта подтверждена, вход происходит сам
+function startWait(email,password){waitCreds={email,password};$('waitTxt').textContent=t('waitTxt',[email]);show('waitBox');clearInterval(waitTimer);waitTimer=setInterval(tryWait,15000);}
+async function tryWait(){if(!waitCreds||document.hidden)return;const r=await sb.auth.signInWithPassword(waitCreds);if(!r.error){clearInterval(waitTimer);waitCreds=null;}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&waitCreds)tryWait();});
+$('waitBack').onclick=()=>{clearInterval(waitTimer);waitCreds=null;show('authBox');};
+$('outBtn').onclick=async()=>{await sb.auth.signOut();};
+$('clientsBtn').onclick=()=>openClients();
+$('clientsClose').onclick=()=>openDiary(null);
+$('viewBack').onclick=()=>openClients();
+$('addBtn').onclick=()=>{S.form=S.form?null:S.tab;S.editing=null;renderDiary();};
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('hh-lang',lang)}catch(e){}
+  if(S.user&&!$('app').classList.contains('hidden')){if(!$('clientsBox').classList.contains('hidden'))openClients();else{$('viewName').textContent=S.viewing?t('clientDiary',[S.viewName]):'';renderDiary();}}applyTexts();});
+
+let current; // undefined = ещё не проверяли
+async function onSession(session){
+  const u=(session&&session.user)||null;
+  if(current!==undefined&&(u&&u.id)===(current&&current.id))return;current=u;
+  if(!u){S.user=null;S.admin=false;S.entries=[];S.photos={};show('authBox');return;}
+  S.user=u;show('loading');
+  const meta=(u.user_metadata&&u.user_metadata.name)||'';
+  try{
+    const p=await sb.from('hh_profiles').select('name').eq('user_id',u.id).maybeSingle();
+    if(p.error)throw p.error;
+    if(p.data)S.name=p.data.name||meta;else{S.name=meta||u.email.split('@')[0];await sb.from('hh_profiles').insert({name:S.name});}
+    const a=await sb.rpc('hh_is_admin');S.admin=!!a.data;
+  }catch(err){S.name=meta;console.error(err);}
+  show('app');openDiary(null);
+}
+sb.auth.onAuthStateChange((_ev,session)=>{setTimeout(()=>onSession(session),0);});
+applyTexts();setMode('in');
+sb.auth.getSession().then(({data})=>onSession(data.session));
+</script>
+</body>
+</html>

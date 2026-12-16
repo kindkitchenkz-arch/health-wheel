@@ -31,3 +31,10 @@
 - Сайт EN: `site/public/en/index.html` → https://bio-hacker.one/en/ (картинки `../img/`; тема письма «Consultation request (EN) — имя»; карточка колеса ведёт на `/en/` анкеты).
 - Переключатель «EN | RU» вверху на всех четырёх страницах. `/nutrition-wheel-en` → анкета EN.
 - Меняешь текст на русской странице — поправь и английскую (и наоборот).
+
+## Трекер здоровья (16 дек 2026)
+- `site/public/tracker/` → https://bio-hacker.one/tracker/ (и one.biohacker.workers.dev/tracker/). Одна страница + `supabase.js` (UMD supabase-js 2.120.0, лежит рядом, без CDN). Копировать в bio-hacker-site- вместе с сайтом.
+- Данные — в Supabase-проекте Plan Space (cjqwqngxreahfntpwcvb), отдельные таблицы `hh_profiles`, `hh_entries` (kind food/drink/sport/sleep/stool, `at`, `data` jsonb), `hh_admins`, папка фото `hh-photos` (`<user_id>/<uuid>.jpg`). Схема и правила доступа — `tracker/schema.sql`, пользователь выполняет её сам в SQL Editor. Админ (видит всех клиентов, кнопка «Клиенты») — строка в `hh_admins`.
+- Вход по почте/паролю; после регистрации — проба входа каждые 15 с (как в Plan Space). Сессия хранится под ключом `hh-tracker-auth`.
+- Готовые варианты (ощущения, напитки, спорт) сохраняются текстом; на экране переводятся, если совпадают с готовым вариантом RU/EN. Консистенция стула — число 1–5.
+- Раздел «Рецепты» из старого трекера пока не сделан.
