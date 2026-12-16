@@ -31,13 +31,16 @@ header.top{background:#386651;color:#fff;padding:18px 16px 22px}
 main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:18px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:1 0 auto;border:0;background:none;padding:10px 14px;border-radius:10px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;font-size:15px}
+.tab{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:1 0 auto;border:0;background:none;padding:10px 14px;border-radius:10px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;font-size:15px}
 .tab.on{background:var(--green);color:var(--green-ink)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
 .chead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.chead h2{font-size:20px;margin:0}
+.chead h2{font-size:20px;margin:0;display:flex;align-items:center;gap:12px;font-weight:600}
+.sico{width:36px;height:36px;border-radius:10px;background:var(--soft);display:grid;place-items:center;color:var(--muted)}
+.sico svg{width:18px;height:18px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--green);background:var(--green);color:var(--green-ink);border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer;font-size:15px}
 .btn.ghost{background:transparent;color:var(--green)}
+.btn.add{background:#d9c7a5;border-color:#d9c7a5;color:#3b3325;font-size:14px;padding:8px 14px}
 .btn.wide{width:100%}
 .btn[disabled]{opacity:.6;cursor:default}
 .note{color:var(--muted);font-size:14px;margin:8px 0 0}
@@ -183,7 +186,7 @@ const T={
   foodTitle:'Дневник питания',drinkTitle:'Вода и другие напитки',sportTitle:'Физическая активность',sleepTitle:'Сон',stoolTitle:'Стул',
   addfood:'Добавить приём пищи',adddrink:'Добавить напиток',addsport:'Добавить активность',addsleep:'Добавить сон',addstool:'Добавить запись',cancel:'Отмена',
   date:'Дата',time:'Время',foodDesc:'Что вы ели (можно кратко) и/или фото блюда',foodPh:'напр. Авокадо тост',photo:'Фото еды',choosePhoto:'Выбрать фото',removePhoto:'Убрать фото',
-  feelFood:'Ощущение после еды (через 30–60 мин)',pick:'Выберите или введите свой вариант',comment:'Комментарий (необязательно)',commentPh:'Дополнительные заметки…',
+  feelFood:'Ощущение после еды (через 30–60 мин)',pick:'Выберите или введите свой вариант',ownVariant:'Ввести свой вариант',ownPh:'Напишите свой вариант',comment:'Комментарий (необязательно)',commentPh:'Дополнительные заметки…',
   save:'Сохранить',add:'Добавить',saving:'Сохраняем…',volume:'Объём (мл)',drinkName:'Напиток',activity:'Вид активности',minutes:'Длительность (мин)',feelSport:'Самочувствие после',
   wakeDate:'Дата (день, когда проснулись)',bed:'Лёг(ла) спать',wake:'Встал(а)',quality:'Качество сна (1–5)',q1:'Беспокойно',q5:'Глубокий и восстанавливающий',
   nocturia:'Ночное мочеиспускание',was:'Было',wasNot:'Не было',consistency:'Консистенция',chooseCons:'Выберите консистенцию',pain:'Боль',yes:'Да',no:'Нет',
@@ -207,7 +210,7 @@ const T={
   foodTitle:'Food diary',drinkTitle:'Water and other drinks',sportTitle:'Physical activity',sleepTitle:'Sleep',stoolTitle:'Stool',
   addfood:'Add a meal',adddrink:'Add a drink',addsport:'Add activity',addsleep:'Add sleep',addstool:'Add entry',cancel:'Cancel',
   date:'Date',time:'Time',foodDesc:'What you ate (briefly) and/or a photo of the meal',foodPh:'e.g. Avocado toast',photo:'Meal photo',choosePhoto:'Choose photo',removePhoto:'Remove photo',
-  feelFood:'How you felt after eating (30–60 min later)',pick:'Choose or type your own',comment:'Comment (optional)',commentPh:'Additional notes…',
+  feelFood:'How you felt after eating (30–60 min later)',pick:'Choose or type your own',ownVariant:'Enter your own',ownPh:'Type your own',comment:'Comment (optional)',commentPh:'Additional notes…',
   save:'Save',add:'Add',saving:'Saving…',volume:'Volume (ml)',drinkName:'Drink',activity:'Type of activity',minutes:'Duration (min)',feelSport:'How you felt after',
   wakeDate:'Date (the day you woke up)',bed:'Went to bed',wake:'Woke up',quality:'Sleep quality (1–5)',q1:'Restless',q5:'Deep and restorative',
   nocturia:'Night-time urination',was:'Yes',wasNot:'No',consistency:'Consistency',chooseCons:'Choose consistency',pain:'Pain',yes:'Yes',no:'No',
@@ -231,6 +234,11 @@ function showPreset(group,v){if(!v)return '';for(const l of ['ru','en']){const i
 
 /* ---------- состояние ---------- */
 const KINDS=['food','drink','sport','sleep','stool'];
+const SVG=d=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const TAB_ICON={food:SVG('<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>'),
+ drink:SVG('<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/>'),
+ sport:SVG('<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>'),sleep:SVG('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'),
+ stool:SVG('<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>')};
 const S={user:null,name:'',admin:false,tab:'food',entries:[],viewing:null,viewName:'',form:null,editing:null,photos:{},clients:null};
 try{const s=localStorage.getItem('hh-tab');if(KINDS.includes(s))S.tab=s;}catch(e){}
 
@@ -256,16 +264,16 @@ function show(which){['loading','authBox','waitBox','app'].forEach(id=>$(id).cla
   $('outBtn').classList.toggle('hidden',!S.user);$('clientsBtn').classList.toggle('hidden',!S.admin);applyTexts();}
 
 function renderTabs(){
-  $('tabs').innerHTML=KINDS.map(k=>`<button class="tab${k===S.tab?' on':''}" data-k="${k}">${esc(t(k))}</button>`).join('');
+  $('tabs').innerHTML=KINDS.map(k=>`<button class="tab${k===S.tab?' on':''}" data-k="${k}">${TAB_ICON[k]} ${esc(t(k))}</button>`).join('');
   $('tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{S.tab=b.dataset.k;S.form=null;S.editing=null;try{localStorage.setItem('hh-tab',S.tab)}catch(e){}renderDiary();});
 }
 function renderDiary(){
   renderTabs();
   const k=S.tab, ro=!!S.viewing;
-  $('secTitle').textContent=ICON[k]+'  '+t(k+'Title');
+  $('secTitle').innerHTML=`<span class="sico">${TAB_ICON[k]}</span>${esc(t(k+'Title'))}`;
   $('addBtn').classList.toggle('hidden',ro);
   $('addBtn').textContent=S.form?t('cancel'):'+ '+t('add'+k);
-  $('addBtn').classList.toggle('ghost',!!S.form);
+  $('addBtn').classList.toggle('ghost',!!S.form);$('addBtn').classList.toggle('add',!S.form);
   $('formBox').innerHTML='';if(S.form&&!ro)renderForm();
   const list=S.entries.filter(e=>e.kind===k);
   // сводка воды за сегодня
@@ -305,7 +313,10 @@ async function loadPhotos(list){
 
 /* ---------- формы ---------- */
 const field=(label,inner,full)=>`<div class="${full?'full':''}"><label class="f">${esc(label)}</label>${inner}</div>`;
-const combo=(id,group,val)=>`<input class="f" id="${id}" list="${id}L" placeholder="${esc(t('pick'))}" value="${esc(showPreset(group,val))}" autocomplete="off"><datalist id="${id}L">${P(group).map(v=>`<option value="${esc(v)}">`).join('')}</datalist>`;
+// выпадающий список готовых вариантов + «Ввести свой вариант»
+const combo=(id,group,val)=>{const v=showPreset(group,val||''),i=P(group).indexOf(v),own=!!v&&i<0;
+  return `<select class="f" data-combo="${id}"><option value="" disabled${v?'':' selected'}>${esc(t('pick'))}</option>${P(group).map((o,j)=>`<option value="${j}"${j===i?' selected':''}>${esc(o)}</option>`).join('')}<option value="own"${own?' selected':''}>${esc(t('ownVariant'))}</option></select>`
+   +`<input class="f${own?'':' hidden'}" id="${id}" style="margin-top:8px" placeholder="${esc(t('ownPh'))}" value="${esc(v)}" autocomplete="off">`;};
 const seg=(id,a,b,val)=>`<div class="seg" id="${id}" data-v="${val==null?'':val}"><button type="button" data-v="1" class="${val===true?'on':''}">${esc(a)}</button><button type="button" data-v="0" class="${val===false?'on':''}">${esc(b)}</button></div>`;
 let pendingPhoto=null; // {blob, url} или 'remove'
 function renderForm(){
@@ -328,6 +339,8 @@ function renderForm(){
   h+=`<div class="full"><button class="btn wide" id="fSave" type="submit">${esc(t(e?'save':'add'))}</button><div class="err hidden" id="fErr"></div></div>`;
   $('formBox').innerHTML=`<form class="entry" id="fForm" novalidate>${h}</form>`;
   pendingPhoto=null;
+  document.querySelectorAll('#fForm select[data-combo]').forEach(s=>s.onchange=()=>{const inp=$(s.dataset.combo);
+    if(s.value==='own'){inp.value='';inp.classList.remove('hidden');inp.focus();}else{inp.value=s.options[s.selectedIndex].text;inp.classList.add('hidden');}});
   document.querySelectorAll('#fForm .seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.onclick=()=>{s.dataset.v=b.dataset.v;s.querySelectorAll('button').forEach(o=>o.classList.toggle('on',o===b));}));
   if($('fQ'))$('fQ').oninput=()=>$('fQv').textContent=$('fQ').value;
   if($('fPhoto'))$('fPhoto').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;const blob=await shrink(f);pendingPhoto={blob,url:URL.createObjectURL(blob)};$('fPrev').src=pendingPhoto.url;$('fPrev').classList.remove('hidden');$('fNoPhoto').classList.remove('hidden');};
