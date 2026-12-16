@@ -18,3 +18,4 @@
 
 ## Исходный код с Replit (16 дек 2026)
 - Оригинальный проект bio-hacker.one (React + Express, Replit) выгружен в репозиторий `kindkitchenkz-arch/Bio-hackerone`. Оттуда взяты фото для `site/public/img/` (hero.jpg — фон первого экрана, aigerim.jpg, dinara.jpg). Там же английская версия анкеты (`client/src/pages/nutrition-wheel-en.tsx`).
+- `site/public/_redirects`: старые ссылки bio-hacker.one/nutrition-wheel и /nutrition-wheel-en ведут на healthwheel (английской версии анкеты пока нет — временно на русскую).
