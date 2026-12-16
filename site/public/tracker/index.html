@@ -5,31 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Трекер здоровья — BIO-HACKER.ONE</title>
 <meta name="description" content="Дневник питания, воды, активности, сна и стула.">
-<meta name="theme-color" content="#386651">
+<meta name="theme-color" content="#5e7b69">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1d1f1e;--muted:#6f7471;--line:#e3e6e4;--soft:#f3f5f4;--bg:#fafafa;--card:#fff;--green:#386651;--green-ink:#fff;--sand:#d9c7a5;--warn:#b4472e;--chip:#e9f0ec}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#eef2f0;--muted:#9aa5a0;--line:#2f3733;--soft:#222826;--bg:#141816;--card:#1b201d;--green:#5d9a7c;--green-ink:#0f1411;--warn:#e88a73;--chip:#24312b}}
-:root[data-theme="dark"]{--ink:#eef2f0;--muted:#9aa5a0;--line:#2f3733;--soft:#222826;--bg:#141816;--card:#1b201d;--green:#5d9a7c;--green-ink:#0f1411;--warn:#e88a73;--chip:#24312b}
+:root{--ink:#1f1f1f;--muted:#737373;--line:#e6e2dc;--soft:#f3f0ea;--bg:#fbfaf8;--card:#fff;--green:#56735f;--green-ink:#fff;--head:#5e7b69;--sand:#ddd3bd;--sand-ink:#54472f;--peach:#e3cfb0;--tabs:#f1ede6;--warn:#b4472e;--chip:#eef1ec}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--head:#2f4237;--tabs:#222826;--sand:#5a4f3c;--sand-ink:#f3ead8;--peach:#6b5a40;--ink:#eef2f0;--muted:#9aa5a0;--line:#2f3733;--soft:#222826;--bg:#141816;--card:#1b201d;--green:#5d9a7c;--green-ink:#0f1411;--warn:#e88a73;--chip:#24312b}}
+:root[data-theme="dark"]{--head:#2f4237;--tabs:#222826;--sand:#5a4f3c;--sand-ink:#f3ead8;--peach:#6b5a40;--ink:#eef2f0;--muted:#9aa5a0;--line:#2f3733;--soft:#222826;--bg:#141816;--card:#1b201d;--green:#5d9a7c;--green-ink:#0f1411;--warn:#e88a73;--chip:#24312b}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
 .hidden{display:none !important}
-header.top{background:#386651;color:#fff;padding:18px 16px 22px}
+header.top{background:var(--head);color:#fff;padding:18px 16px 22px}
 .top .in{max-width:860px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
 .brand{letter-spacing:.3em;font-size:13px;font-weight:500;opacity:.9;flex:1 1 auto}
 .brand a{color:inherit;text-decoration:none}
 .hbtns{display:flex;gap:8px;flex-wrap:wrap}
-.hb{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none}
+.hb{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.14);color:#fff;border-radius:8px;padding:6px 14px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none}
+.hb.out{background:var(--peach);border-color:var(--peach);color:var(--sand-ink)}
 .hb.on{background:#fff;color:#1d1f1e;border-color:#fff}
 .hello{flex-basis:100%;margin:6px 0 0}
 .hello h1{font-size:clamp(24px,6vw,30px);margin:0;line-height:1.2}
 .hello p{margin:6px 0 0;opacity:.85;font-size:15px;max-width:640px}
 main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:18px;scrollbar-width:none}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px;background:var(--tabs);border:1px solid var(--line);border-radius:14px;margin-bottom:18px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:1 0 auto;border:0;background:none;padding:10px 14px;border-radius:10px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;font-size:15px}
 .tab.on{background:var(--green);color:var(--green-ink)}
@@ -40,7 +41,7 @@ main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
 .sico svg{width:18px;height:18px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--green);background:var(--green);color:var(--green-ink);border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer;font-size:15px}
 .btn.ghost{background:transparent;color:var(--green)}
-.btn.add{background:#d9c7a5;border-color:#d9c7a5;color:#3b3325;font-size:14px;padding:8px 14px}
+.btn.add{background:var(--sand);border-color:var(--sand);color:var(--sand-ink);font-size:14px;padding:8px 14px}
 .btn.wide{width:100%}
 .btn[disabled]{opacity:.6;cursor:default}
 .note{color:var(--muted);font-size:14px;margin:8px 0 0}
@@ -115,7 +116,7 @@ footer a{color:inherit}
     <div class="hbtns">
       <button class="hb" data-lang="en">EN</button><button class="hb" data-lang="ru">RU</button>
       <button class="hb hidden" id="clientsBtn" data-t="admin"></button>
-      <button class="hb hidden" id="outBtn" data-t="signOut"></button>
+      <button class="hb out hidden" id="outBtn" data-t="signOut"></button>
     </div>
     <div class="hello">
       <h1 id="helloTxt"></h1>
