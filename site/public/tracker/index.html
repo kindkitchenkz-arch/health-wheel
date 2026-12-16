@@ -79,6 +79,22 @@ input.f:focus,select.f:focus,textarea.f:focus{outline:2px solid var(--green);out
 .banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--chip);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-weight:600}
 .client{display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:14px 4px;cursor:pointer}
 .client:last-child{border-bottom:0}
+.cl{border:1px solid var(--line);border-radius:14px;margin-top:12px;background:var(--card);overflow:hidden}
+.cl .client{border:0;padding:14px 16px}
+.ava{width:40px;height:40px;border-radius:50%;background:var(--chip);color:var(--green);display:grid;place-items:center;font-weight:700;flex:none}
+.who{display:flex;gap:12px;align-items:center;min-width:0}
+.who small{overflow-wrap:anywhere}
+.chev{transition:transform .2s;color:var(--muted)}
+.cl.open .chev{transform:rotate(180deg)}
+.cbody{padding:0 16px 16px;border-top:1px solid var(--line)}
+.cbody h3{font-size:16px;margin:20px 0 8px;display:flex;gap:8px;align-items:center}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.at{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+table.at th{text-align:left;color:var(--muted);font-weight:500;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+table.at td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.at td.nw{white-space:nowrap}
+table.at .thumb{width:44px;height:44px}
+.tag{display:inline-block;background:#f6e7c8;color:#7a5a17;border-radius:6px;padding:1px 8px;font-size:13px}
 .client small{color:var(--muted);display:block;font-weight:400}
 .big{position:fixed;inset:0;background:rgba(0,0,0,.8);display:grid;place-items:center;z-index:9;padding:16px;cursor:zoom-out}
 .big img{max-width:100%;max-height:100%;border-radius:12px}
@@ -173,7 +189,7 @@ const T={
   needFood:'Напишите, что ели, или добавьте фото',needVal:'Заполните это поле',errSave:'Не получилось сохранить. Проверьте интернет и попробуйте ещё раз.',
   errDb:'База трекера ещё не настроена (нужно выполнить tracker/schema.sql в Supabase).',errLogin:'Неверная почта или пароль.',errNotConfirmed:'Почта ещё не подтверждена — откройте письмо и нажмите ссылку.',
   errEmail:'Проверьте почту',errPass:'Пароль — не меньше 6 символов',errName:'Напишите имя',errExists:'Такая почта уже зарегистрирована — войдите.',errGeneric:'Ошибка: {0}',
-  noClients:'Клиентов пока нет.',entries:'записей: {0}',lastEntry:'последняя: {0}',never:'записей нет',you:'вы',
+  noClients:'Клиентов пока нет.',thFood:'Еда',thFeel:'Ощущение',thDrink:'Напиток',thType:'Тип',thDur:'Длительность',thWell:'Самочувствие',thBed:'Лёг спать',thWake:'Проснулся',thQual:'Качество',thCons:'Консистенция',thComment:'Комментарий',woke:'Просыпался ночью',entries:'записей: {0}',lastEntry:'последняя: {0}',never:'записей нет',you:'вы',
   presets:{feelFood:['Лёгкость / стабильная энергия','Сонливость / туман в голове','Слабость / упадок энергии','Тяжесть в желудке','Вздутие / бурление','Колики / спазмы','Тошнота'],
    drink:['Вода','Чай','Кофе','Сок','Молоко','Смузи','Другое'],sport:['Йога','Ходьба','Бег','Бассейн','Силовые тренировки'],
    feelSport:['Лёгкость в теле','Приятная усталость','Стабильная энергия / бодрость','Разбитость или сильная усталость','Тошнота / головокружение','Дрожь в мышцах или тяжёлое дыхание'],
@@ -197,7 +213,7 @@ const T={
   needFood:'Write what you ate or add a photo',needVal:'Please fill in this field',errSave:'Could not save. Please check your internet connection and try again.',
   errDb:'The tracker database is not set up yet (run tracker/schema.sql in Supabase).',errLogin:'Wrong email or password.',errNotConfirmed:'Your email is not confirmed yet — open the email and click the link.',
   errEmail:'Please check your email',errPass:'Password must be at least 6 characters',errName:'Please enter your name',errExists:'This email is already registered — please sign in.',errGeneric:'Error: {0}',
-  noClients:'No clients yet.',entries:'entries: {0}',lastEntry:'last: {0}',never:'no entries',you:'you',
+  noClients:'No clients yet.',thFood:'Food',thFeel:'Feeling',thDrink:'Drink',thType:'Type',thDur:'Duration',thWell:'Feeling',thBed:'Went to bed',thWake:'Woke up',thQual:'Quality',thCons:'Consistency',thComment:'Comment',woke:'Woke up at night',entries:'entries: {0}',lastEntry:'last: {0}',never:'no entries',you:'you',
   presets:{feelFood:['Lightness / steady energy','Sleepiness / brain fog','Weakness / low energy','Heaviness in the stomach','Bloating / rumbling','Colic / cramps','Nausea'],
    drink:['Water','Tea','Coffee','Juice','Milk','Smoothie','Other'],sport:['Yoga','Walking','Running','Swimming','Strength training'],
    feelSport:['Lightness in the body','Pleasant tiredness','Steady energy / alertness','Exhaustion or severe fatigue','Nausea / dizziness','Muscle trembling or heavy breathing'],
@@ -372,15 +388,43 @@ async function openDiary(uid,name){
 async function openClients(){
   $('diary').classList.add('hidden');$('viewBanner').classList.add('hidden');$('clientsBox').classList.remove('hidden');
   $('clientsList').innerHTML=`<p class="empty">${esc(t('loading'))}</p>`;
-  const [p,e]=await Promise.all([sb.from('hh_profiles').select('*').order('name'),sb.from('hh_entries').select('user_id,at').order('at',{ascending:false}).limit(20000)]);
+  const [p,e]=await Promise.all([sb.from('hh_profiles').select('*').order('name'),sb.from('hh_entries').select('user_id,at').order('at',{ascending:false}).limit(50000)]);
   if(p.error||e.error){$('clientsList').innerHTML=`<p class="err">${esc(dbErr(p.error||e.error)||t('errSave'))}</p>`;return;}
   const stat={};(e.data||[]).forEach(r=>{const s=stat[r.user_id]||(stat[r.user_id]={n:0,last:r.at});s.n++;});
   const ps=(p.data||[]).slice().sort((a,b)=>((stat[b.user_id]||{}).last||'').localeCompare((stat[a.user_id]||{}).last||''));
   if(!ps.length){$('clientsList').innerHTML=`<p class="empty">${esc(t('noClients'))}</p>`;return;}
   $('clientsList').innerHTML=ps.map(c=>{const s=stat[c.user_id];const nm=c.name||'—';
-    return `<button class="client" data-u="${c.user_id}" data-n="${esc(nm)}"><span><b>${esc(nm)}</b>${c.user_id===S.user.id?` <small style="display:inline">(${esc(t('you'))})</small>`:''}<small>${esc(s?t('entries',[s.n])+' · '+t('lastEntry',[fmtShort(new Date(s.last))]):t('never'))}</small></span><span aria-hidden="true">›</span></button>`;}).join('');
-  $('clientsList').querySelectorAll('.client').forEach(b=>b.onclick=()=>openDiary(b.dataset.u,b.dataset.n));
+    return `<div class="cl" data-u="${c.user_id}"><button class="client"><span class="who"><span class="ava">${esc(nm.trim().charAt(0).toUpperCase()||'?')}</span><span><b>${esc(nm)}</b>${c.user_id===S.user.id?` <small style="display:inline">(${esc(t('you'))})</small>`:''}<small>${esc([c.email,s?t('entries',[s.n])+' · '+t('lastEntry',[fmtShort(new Date(s.last))]):t('never')].filter(Boolean).join(' · '))}</small></span></span><span class="chev" aria-hidden="true">⌄</span></button><div class="cbody hidden"></div></div>`;}).join('');
+  $('clientsList').querySelectorAll('.cl').forEach(cl=>cl.querySelector('.client').onclick=async()=>{
+    const body=cl.querySelector('.cbody'),open=!cl.classList.contains('open');
+    cl.classList.toggle('open',open);body.classList.toggle('hidden',!open);
+    if(!open||body.dataset.loaded)return;
+    body.innerHTML=`<p class="empty">${esc(t('loading'))}</p>`;
+    try{const list=await loadEntries(cl.dataset.u);body.innerHTML=adminTables(list);body.dataset.loaded='1';loadPhotos(list);}
+    catch(err){body.innerHTML=`<p class="err">${esc(dbErr(err)||t('errGeneric',[err.message]))}</p>`;}
+  });
 }
+// все разделы клиента таблицами, как в старой версии
+function adminTables(list){
+  const D=d=>d.toLocaleDateString(T[lang].locale,{day:'2-digit',month:'2-digit',year:'numeric'});
+  const td=(v,c)=>`<td${c?' class="nw"':''}>${v===''||v==null?'—':v}</td>`;
+  const ICON={food:'🍴',drink:'💧',sport:'🏃',sleep:'🌙',stool:'📋'};
+  const COLS={food:['date','time','thFood','thFeel','photo','thComment'],drink:['date','time','volume','thDrink','thComment'],
+    sport:['date','thType','thDur','thWell','thComment'],sleep:['date','thBed','thWake','thQual','nocturia','thComment'],stool:['date','time','thCons','pain','thComment']};
+  return KINDS.map(k=>{const rows=list.filter(e=>e.kind===k);
+    let h=`<h3>${ICON[k]} ${esc(t(k))} (${rows.length})</h3>`;
+    if(!rows.length)return h+`<p class="note">—</p>`;
+    h+=`<div class="tw"><table class="at"><thead><tr>${COLS[k].map(c=>`<th>${esc(t(c).replace(/ \(.*\)$/,''))}</th>`).join('')}</tr></thead><tbody>`;
+    for(const e of rows){const d=new Date(e.at),x=e.data||{};let r=td(esc(D(d)),1);
+      if(k==='food')r+=td(esc(hm(d)),1)+td(esc(x.food))+td(esc(showPreset('feelFood',x.feel)))+td(x.photo?`<img class="thumb" data-photo="${esc(x.photo)}" src="${esc(S.photos[x.photo]||'data:,')}" alt="">`:'')+td(esc(x.comment));
+      if(k==='drink')r+=td(esc(hm(d)),1)+td(esc(x.ml),1)+td(esc(showPreset('drink',x.drink)))+td(esc(x.comment));
+      if(k==='sport')r+=td(esc(showPreset('sport',x.activity)))+td(esc(t('min',[x.minutes||0])),1)+td(esc(showPreset('feelSport',x.feel)))+td(esc(x.comment));
+      if(k==='sleep')r+=td(esc(hm(new Date(x.bed))),1)+td(esc(hm(new Date(x.wake))),1)+td(esc((x.quality||0)+'/5'),1)+td(x.nocturia?`<span class="tag">${esc(t('woke'))}</span>`:x.nocturia===false?esc(t('wasNot')):'')+td(esc(x.comment));
+      if(k==='stool')r+=td(esc(hm(d)),1)+td(esc(P('cons')[(x.consistency||3)-1]))+td(esc(t(x.pain?'yes':'no')))+td(esc(x.comment));
+      h+=`<tr>${r}</tr>`;}
+    return h+'</tbody></table></div>';}).join('');
+}
+$('clientsList').addEventListener('click',ev=>{const im=ev.target.closest('img.thumb');if(!im)return;const o=document.createElement('div');o.className='big';o.innerHTML=`<img src="${im.src}" alt="">`;o.onclick=()=>o.remove();document.body.appendChild(o);});
 
 /* ---------- вход ---------- */
 let authMode='in',waitTimer=null,waitCreds=null;
@@ -425,9 +469,10 @@ async function onSession(session){
   S.user=u;show('loading');
   const meta=(u.user_metadata&&u.user_metadata.name)||'';
   try{
-    const p=await sb.from('hh_profiles').select('name').eq('user_id',u.id).maybeSingle();
+    const p=await sb.from('hh_profiles').select('name,email').eq('user_id',u.id).maybeSingle();
     if(p.error)throw p.error;
-    if(p.data)S.name=p.data.name||meta;else{S.name=meta||u.email.split('@')[0];await sb.from('hh_profiles').insert({name:S.name});}
+    if(p.data){S.name=p.data.name||meta;if(!p.data.email)sb.from('hh_profiles').update({email:u.email}).eq('user_id',u.id).then(()=>{});}
+    else{S.name=meta||u.email.split('@')[0];await sb.from('hh_profiles').insert({name:S.name,email:u.email});}
     const a=await sb.rpc('hh_is_admin');S.admin=!!a.data;
   }catch(err){S.name=meta;console.error(err);}
   show('app');openDiary(null);

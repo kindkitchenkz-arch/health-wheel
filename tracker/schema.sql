@@ -4,8 +4,11 @@
 create table if not exists public.hh_profiles (
   user_id uuid primary key default auth.uid() references auth.users(id) on delete cascade,
   name text not null default '',
+  email text not null default '',
   created_at timestamptz not null default now()
 );
+
+alter table public.hh_profiles add column if not exists email text not null default '';
 
 create table if not exists public.hh_entries (
   id uuid primary key default gen_random_uuid(),
