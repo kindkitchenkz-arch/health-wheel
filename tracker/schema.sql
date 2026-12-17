@@ -33,6 +33,12 @@ alter table public.hh_profiles enable row level security;
 alter table public.hh_entries enable row level security;
 alter table public.hh_admins enable row level security;
 
+-- Доступ для вошедших пользователей (новые проекты Supabase не дают его сами).
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.hh_profiles to authenticated;
+grant select, insert, update, delete on public.hh_entries to authenticated;
+grant execute on function public.hh_is_admin() to authenticated;
+
 drop policy if exists hh_profiles_own on public.hh_profiles;
 create policy hh_profiles_own on public.hh_profiles for all to authenticated
   using (user_id = auth.uid()) with check (user_id = auth.uid());

@@ -405,7 +405,7 @@ async function saveEntry(){
     S.form=null;S.editing=null;renderDiary();
   }catch(err){console.error(err);fail(dbErr(err)||t('errSave'));$('fSave').disabled=false;$('fSave').textContent=t(e?'save':'add');}
 }
-function dbErr(err){const m=String(err&&(err.message||err.code)||'');return /hh_|relation|schema cache|bucket/i.test(m)?t('errDb'):'';}
+function dbErr(err){const m=String(err&&(err.message||err.code)||'');return !/permission denied/i.test(m)&&/hh_|relation|schema cache|bucket/i.test(m)?t('errDb'):'';}
 async function delEntry(id){
   if(!confirm(t('del')))return;
   const e=S.entries.find(x=>x.id===id);
