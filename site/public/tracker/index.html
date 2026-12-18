@@ -31,6 +31,7 @@ header.top{background:var(--head);color:#fff;padding:18px 16px 22px}
 .hb.on{background:#fff;color:#1d1f1e;border-color:#fff}
 .hello{flex-basis:100%;margin:6px 0 0}
 .hello h1{font-size:clamp(22px,5.5vw,28px);margin:0;line-height:1.2;letter-spacing:-.01em}
+.nmb{background:rgba(255,255,255,.16);color:inherit;border:0;border-radius:50%;width:34px;height:34px;margin-left:10px;font-size:17px;vertical-align:middle;cursor:pointer}
 .hello p{margin:8px 0 0;opacity:.78;font-size:15px;max-width:640px}
 main{max-width:860px;margin:0 auto;padding:24px 16px 32px}
 .tabsw{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:10px;margin-bottom:24px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
@@ -145,7 +146,7 @@ footer .copy{margin-top:8px;font-size:12px}
       <button class="hb ico out hidden" id="outBtn" data-tt="signOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></button>
     </div>
     <div class="hello">
-      <h1 id="helloTxt"></h1>
+      <h1><span id="helloTxt"></span><button class="nmb hidden" id="nameBtn" data-tt="editName">✎</button></h1>
       <p data-t="tagline"></p>
     </div>
   </div>
@@ -206,7 +207,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 /* ---------- тексты ---------- */
 const T={
  ru:{tagline:'Ежедневные действия, ведущие к улучшению здоровья. Наша цель — восстановить баланс организма и оптимизировать его работу, чтобы тело поддерживало, а не отвлекало от жизненных целей.',
-  hello:'Привет, {0}!',helloAnon:'Трекер здоровья',loading:'Загрузка…',signIn:'Вход',signUp:'Регистрация',name:'Имя',email:'Почта',password:'Пароль (не меньше 6 символов)',
+  hello:'Привет, {0}!',editName:'Изменить имя',askName:'Как вас зовут? Это имя увидит ваш специалист.',helloAnon:'Трекер здоровья',loading:'Загрузка…',signIn:'Вход',signUp:'Регистрация',name:'Имя',email:'Почта',password:'Пароль (не меньше 6 символов)',
   goIn:'Войти',goUp:'Зарегистрироваться',privacy:'Ваши записи видите только вы и ваш специалист.',checkMail:'Подтвердите почту',
   waitTxt:'Мы отправили письмо на {0}. Откройте его и нажмите ссылку подтверждения. Потом вернитесь сюда — вход произойдёт сам.',back:'Назад',
   signOut:'Выйти',admin:'Админ',clients:'Клиенты',myDiary:'Мой дневник',backToClients:'← К списку клиентов',clientDiary:'Дневник: {0}',
@@ -230,7 +231,7 @@ const T={
    cons:['Очень плотный, трудно выйти','Плотный, «колбаской»','Нормальный, мягкий, оформленный','Мягкий, кашицеобразный','Жидкий / почти вода']},
   locale:'ru-RU'},
  en:{tagline:'Daily actions that lead to better health. Our goal is to restore your body’s balance and optimize how it works, so that your body supports you rather than distracts you from your life goals.',
-  hello:'Hello, {0}!',helloAnon:'Health tracker',loading:'Loading…',signIn:'Sign in',signUp:'Sign up',name:'Name',email:'Email',password:'Password (at least 6 characters)',
+  hello:'Hello, {0}!',editName:'Change name',askName:'What is your name? Your specialist will see it.',helloAnon:'Health tracker',loading:'Loading…',signIn:'Sign in',signUp:'Sign up',name:'Name',email:'Email',password:'Password (at least 6 characters)',
   goIn:'Sign in',goUp:'Create account',privacy:'Only you and your specialist can see your entries.',checkMail:'Confirm your email',
   waitTxt:'We sent an email to {0}. Open it and click the confirmation link. Then come back here — you will be signed in automatically.',back:'Back',
   signOut:'Sign out',admin:'Admin',clients:'Clients',myDiary:'My diary',backToClients:'← Back to clients',clientDiary:'Diary: {0}',
@@ -290,7 +291,7 @@ function applyTexts(){
   $('helloTxt').textContent=S.user?t('hello',[S.name||S.user.email]):t('helloAnon');
 }
 function show(which){['loading','authBox','waitBox','app'].forEach(id=>$(id).classList.toggle('hidden',id!==which));
-  $('outBtn').classList.toggle('hidden',!S.user);$('clientsBtn').classList.toggle('hidden',!S.admin);applyTexts();}
+  $('outBtn').classList.toggle('hidden',!S.user);$('nameBtn').classList.toggle('hidden',!S.user);$('clientsBtn').classList.toggle('hidden',!S.admin);applyTexts();}
 
 function renderTabs(){
   $('tabs').innerHTML=KINDS.map(k=>`<button class="tab${k===S.tab?' on':''}" data-k="${k}">${TAB_ICON[k]} ${esc(t(k))}</button>`).join('');
@@ -517,6 +518,10 @@ async function tryWait(){if(!waitCreds||document.hidden)return;const r=await sb.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&waitCreds)tryWait();});
 $('waitBack').onclick=()=>{clearInterval(waitTimer);waitCreds=null;show('authBox');};
 $('outBtn').onclick=async()=>{await sb.auth.signOut();};
+async function askName(){const v=(prompt(t('askName'),S.name||'')||'').trim();if(!v||v===S.name)return;
+  const r=await sb.from('hh_profiles').update({name:v}).eq('user_id',S.user.id);if(r.error){alert(t('errGeneric',[r.error.message]));return;}
+  S.name=v;applyTexts();}
+$('nameBtn').onclick=askName;
 $('clientsBtn').onclick=()=>openClients();
 $('clientsClose').onclick=()=>openDiary(null);
 $('viewBack').onclick=()=>openClients();
@@ -539,6 +544,8 @@ async function onSession(session){
     const a=await sb.rpc('hh_is_admin');S.admin=!!a.data;
   }catch(err){S.name=meta;console.error(err);}
   show('app');openDiary(null);
+  const k='hh-asked-name-'+u.id;let asked=false;try{asked=!!localStorage.getItem(k);localStorage.setItem(k,'1');}catch(e){}
+  if(!asked&&S.name===u.email.split('@')[0])setTimeout(askName,600);
 }
 sb.auth.onAuthStateChange((_ev,session)=>{setTimeout(()=>onSession(session),0);});
 applyTexts();setMode('in');
