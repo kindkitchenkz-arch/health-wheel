@@ -63,6 +63,7 @@ form.entry .full{grid-column:1/-1}
 @media (max-width:560px){form.entry{grid-template-columns:1fr}}
 label.f{display:block;font-size:14px;font-weight:500;color:var(--muted);margin-bottom:6px}
 input.f,select.f,textarea.f{width:100%;font-size:16px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.pw{position:relative}.pw input.f{padding-right:50px}.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;background:none;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center}.eye svg{width:22px;height:22px}.eye.on{color:var(--green)}.eye.on svg{opacity:1}.eye:not(.on) svg path{stroke-dasharray:none}
 textarea.f{min-height:70px;resize:vertical}
 input.f:focus,select.f:focus,textarea.f:focus{outline:2px solid var(--green);outline-offset:1px}
 .seg{display:flex;gap:8px}
@@ -160,7 +161,7 @@ footer .copy{margin-top:8px;font-size:12px}
     <div class="seg"><button id="modeIn" class="on" data-t="signIn"></button><button id="modeUp" data-t="signUp"></button></div>
     <div class="fld hidden" id="nameFld"><label class="f" for="aName" data-t="name"></label><input class="f" id="aName" autocomplete="name"></div>
     <div class="fld"><label class="f" for="aEmail" data-t="email"></label><input class="f" id="aEmail" type="email" autocomplete="email" inputmode="email"></div>
-    <div class="fld"><label class="f" for="aPass" data-t="password"></label><input class="f" id="aPass" type="password" autocomplete="current-password"></div>
+    <div class="fld"><label class="f" for="aPass" data-t="password"></label><div class="pw"><input class="f" id="aPass" type="password" autocomplete="current-password"><button type="button" class="eye" id="aEye" data-tt="showPass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
     <button class="btn wide" id="aGo"></button>
     <div class="err hidden" id="aErr"></div>
     <p class="note" data-t="privacy"></p>
@@ -207,7 +208,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 /* ---------- тексты ---------- */
 const T={
  ru:{tagline:'Ежедневные действия, ведущие к улучшению здоровья. Наша цель — восстановить баланс организма и оптимизировать его работу, чтобы тело поддерживало, а не отвлекало от жизненных целей.',
-  hello:'Привет, {0}!',editName:'Изменить имя',askName:'Как вас зовут? Это имя увидит ваш специалист.',helloAnon:'Трекер здоровья',loading:'Загрузка…',signIn:'Вход',signUp:'Регистрация',name:'Имя',email:'Почта',password:'Пароль (не меньше 6 символов)',
+  hello:'Привет, {0}!',showPass:'Показать пароль',hidePass:'Скрыть пароль',editName:'Изменить имя',askName:'Как вас зовут? Это имя увидит ваш специалист.',helloAnon:'Трекер здоровья',loading:'Загрузка…',signIn:'Вход',signUp:'Регистрация',name:'Имя',email:'Почта',password:'Пароль (не меньше 6 символов)',
   goIn:'Войти',goUp:'Зарегистрироваться',privacy:'Ваши записи видите только вы и ваш специалист.',checkMail:'Подтвердите почту',
   waitTxt:'Мы отправили письмо на {0}. Откройте его и нажмите ссылку подтверждения. Потом вернитесь сюда — вход произойдёт сам.',back:'Назад',
   signOut:'Выйти',admin:'Админ',clients:'Клиенты',myDiary:'Мой дневник',backToClients:'← К списку клиентов',clientDiary:'Дневник: {0}',
@@ -231,7 +232,7 @@ const T={
    cons:['Очень плотный, трудно выйти','Плотный, «колбаской»','Нормальный, мягкий, оформленный','Мягкий, кашицеобразный','Жидкий / почти вода']},
   locale:'ru-RU'},
  en:{tagline:'Daily actions that lead to better health. Our goal is to restore your body’s balance and optimize how it works, so that your body supports you rather than distracts you from your life goals.',
-  hello:'Hello, {0}!',editName:'Change name',askName:'What is your name? Your specialist will see it.',helloAnon:'Health tracker',loading:'Loading…',signIn:'Sign in',signUp:'Sign up',name:'Name',email:'Email',password:'Password (at least 6 characters)',
+  hello:'Hello, {0}!',showPass:'Show password',hidePass:'Hide password',editName:'Change name',askName:'What is your name? Your specialist will see it.',helloAnon:'Health tracker',loading:'Loading…',signIn:'Sign in',signUp:'Sign up',name:'Name',email:'Email',password:'Password (at least 6 characters)',
   goIn:'Sign in',goUp:'Create account',privacy:'Only you and your specialist can see your entries.',checkMail:'Confirm your email',
   waitTxt:'We sent an email to {0}. Open it and click the confirmation link. Then come back here — you will be signed in automatically.',back:'Back',
   signOut:'Sign out',admin:'Admin',clients:'Clients',myDiary:'My diary',backToClients:'← Back to clients',clientDiary:'Diary: {0}',
@@ -511,6 +512,8 @@ $('aGo').onclick=async()=>{
       if(!r.data.session)startWait(email,password);}
   }finally{$('aGo').disabled=false;}
 };
+$('aEye').onclick=()=>{const i=$('aPass'),on=i.type==='password';i.type=on?'text':'password';const b=$('aEye');b.classList.toggle('on',on);b.dataset.tt=on?'hidePass':'showPass';b.title=t(b.dataset.tt);b.setAttribute('aria-label',b.title);
+  b.innerHTML=on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><line x1="3" y1="3" x2="21" y2="21"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';i.focus();};
 $('aPass').onkeydown=e=>{if(e.key==='Enter')$('aGo').click();};
 // после регистрации пробуем войти каждые 15 с — как только почта подтверждена, вход происходит сам
 function startWait(email,password){waitCreds={email,password};$('waitTxt').textContent=t('waitTxt',[email]);show('waitBox');clearInterval(waitTimer);waitTimer=setInterval(tryWait,15000);}
