@@ -1,6 +1,6 @@
 {
-  "name": "Трекер здоровья",
-  "short_name": "Трекер",
+  "name": "Health Tracker",
+  "short_name": "Health Tracker",
   "start_url": "/tracker/",
   "scope": "/tracker/",
   "display": "standalone",
