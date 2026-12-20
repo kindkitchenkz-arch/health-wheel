@@ -139,6 +139,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 16px 40p
 footer a{color:var(--green);text-decoration:none;letter-spacing:.12em;text-transform:uppercase;font-size:14px}
 footer .pj{margin:0 6px}
 footer .copy{margin-top:8px;font-size:12px}
+
+/* Нажатие видно: кнопка чуть уменьшается и темнеет */
+button,.btn,a.btn,[role=button],.opt,.tab,input[type=submit]{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,filter .12s ease,box-shadow .12s ease,background-color .15s ease}
+button:not(:disabled):active,.btn:active,a.btn:active,[role=button]:active,.tab:active,input[type=submit]:active{transform:scale(.95);filter:brightness(.88)}
+.opt:active{transform:scale(.98);filter:brightness(.95)}
+button:disabled{opacity:.7}
+@keyframes stepin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.stepin{animation:stepin .35s ease}
 </style>
 </head>
 <body>
@@ -561,5 +569,6 @@ sb.auth.onAuthStateChange((_ev,session)=>{setTimeout(()=>onSession(session),0);}
 applyTexts();setMode('in');
 sb.auth.getSession().then(({data})=>onSession(data.session));
 </script>
+<script>document.addEventListener("touchstart",function(){},{passive:true});</script>
 </body>
 </html>

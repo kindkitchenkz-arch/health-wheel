@@ -95,6 +95,14 @@ label.up{text-transform:uppercase;letter-spacing:.04em;font-size:14px;color:var(
 .lang{display:flex;justify-content:flex-end;gap:6px;font-size:14px;font-weight:700;margin-bottom:4px}
 .lang a,.lang b{padding:5px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted);text-decoration:none}
 .lang b{background:var(--green);color:var(--green-ink);border-color:var(--green)}
+
+/* Нажатие видно: кнопка чуть уменьшается и темнеет */
+button,.btn,a.btn,[role=button],.opt,.tab,input[type=submit]{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,filter .12s ease,box-shadow .12s ease,background-color .15s ease}
+button:not(:disabled):active,.btn:active,a.btn:active,[role=button]:active,.tab:active,input[type=submit]:active{transform:scale(.95);filter:brightness(.88)}
+.opt:active{transform:scale(.98);filter:brightness(.95)}
+button:disabled{opacity:.7}
+@keyframes stepin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.stepin{animation:stepin .35s ease}
 </style>
 </head>
 <body>
@@ -330,7 +338,7 @@ function renderStep(){
   $('stepTxt').textContent=`Раздел ${i+1} из ${SECTIONS.length}`;
   cnt();
   $('barFill').style.width=((i+1)/SECTIONS.length*100)+'%';
-  $('secTitle').textContent=s.title;
+  $('secTitle').textContent=s.title;const qz=$('quiz');qz.classList.remove('stepin');void qz.offsetWidth;qz.classList.add('stepin');
   $('opts').innerHTML='';
   s.items.forEach((t,j)=>{
     const b=document.createElement('button');
@@ -456,5 +464,6 @@ $('restart').onclick=()=>{const nm=state.name,ph=state.phone;state=fresh();state
 show(state.view||'intro');
 </script>
 
+<script>document.addEventListener("touchstart",function(){},{passive:true});</script>
 </body>
 </html>
