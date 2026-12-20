@@ -23,7 +23,7 @@
 ## Домен bio-hacker.one → GitHub Pages (16 дек 2026)
 - Домен куплен через Replit (продление 2 дек 2027, $23/год, автопродление). Replit не даёт менять nameservers, но даёт DNS-записи.
 - Поэтому bio-hacker.one показывает сайт из ПУБЛИЧНОГО репозитория `kindkitchenkz-arch/bio-hacker-site-` (GitHub Pages, ветка main, CNAME bio-hacker.one). DNS в Replit: 4×A @ 185.199.108–111.153, CNAME www → kindkitchenkz-arch.github.io; старая A 34.111.179.208 (Replit) удалена.
-- ВАЖНО: меняешь `site/public` здесь — скопируй те же файлы в bio-hacker-site- и запушь (кроме `_redirects`; там вместо него папки nutrition-wheel/ и nutrition-wheel-en/ с переадресацией). Worker `one` (one.biohacker.workers.dev) — запасной адрес.
+- ВАЖНО: меняешь `site/public` здесь — скопируй те же файлы в bio-hacker-site- и запушь (кроме `_redirects`). Колесо здоровья (`public/`) тоже копируется: `public/index.html` → `nutrition-wheel/index.html`, `public/en/index.html` → `nutrition-wheel-en/index.html`, ссылка языка заменяется на `/nutrition-wheel-en/` и `/nutrition-wheel/` (20 дек 2026: раньше там была переадресация на workers.dev, и платный адрес открывал бесплатный). Worker `one` (one.biohacker.workers.dev) — запасной адрес.
 - Зона bio-hacker.one в Cloudflare добавлена, но не активна (nameservers не сменить) — не используется.
 
 ## Английские версии (16 дек 2026)
