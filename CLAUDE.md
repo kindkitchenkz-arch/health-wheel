@@ -59,3 +59,4 @@
 - Сайт: `site/public/de/` (bio-hacker.one/de/), колесо: `public/de/` (healthwheel…/de/, зеркало bio-hacker.one/nutrition-wheel-de, ключ `health-wheel-de:v1`), трекер: словарь `T.de` в `site/public/tracker/index.html` (`?lang=de`, `hh-lang`, телефон на немецком → de).
 - Переключатель языка трекера — `<select id="langBtn">` RU/EN/DE. В навигации сайта и колеса — EN | RU | DE.
 - Меняется текст на одном языке — менять во всех трёх.
+- Трекер (20 дек 2026, как Plan Space v124): на компьютере (`isComputer`) текст `installPc` «Установите Health Tracker на компьютер…». `placeInApp()` (вызывается из `show()` и `renderInApp`): на экране входа `#inappBox` стоит ПОД `#authBox` (класс `.onauth`, ширина как у окна входа), в дневнике — первым в `<main id="main0">`, во всю ширину.
