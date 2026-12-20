@@ -184,7 +184,7 @@ button:disabled{opacity:.7}
       <label class="f" for="lPhone">Phone (with country code) *</label>
       <input class="f" id="lPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+1 555 123 4567">
       <div class="err hidden" id="lPhoneErr">Please enter your full phone number</div>
-      <label class="f" for="lGoals">Your health goals and complaints *</label>
+      <label class="f" for="lGoals">Your health goals and complaints (optional)</label>
       <textarea class="f" id="lGoals" placeholder="Tell us your main goals: weight loss, better skin, healthy digestion, more energy, better sleep, building muscle or something else."></textarea>
       <div class="err hidden" id="lGoalsErr">Please write a few words about your goals</div>
       <div style="margin-top:28px"><button class="btn wide" id="lSend">Submit application</button></div>
@@ -285,14 +285,14 @@ const need=(ok,id)=>{if(!ok){$(id+'Err').classList.remove('hidden');$(id).focus(
 
 $('lSend').addEventListener('click',async()=>{
   const nm=$('lName').value.trim(), ph=$('lPhone').value.trim(), d=phoneDigits(ph), goals=$('lGoals').value.trim();
-  const ok=[need(!!goals,'lGoals'),need(d.length>=7,'lPhone'),need(!!nm,'lName')].every(Boolean);
+  const ok=[need(d.length>=7,'lPhone'),need(!!nm,'lName')].every(Boolean);
   if(!ok) return;
   $('lSendErr').classList.add('hidden');$('lSend').disabled=true;$('lSend').textContent='Sending…';
   const now=new Date().toLocaleString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
   try{
     const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({access_key:FORM_KEY,subject:`Consultation request (EN) — ${nm}`,from_name:'BIO-HACKER.ONE',
-        message:`Name: ${nm}\n\nPhone: ${ph}\n\nGoals: ${goals}\n\nApplication date: ${now}\n\nLanguage: English`})});
+        message:`Name: ${nm}\n\nPhone: ${ph}\n\nGoals: ${goals||"not specified"}\n\nApplication date: ${now}\n\nLanguage: English`})});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.success) throw new Error(j.message||r.status);
     $('leadForm').classList.add('hidden');$('leadDone').classList.remove('hidden');
