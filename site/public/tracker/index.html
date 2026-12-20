@@ -72,7 +72,7 @@ input.f,select.f,textarea.f{width:100%;font-size:16px;padding:11px 14px;border:1
 input.f[type=date],input.f[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;min-height:47px;text-align:left}
 input.f::-webkit-date-and-time-value{text-align:left}
 .fld.bad label.f{color:var(--warn)}.fld.bad .f:not(label):not(.hidden){border-color:var(--warn);box-shadow:0 0 0 2px color-mix(in srgb,var(--warn) 25%,transparent)}
-.remind{margin:14px 20px 0;padding:12px 14px;border:1px solid var(--sand);background:var(--band);border-radius:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:15px}.remind p{margin:0;flex:1 1 220px}.remind .btn{padding:8px 14px;font-size:15px}.inapp{margin:14px 16px 0}.inapp .btns{display:flex;gap:8px;flex-wrap:wrap;width:100%}.entry .remind{margin:-4px 0 0;font-size:14.5px;padding:10px 12px}.remind.on{border-color:color-mix(in srgb,var(--green) 35%,transparent);background:var(--chip)}
+.remind{margin:14px 20px 0;padding:12px 14px;border:1px solid var(--sand);background:var(--band);border-radius:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:15px}.remind p{margin:0;flex:1 1 220px}.remind .btn{padding:8px 14px;font-size:15px}.inapp{margin:14px 16px 0}.inapp .btns{display:flex;gap:8px;flex-wrap:wrap;width:100%}.nocl{margin-top:6px;font-size:14px;color:var(--muted);line-height:1.35}.nocl b.yes{color:var(--warn)}.nocl b.no{color:var(--green)}.entry .remind{margin:-4px 0 0;font-size:14.5px;padding:10px 12px}.remind.on{border-color:color-mix(in srgb,var(--green) 35%,transparent);background:var(--chip)}
 .feelhi select.f{border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 25%,transparent)}
 textarea.f{min-height:70px;resize:vertical}
 input.f:focus,select.f:focus,textarea.f:focus{outline:2px solid var(--green);outline-offset:1px}
@@ -485,7 +485,7 @@ function kindTable(k,rows,acts){
       if(k==='food')r+=td(esc(hm(d)),1)+td(esc(x.food))+td(esc(showPreset('feelFood',x.feel)))+td(x.photo?`<img class="thumb" data-photo="${esc(x.photo)}" src="${esc(S.photos[x.photo]||'data:,')}" alt="">`:'')+td(esc(x.comment));
       if(k==='drink')r+=td(esc(hm(d)),1)+td(esc(x.ml),1)+td(esc(showPreset('drink',x.drink)))+td(esc(x.comment));
       if(k==='sport')r+=td(esc(showPreset('sport',x.activity)))+td(esc(t('min',[x.minutes||0])),1)+td(esc(showPreset('feelSport',x.feel)))+td(esc(x.comment));
-      if(k==='sleep')r+=td(esc(hm(new Date(x.bed))),1)+td(esc(hm(new Date(x.wake))),1)+td(esc((x.quality||0)+'/5'),1)+td(x.nocturia?`<span class="tag">${esc(t('woke'))}</span>`:x.nocturia===false?esc(t('wasNot')):'')+td(esc(x.comment));
+      if(k==='sleep')r+=td(esc(hm(new Date(x.bed))),1)+td(esc(hm(new Date(x.wake))),1)+td(esc((x.quality||0)+'/5'),1)+td(x.nocturia!=null?`<span class="pain ${x.nocturia?'yes':'no'}">${esc(t(x.nocturia?'was':'wasNot'))}</span>`:'')+td(esc(x.comment));
       if(k==='stool')r+=td(esc(hm(d)),1)+td(esc(P('cons')[(x.consistency||3)-1]))+td(esc(t(x.pain?'yes':'no')))+td(esc(x.comment));
       if(acts)r+=`<td class="nw"><div class="acts"><button class="ib" title="${esc(t('edit'))}" aria-label="${esc(t('edit'))}" data-edit="${e.id}">✎</button><button class="ib" title="${esc(t('delBtn'))}" aria-label="${esc(t('delBtn'))}" data-del="${e.id}">🗑</button></div></td>`;
       h+=`<tr>${r}</tr>`;}
@@ -496,13 +496,14 @@ function clientTable(k,rows,acts){
   const dd=d=>esc(d.toLocaleDateString(T[lang].locale,{day:'numeric',month:'short'}));
   const when=(d,time)=>`<td class="when">${dd(d)}${time?`<small>${esc(hm(d))}</small>`:''}</td>`;
   const c=v=>(v===''||v==null)?'<td class="dim">–</td>':`<td>${v}</td>`;
+  const cmt=x=>x.comment?`<small style="display:block;color:var(--muted);margin-top:4px">${esc(x.comment)}</small>`:'';
   const COLS={food:['time','thFood','thPhoto','thFeel','thComment'],drink:['time','thDrink','volume'],sport:['date','thAct','thDur','thWell'],sleep:['date','thSchedule','thQual'],stool:['date','thStool']};
   let h=`<div class="tw"><table class="ct"><thead><tr>${COLS[k].map(x=>`<th>${esc(t(x).replace(/ \(.*\)$/,''))}</th>`).join('')}${acts?'<th></th>':''}</tr></thead><tbody>`;
   for(const e of rows){const d=new Date(e.at),x=e.data||{};let r='';
     if(k==='food')r=when(d,1)+c(esc(x.food))+c(x.photo?`<img class="thumb" data-photo="${esc(x.photo)}" src="${esc(S.photos[x.photo]||'data:,')}" alt="">`:'')+c(esc(showPreset('feelFood',x.feel)))+c(esc(x.comment));
     if(k==='drink')r=when(d,1)+c('💧 '+esc(showPreset('drink',x.drink))+(x.comment?`<small style="display:block;color:var(--muted)">${esc(x.comment)}</small>`:''))+c(esc(t('ml',[x.ml||0])));
-    if(k==='sport')r=when(d,0)+c(esc(showPreset('sport',x.activity)))+c('⏱ '+esc(t('min',[x.minutes||0])))+c(esc(showPreset('feelSport',x.feel)));
-    if(k==='sleep'){const b=new Date(x.bed),w=new Date(x.wake);r=when(w,0)+c(`<div class="sl">🌙 ${esc(hm(b))} <small>${dd(b)}</small></div><div class="sl">☀ ${esc(hm(w))} <small>${dd(w)}</small></div>${x.nocturia?`<span class="tag">${esc(t('was'))}</span>`:''}`)+c(`<span style="color:var(--gold);white-space:nowrap">${'★'.repeat(x.quality||0)}<span style="opacity:.3">${'★'.repeat(5-(x.quality||0))}</span></span>`);}
+    if(k==='sport')r=when(d,0)+c(esc(showPreset('sport',x.activity))+cmt(x))+c('⏱ '+esc(t('min',[x.minutes||0])))+c(esc(showPreset('feelSport',x.feel)));
+    if(k==='sleep'){const b=new Date(x.bed),w=new Date(x.wake);r=when(w,0)+c(`<div class="sl">🌙 ${esc(hm(b))} <small>${dd(b)}</small></div><div class="sl">☀ ${esc(hm(w))} <small>${dd(w)}</small></div>${x.nocturia!=null?`<div class="nocl">${esc(t('nocturia'))}: <b class="${x.nocturia?'yes':'no'}">${esc(t(x.nocturia?'was':'wasNot').toLowerCase())}</b></div>`:''}${cmt(x)}`)+c(`<span style="color:var(--gold);white-space:nowrap">${'★'.repeat(x.quality||0)}<span style="opacity:.3">${'★'.repeat(5-(x.quality||0))}</span></span>`);}
     if(k==='stool')r=when(d,0)+c(`${esc(hm(d))} <span class="cons">✓ ${esc(P('cons')[(x.consistency||3)-1])}</span><div class="painl"><span class="pain ${x.pain?'yes':'no'}">${esc(t(x.pain?'painYes':'painNo'))}</span></div>${x.comment?`<small style="display:block;color:var(--muted);margin-top:4px">${esc(x.comment)}</small>`:''}`);
     if(acts)r+=`<td><div class="acts"><button class="ib" title="${esc(t('edit'))}" aria-label="${esc(t('edit'))}" data-edit="${e.id}">✎</button><button class="ib" title="${esc(t('delBtn'))}" aria-label="${esc(t('delBtn'))}" data-del="${e.id}">🗑</button></div></td>`;
     h+=`<tr>${r}</tr>`;}
