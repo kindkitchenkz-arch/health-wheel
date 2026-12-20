@@ -159,7 +159,7 @@ button:disabled{opacity:.7}
 <body>
 <header class="top">
   <div class="in">
-    <div class="brand"><a href="/" id="homeLink">BIO-HACKER.ONE</a></div>
+    <div class="brand"><a href="/tracker/" id="homeLink" class="tkhome">BIO-HACKER.ONE</a></div>
     <div class="hbtns">
       <button class="hb ico" id="langBtn"></button>
       <button class="hb ico hidden" id="clientsBtn" data-tt="admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></button>
@@ -214,7 +214,7 @@ button:disabled{opacity:.7}
     </div>
   </section>
 </main>
-<footer><a href="./" data-t="trackerName"></a> <span class="pj" data-t="project"></span> <a href="/">BIO-HACKER.ONE</a><div class="copy" data-t="rights"></div></footer>
+<footer><a href="/tracker/" class="tkhome" data-t="trackerName"></a> <span class="pj" data-t="project"></span> <a href="/tracker/" class="tkhome">BIO-HACKER.ONE</a><div class="copy" data-t="rights"></div></footer>
 
 <script src="supabase.js"></script>
 <script>
@@ -307,7 +307,6 @@ function applyTexts(){
   document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
   document.querySelectorAll('[data-tt]').forEach(el=>{el.title=t(el.dataset.tt);el.setAttribute('aria-label',t(el.dataset.tt));});
   $('langBtn').textContent=lang==='ru'?'EN':'RU';$('langBtn').title=lang==='ru'?'English':'Русский';
-  $('homeLink').href=lang==='en'?'/en/':'/';
   $('aName').placeholder='';$('aGo').textContent=t(authMode==='up'?'goUp':'goIn');
   $('helloTxt').textContent=S.user?t('hello',[S.name||S.user.email]):t('helloAnon');
 }
@@ -651,6 +650,10 @@ sb.auth.onAuthStateChange((ev,session)=>{
   if(ev==='INITIAL_SESSION')return;
   setTimeout(()=>onSession(session),0);
 });
+/* BIO-HACKER.ONE в шапке и внизу ведёт на главную трекера, а не на сайт (20 дек 2026). */
+document.querySelectorAll('.tkhome').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();if(S.user)openDiary(null);window.scrollTo({top:0,behavior:'smooth'});
+}));
 applyTexts();setMode('in');
 (async()=>{
   let s=null;try{s=(await sb.auth.getSession()).data.session;}catch(e){}
