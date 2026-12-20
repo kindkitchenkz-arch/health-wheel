@@ -72,7 +72,7 @@ input.f,select.f,textarea.f{width:100%;font-size:16px;padding:11px 14px;border:1
 input.f[type=date],input.f[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;min-height:47px;text-align:left}
 input.f::-webkit-date-and-time-value{text-align:left}
 .fld.bad label.f{color:var(--warn)}.fld.bad .f:not(label):not(.hidden){border-color:var(--warn);box-shadow:0 0 0 2px color-mix(in srgb,var(--warn) 25%,transparent)}
-.remind{margin:14px 20px 0;padding:12px 14px;border:1px solid var(--sand);background:var(--band);border-radius:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:15px}.remind p{margin:0;flex:1 1 220px}.remind .btn{padding:8px 14px;font-size:15px}.inapp{margin:14px 16px 0}.inapp .btns{display:flex;gap:8px;flex-wrap:wrap;width:100%}.entry .remind{margin:0}.remind.on{border-color:color-mix(in srgb,var(--green) 35%,transparent);background:var(--chip)}
+.remind{margin:14px 20px 0;padding:12px 14px;border:1px solid var(--sand);background:var(--band);border-radius:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:15px}.remind p{margin:0;flex:1 1 220px}.remind .btn{padding:8px 14px;font-size:15px}.inapp{margin:14px 16px 0}.inapp .btns{display:flex;gap:8px;flex-wrap:wrap;width:100%}.entry .remind{margin:-4px 0 0;font-size:14.5px;padding:10px 12px}.remind.on{border-color:color-mix(in srgb,var(--green) 35%,transparent);background:var(--chip)}
 .feelhi select.f{border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 25%,transparent)}
 textarea.f{min-height:70px;resize:vertical}
 input.f:focus,select.f:focus,textarea.f:focus{outline:2px solid var(--green);outline-offset:1px}
@@ -374,7 +374,7 @@ function renderForm(){
   let h='';
   if(k==='food')h=dt+field(t('foodDesc'),`<input class="f" id="fFood" placeholder="${esc(t('foodPh'))}" value="${esc(x.food||'')}">`)
     +field(t('photo'),`<div class="photo-in"><img id="fPrev" class="${x.photo?'':'hidden'}" src="${esc(S.photos[x.photo]||'')}" alt=""><label class="btn ghost" style="cursor:pointer">${esc(t('choosePhoto'))}<input id="fPhoto" type="file" accept="image/*" class="hidden"></label><button type="button" class="ib ${x.photo?'':'hidden'}" id="fNoPhoto" title="${esc(t('removePhoto'))}">✕</button></div>`)
-    +field(t('feelFood'),combo('fFeel','feelFood',x.feel),1)+cm;
+    +field(t('feelFood'),combo('fFeel','feelFood',x.feel),1)+`<div class="full" id="remindBox"></div>`+cm;
   if(k==='drink')h=dt+field(t('volume'),`<input class="f" id="fMl" type="number" inputmode="numeric" min="1" max="5000" value="${x.ml||250}">`)+field(t('drinkName'),combo('fDrink','drink',x.drink??P('drink')[0]))+cm;
   if(k==='sport')h=field(t('date'),`<input class="f" id="fDate" type="date" value="${ymd(d)}">`,1)+field(t('activity'),combo('fAct','sport',x.activity))
     +field(t('minutes'),`<input class="f" id="fMin" type="number" inputmode="numeric" min="1" max="1440" value="${x.minutes||30}">`)+field(t('feelSport'),combo('fFeel','feelSport',x.feel),1)+cm;
@@ -384,8 +384,6 @@ function renderForm(){
     +field(t('nocturia'),seg('fNoc',t('was'),t('wasNot'),x.nocturia??null),1)+cm;}
   if(k==='stool')h=dt+field(t('consistency'),`<select class="f" id="fCons"><option value="">${esc(t('chooseCons'))}</option>${P('cons').map((v,i)=>`<option value="${i+1}"${x.consistency===i+1?' selected':''}>${esc(v)}</option>`).join('')}</select>`)
     +field(t('pain'),seg('fPain',t('yes'),t('no'),x.pain??false))+cm;
-  // Напоминание предлагается прямо в форме приёма пищи — там, где оно нужно (20 дек 2026).
-  if(k==='food')h+=`<div class="full" id="remindBox"></div>`;
   h+=`<div class="full"><button class="btn wide" id="fSave" type="submit">${esc(t(e?'save':'add'))}</button><div class="err hidden" id="fErr"></div></div>`;
   $('formBox').innerHTML=`<form class="entry" id="fForm" novalidate>${h}</form>`;
   pendingPhoto=null;
