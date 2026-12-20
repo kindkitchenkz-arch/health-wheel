@@ -276,7 +276,7 @@ const T={
    cons:['Very hard, difficult to pass','Firm, sausage-shaped','Normal, soft, well-formed','Soft, mushy','Liquid / almost water']},
   locale:'en-GB'}
 };
-let lang=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ru')return q;try{const s=localStorage.getItem('hh-lang');if(s==='en'||s==='ru')return s;}catch(e){}return (navigator.language||'').startsWith('ru')?'ru':'en';})();
+let lang=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ru'){try{localStorage.setItem('hh-lang',q)}catch(e){}return q;}try{const s=localStorage.getItem('hh-lang');if(s==='en'||s==='ru')return s;}catch(e){}return (navigator.language||'').startsWith('ru')?'ru':'en';})();
 const t=(k,a=[])=>String(T[lang][k]??k).replace(/\{(\d)\}/g,(_,i)=>a[i]??'');
 const P=k=>T[lang].presets[k];
 // готовый вариант показываем на текущем языке, даже если записан на другом
