@@ -51,3 +51,4 @@
 
 ## Открыто внутри Gmail/WhatsApp (20 дек 2026)
 - `isInApp` (iPhone, не Safari/Chrome/Firefox/Edge, не со значка): вверху плашка «Открыть в Safari» (`x-safari-https://…/tracker/#rt=ТОКЕН`, iOS 17+) и «Скопировать ссылку». Safari берёт вход из `#rt=` (сразу стирается из адреса) — пароль не нужен. Блок напоминаний в этом режиме скрыт. Из встроенного браузера на экран «Домой» добавить нельзя — ограничение iPhone.
+- Android (тот же день): во встроенном браузере (`isInAppA`: `; wv)`, Instagram, Facebook…) — «Открыть в Chrome» (`intent://…#Intent;scheme=https;package=com.android.chrome;end`, тоже с `#rt=`). В Chrome — плашка «Установить» (`beforeinstallprompt`) и «Не сейчас» (`hh-install-later`). Напоминания на Android работают и без установки.
