@@ -130,6 +130,7 @@ table.ct .acts{flex-direction:column;align-items:center}
 .sl{white-space:nowrap}.sl small{color:var(--muted);font-size:13px}
 @media (max-width:480px){table.ct{font-size:15px}table.ct th,table.ct td{padding:14px 6px}}
 @media (min-width:900px){.top .in{flex-wrap:nowrap;align-items:flex-start}.brand{flex:0 0 auto;padding-top:10px;margin-right:24px}.hello{order:0;flex:1 1 auto;flex-basis:auto;margin:0}.hbtns{order:1;flex:0 0 auto;padding-top:4px}}
+.painl{margin-top:6px}.pain{display:inline-block;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:600}.pain.no{background:var(--chip);color:var(--green);border:1px solid color-mix(in srgb,var(--green) 30%,transparent)}.pain.yes{background:#fbe3dc;color:#a3381f;border:1px solid #e9a493}
 .tag{display:inline-block;background:#f6e7c8;color:#7a5a17;border-radius:6px;padding:1px 8px;font-size:13px}
 .client small{color:var(--muted);display:block;font-weight:400}
 .big{position:fixed;inset:0;background:rgba(0,0,0,.8);display:grid;place-items:center;z-index:9;padding:16px;cursor:zoom-out}
@@ -222,7 +223,7 @@ const T={
   feelFood:'Ощущение после еды (через 30–60 мин)',pick:'Выберите или введите свой вариант',ownVariant:'Ввести свой вариант',ownPh:'Напишите свой вариант',comment:'Комментарий (необязательно)',commentPh:'Дополнительные заметки…',
   save:'Сохранить',add:'Добавить',saving:'Сохраняем…',volume:'Объём (мл)',drinkName:'Напиток',activity:'Вид активности',minutes:'Длительность (мин)',feelSport:'Самочувствие после',
   wakeDate:'Дата (день, когда проснулись)',bed:'Лёг(ла) спать',wake:'Встал(а)',quality:'Качество сна (1–5)',q1:'Беспокойно',q5:'Глубокий и восстанавливающий',
-  nocturia:'Ночное мочеиспускание',was:'Было',wasNot:'Не было',consistency:'Консистенция',chooseCons:'Выберите консистенцию',pain:'Боль',yes:'Да',no:'Нет',
+  nocturia:'Ночное мочеиспускание',was:'Было',wasNot:'Не было',consistency:'Консистенция',chooseCons:'Выберите консистенцию',pain:'Боль',painYes:'Боль: есть',painNo:'Боль: нет',yes:'Да',no:'Нет',
   empty:'Пока нет записей. Нажмите «{0}».',emptyView:'У клиента пока нет записей в этом разделе.',min:'{0} мин',ml:'{0} мл',
   waterToday:'Сегодня выпито: {0} мл (воды: {1} мл)',slept:'{0} ч {1} мин',del:'Удалить запись?',delBtn:'Удалить',edit:'Изменить',
   needFood:'Напишите, что ели, или добавьте фото',needVal:'Заполните это поле',needDrink:'Выберите напиток (поле «Напиток» выделено красным)',needMl:'Укажите объём в мл (поле выделено красным)',needAct:'Выберите вид активности (поле выделено красным)',needCons:'Выберите консистенцию (поле выделено красным)',errSave:'Не получилось сохранить. Проверьте интернет и попробуйте ещё раз.',
@@ -246,7 +247,7 @@ const T={
   feelFood:'How you felt after eating (30–60 min later)',pick:'Choose or type your own',ownVariant:'Enter your own',ownPh:'Type your own',comment:'Comment (optional)',commentPh:'Additional notes…',
   save:'Save',add:'Add',saving:'Saving…',volume:'Volume (ml)',drinkName:'Drink',activity:'Type of activity',minutes:'Duration (min)',feelSport:'How you felt after',
   wakeDate:'Date (the day you woke up)',bed:'Went to bed',wake:'Woke up',quality:'Sleep quality (1–5)',q1:'Restless',q5:'Deep and restorative',
-  nocturia:'Night-time urination',was:'Yes',wasNot:'No',consistency:'Consistency',chooseCons:'Choose consistency',pain:'Pain',yes:'Yes',no:'No',
+  nocturia:'Night-time urination',was:'Yes',wasNot:'No',consistency:'Consistency',chooseCons:'Choose consistency',pain:'Pain',painYes:'Pain: yes',painNo:'Pain: no',yes:'Yes',no:'No',
   empty:'No entries yet. Tap “{0}”.',emptyView:'This client has no entries in this section yet.',min:'{0} min',ml:'{0} ml',
   waterToday:'Drunk today: {0} ml (water: {1} ml)',slept:'{0} h {1} min',del:'Delete this entry?',delBtn:'Delete',edit:'Edit',
   needFood:'Write what you ate or add a photo',needVal:'Please fill in this field',needDrink:'Choose a drink (the field is highlighted in red)',needMl:'Enter the volume in ml (the field is highlighted in red)',needAct:'Choose an activity (the field is highlighted in red)',needCons:'Choose the consistency (the field is highlighted in red)',errSave:'Could not save. Please check your internet connection and try again.',
@@ -483,7 +484,7 @@ function clientTable(k,rows,acts){
     if(k==='drink')r=when(d,1)+c('💧 '+esc(showPreset('drink',x.drink))+(x.comment?`<small style="display:block;color:var(--muted)">${esc(x.comment)}</small>`:''))+c(esc(t('ml',[x.ml||0])));
     if(k==='sport')r=when(d,0)+c(esc(showPreset('sport',x.activity)))+c('⏱ '+esc(t('min',[x.minutes||0])))+c(esc(showPreset('feelSport',x.feel)));
     if(k==='sleep'){const b=new Date(x.bed),w=new Date(x.wake);r=when(w,0)+c(`<div class="sl">🌙 ${esc(hm(b))} <small>${dd(b)}</small></div><div class="sl">☀ ${esc(hm(w))} <small>${dd(w)}</small></div>${x.nocturia?`<span class="tag">${esc(t('was'))}</span>`:''}`)+c(`<span style="color:var(--gold);white-space:nowrap">${'★'.repeat(x.quality||0)}<span style="opacity:.3">${'★'.repeat(5-(x.quality||0))}</span></span>`);}
-    if(k==='stool')r=when(d,0)+c(`${esc(hm(d))} <span class="cons">✓ ${esc(P('cons')[(x.consistency||3)-1])}</span>${x.pain?` <span class="tag">${esc(t('pain'))}</span>`:''}`);
+    if(k==='stool')r=when(d,0)+c(`${esc(hm(d))} <span class="cons">✓ ${esc(P('cons')[(x.consistency||3)-1])}</span><div class="painl"><span class="pain ${x.pain?'yes':'no'}">${esc(t(x.pain?'painYes':'painNo'))}</span></div>${x.comment?`<small style="display:block;color:var(--muted);margin-top:4px">${esc(x.comment)}</small>`:''}`);
     if(acts)r+=`<td><div class="acts"><button class="ib" title="${esc(t('edit'))}" aria-label="${esc(t('edit'))}" data-edit="${e.id}">✎</button><button class="ib" title="${esc(t('delBtn'))}" aria-label="${esc(t('delBtn'))}" data-del="${e.id}">🗑</button></div></td>`;
     h+=`<tr>${r}</tr>`;}
   return h+'</tbody></table></div>';
