@@ -640,9 +640,23 @@ async function onSession(session){
   const k='hh-asked-name-'+u.id;let asked=false;try{asked=!!localStorage.getItem(k);localStorage.setItem(k,'1');}catch(e){}
   if(!asked&&S.name===u.email.split('@')[0])setTimeout(askName,600);
 }
-sb.auth.onAuthStateChange((_ev,session)=>{setTimeout(()=>onSession(session),0);});
+/* Вход один раз: iPhone хранит Safari и значок на экране «Домой» отдельно, но при добавлении значка копирует cookie.
+   Поэтому токен входа лежит ещё и в cookie hh_rt — значок берёт его и входит без пароля. */
+function rtGet(){try{const m=document.cookie.match(/(?:^|;\s*)hh_rt=([^;]+)/);return m?decodeURIComponent(m[1]):null;}catch(e){return null;}}
+function rtSet(t){try{document.cookie='hh_rt='+encodeURIComponent(t)+'; Max-Age=2592000; Path=/; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');}catch(e){}}
+function rtClear(){try{document.cookie='hh_rt=; Max-Age=0; Path=/; SameSite=Lax';}catch(e){}}
+sb.auth.onAuthStateChange((ev,session)=>{
+  if(session&&session.refresh_token)rtSet(session.refresh_token);
+  if(ev==='SIGNED_OUT')rtClear();
+  if(ev==='INITIAL_SESSION')return;
+  setTimeout(()=>onSession(session),0);
+});
 applyTexts();setMode('in');
-sb.auth.getSession().then(({data})=>onSession(data.session));
+(async()=>{
+  let s=null;try{s=(await sb.auth.getSession()).data.session;}catch(e){}
+  if(!s){const rt=rtGet();if(rt){try{const r=await sb.auth.refreshSession({refresh_token:rt});s=r.data&&r.data.session;}catch(e){}if(!s)rtClear();}}
+  onSession(s);
+})();
 </script>
 <script>(function(){var S='button,.btn,a.btn,[role=button],[role=radio],[role=checkbox],.opt,.tab,input[type=submit]';document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest(S);if(!b||b.disabled)return;b.classList.add('is-pressed');var t0=Date.now();function up(){document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);setTimeout(function(){b.classList.remove('is-pressed')},Math.max(0,220-(Date.now()-t0)))}document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)},{passive:true})})();</script>
 </body>
