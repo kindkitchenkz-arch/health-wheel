@@ -30,7 +30,8 @@ header.top{background:var(--head);color:#fff;padding:18px 16px 22px}
 .hbtns{display:flex;gap:10px;flex-wrap:wrap}
 .hb.ico{width:46px;height:46px;padding:0;display:grid;place-items:center;border:0;border-radius:12px;background:rgba(255,255,255,.25)}
 .hb.ico svg{width:22px;height:22px}
-#langBtn{border-radius:50%;background:rgba(255,255,255,.18);font-size:15px}
+#langBtn{border-radius:50%;background:rgba(255,255,255,.18);font-size:15px;color:#fff;font-weight:600;font-family:inherit;-webkit-appearance:none;appearance:none;text-align:center;text-align-last:center;cursor:pointer}
+#langBtn option{color:#1d1f1e}
 .hb{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.14);color:#fff;border-radius:8px;padding:6px 14px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none}
 .hb.out{background:var(--peach);color:#fff}
 .hb.on{background:#fff;color:#1d1f1e;border-color:#fff}
@@ -161,7 +162,7 @@ button:disabled{opacity:.7}
   <div class="in">
     <div class="brand"><a href="/tracker/" id="homeLink" class="tkhome">BIO-HACKER.ONE</a></div>
     <div class="hbtns">
-      <button class="hb ico" id="langBtn"></button>
+      <select class="hb ico" id="langBtn" aria-label="Language"><option value="ru">RU</option><option value="en">EN</option><option value="de">DE</option></select>
       <button class="hb ico hidden" id="clientsBtn" data-tt="admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></button>
       <button class="hb ico out hidden" id="outBtn" data-tt="signOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></button>
     </div>
@@ -274,13 +275,37 @@ const T={
    drink:['Water','Tea','Coffee','Juice','Milk','Smoothie','Other'],sport:['Yoga','Walking','Running','Swimming','Strength training'],
    feelSport:['Lightness in the body','Pleasant tiredness','Steady energy / alertness','Exhaustion or severe fatigue','Nausea / dizziness','Muscle trembling or heavy breathing'],
    cons:['Very hard, difficult to pass','Firm, sausage-shaped','Normal, soft, well-formed','Soft, mushy','Liquid / almost water']},
-  locale:'en-GB'}
+  locale:'en-GB'},
+ de:{tagline:'Tägliche Schritte zu besserer Gesundheit. Unser Ziel ist es, das Gleichgewicht Ihres Körpers wiederherzustellen und seine Arbeit zu optimieren, damit der Körper Sie unterstützt, statt Sie von Ihren Lebenszielen abzulenken.',
+  hello:'Hallo, {0}!',remindOff:'🔔 30 Minuten nach dem Essen daran erinnern, Ihr Befinden einzutragen?',remindSteps:'🔔 Die Erinnerung 30 Minuten nach dem Essen funktioniert in der App. Wenn der Tracker noch nicht auf dem Home-Bildschirm ist — tippen Sie auf „Teilen“ → „Zum Home-Bildschirm“. Wenn er schon dort ist — öffnen Sie ihn über das Symbol.',remindOn:'🔔 30 Minuten nach dem Essen kommt eine Erinnerung, Ihr Befinden einzutragen',remindTurnOn:'Einschalten',remindTurnOff:'Ausschalten',inApp:'📲 Der Tracker ist in einer anderen App geöffnet (Gmail, WhatsApp, Instagram). Von hier aus kann das iPhone ihn nicht zum Home-Bildschirm hinzufügen. Tippen Sie auf „In Safari öffnen“ — der Tracker öffnet sich in Safari und Sie bleiben angemeldet. Dort tippen Sie auf „Teilen“ (Quadrat mit Pfeil) → „Zum Home-Bildschirm“.',inAppOpen:'In Safari öffnen',inAppOld:'📲 Der Tracker ist in einer anderen App geöffnet (Gmail, WhatsApp, Instagram). Von hier aus kann das iPhone ihn nicht zum Home-Bildschirm hinzufügen. Tippen Sie auf „Link kopieren“, öffnen Sie Safari, fügen Sie den Link in die Adresszeile ein und öffnen Sie ihn. Dort tippen Sie auf „Teilen“ (Quadrat mit Pfeil) → „Zum Home-Bildschirm“.',inAppA:'📲 Der Tracker ist in einer anderen App geöffnet. Um ihn als App auf dem Handy zu installieren, tippen Sie auf „In Chrome öffnen“ — Sie bleiben angemeldet.',inAppOpenA:'In Chrome öffnen',install:'📲 Installieren Sie Health Tracker auf Ihrem Handy — er öffnet sich dann über ein Symbol, wie eine normale App.',installBtn:'Installieren',later:'Nicht jetzt',inAppCopy:'Link kopieren',inAppCopied:'Link kopiert — fügen Sie ihn in Safari ein',inAppCopiedA:'Link kopiert — fügen Sie ihn in Chrome ein',remindDenied:'🔔 Mitteilungen für den Tracker sind in den Einstellungen Ihres Handys blockiert. Erlauben Sie sie, um 30 Minuten nach dem Essen eine Erinnerung zu erhalten.',remindNoServer:'Der Erinnerungsdienst ist noch nicht eingerichtet. Bitte versuchen Sie es später.',notifTitle:'Wie fühlen Sie sich?',notifBody:'Seit Ihrer Mahlzeit{0} sind 30 Minuten vergangen. Tragen Sie Ihr Befinden im Tracker ein.',feelNow:'Wie fühlen Sie sich nach dem Essen? Wählen Sie ein Befinden und tippen Sie auf „Speichern“.',showPass:'Passwort anzeigen',hidePass:'Passwort verbergen',editName:'Namen ändern',askName:'Wie heißen Sie? Ihre Fachperson sieht diesen Namen.',helloAnon:'Gesundheitstracker',loading:'Wird geladen…',signIn:'Anmelden',signUp:'Registrieren',name:'Name',email:'E-Mail',password:'Passwort (mindestens 6 Zeichen)',
+  goIn:'Anmelden',goUp:'Konto erstellen',privacy:'Ihre Einträge sehen nur Sie und Ihre Fachperson.',checkMail:'Bestätigen Sie Ihre E-Mail',
+  waitTxt:'Wir haben eine E-Mail an {0} gesendet. Öffnen Sie sie und klicken Sie auf den Bestätigungslink. Kommen Sie dann hierher zurück — Sie werden automatisch angemeldet.',back:'Zurück',
+  signOut:'Abmelden',admin:'Admin',clients:'Klienten',myDiary:'Mein Tagebuch',backToClients:'← Zurück zu den Klienten',clientDiary:'Tagebuch: {0}',
+  food:'Essen',drink:'Getränke',sport:'Bewegung',sleep:'Schlaf',stool:'Stuhl',
+  foodTitle:'Ernährungstagebuch',drinkTitle:'Wasser und andere Getränke',sportTitle:'Körperliche Aktivität',sleepTitle:'Schlaf',stoolTitle:'Stuhl',
+  addfood:'Mahlzeit hinzufügen',adddrink:'Getränk hinzufügen',addsport:'Aktivität hinzufügen',addsleep:'Schlaf hinzufügen',addstool:'Eintrag hinzufügen',cancel:'Abbrechen',
+  date:'Datum',time:'Uhrzeit',foodDesc:'Was Sie gegessen haben (kurz) und/oder ein Foto der Mahlzeit',foodPh:'z. B. Avocado-Toast',photo:'Foto der Mahlzeit',choosePhoto:'Foto wählen',removePhoto:'Foto entfernen',
+  feelFood:'Befinden nach dem Essen (30–60 Min. später)',pick:'Wählen oder selbst eingeben',ownVariant:'Eigene Angabe',ownPh:'Selbst eingeben',comment:'Kommentar (optional)',commentPh:'Weitere Notizen…',
+  save:'Speichern',add:'Hinzufügen',saving:'Wird gespeichert…',volume:'Menge (ml)',drinkName:'Getränk',activity:'Art der Aktivität',minutes:'Dauer (Min.)',feelSport:'Befinden danach',
+  wakeDate:'Datum (Tag des Aufwachens)',bed:'Ins Bett gegangen',wake:'Aufgewacht',quality:'Schlafqualität (1–5)',q1:'Unruhig',q5:'Tief und erholsam',
+  nocturia:'Nächtliches Wasserlassen',was:'Ja',wasNot:'Nein',consistency:'Konsistenz',chooseCons:'Konsistenz wählen',pain:'Schmerzen',painYes:'Schmerzen: ja',painNo:'Schmerzen: nein',yes:'Ja',no:'Nein',
+  empty:'Noch keine Einträge. Tippen Sie auf „{0}“.',emptyView:'Dieser Klient hat in diesem Bereich noch keine Einträge.',min:'{0} Min.',ml:'{0} ml',
+  waterToday:'Heute getrunken: {0} ml (Wasser: {1} ml)',slept:'{0} Std. {1} Min.',del:'Diesen Eintrag löschen?',delBtn:'Löschen',edit:'Bearbeiten',
+  needFood:'Schreiben Sie, was Sie gegessen haben, oder fügen Sie ein Foto hinzu',needVal:'Bitte füllen Sie dieses Feld aus',needDrink:'Wählen Sie ein Getränk (das Feld ist rot markiert)',needMl:'Geben Sie die Menge in ml an (das Feld ist rot markiert)',needAct:'Wählen Sie eine Aktivität (das Feld ist rot markiert)',needCons:'Wählen Sie die Konsistenz (das Feld ist rot markiert)',errSave:'Speichern fehlgeschlagen. Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.',
+  errDb:'Die Tracker-Datenbank ist noch nicht eingerichtet (tracker/schema.sql in Supabase ausführen).',errLogin:'Falsche E-Mail oder falsches Passwort.',errNotConfirmed:'Ihre E-Mail ist noch nicht bestätigt — öffnen Sie die E-Mail und klicken Sie auf den Link.',
+  errEmail:'Bitte prüfen Sie Ihre E-Mail-Adresse',errPass:'Das Passwort muss mindestens 6 Zeichen haben',errName:'Bitte geben Sie Ihren Namen ein',errExists:'Diese E-Mail ist bereits registriert — bitte melden Sie sich an.',errGeneric:'Fehler: {0}',
+  noClients:'Noch keine Klienten.',thNoc:'Nachts zur Toilette',thFood:'Essen',thFeel:'Befinden',thDrink:'Getränk',thType:'Art',thDur:'Dauer',thWell:'Befinden',thBed:'Ins Bett',thWake:'Aufgewacht',thQual:'Qualität',thCons:'Konsistenz',thComment:'Kommentar',thSchedule:'Zeiten (Schlafzeit)',thPhoto:'Foto',thAct:'Aktivität',thStool:'Uhrzeit / Konsistenz / Schmerzen',trackerName:'Gesundheitstracker',project:'Projekt',rights:'© 2026 Alle Rechte vorbehalten',woke:'Nachts aufgewacht',entries:'Einträge: {0}',lastEntry:'zuletzt: {0}',never:'keine Einträge',you:'Sie',
+  presets:{feelFood:['Leichtigkeit / gleichmäßige Energie','Müdigkeit / benebelter Kopf','Schwäche / wenig Energie','Schweregefühl im Magen','Blähungen / Grummeln','Koliken / Krämpfe','Übelkeit'],
+   drink:['Wasser','Tee','Kaffee','Saft','Milch','Smoothie','Anderes'],sport:['Yoga','Spaziergang','Laufen','Schwimmen','Krafttraining'],
+   feelSport:['Leichtigkeit im Körper','Angenehme Müdigkeit','Gleichmäßige Energie / Wachheit','Erschöpfung oder starke Müdigkeit','Übelkeit / Schwindel','Muskelzittern oder schwere Atmung'],
+   cons:['Sehr hart, schwer auszuscheiden','Fest, wurstförmig','Normal, weich, gut geformt','Weich, breiig','Flüssig / fast wie Wasser']},
+  locale:'de-DE'}
 };
-let lang=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ru'){try{localStorage.setItem('hh-lang',q)}catch(e){}return q;}try{const s=localStorage.getItem('hh-lang');if(s==='en'||s==='ru')return s;}catch(e){}return (navigator.language||'').startsWith('ru')?'ru':'en';})();
+let lang=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ru'||q==='de'){try{localStorage.setItem('hh-lang',q)}catch(e){}return q;}try{const s=localStorage.getItem('hh-lang');if(s==='en'||s==='ru'||s==='de')return s;}catch(e){}const n=navigator.language||'';return n.startsWith('ru')?'ru':n.startsWith('de')?'de':'en';})();
 const t=(k,a=[])=>String(T[lang][k]??k).replace(/\{(\d)\}/g,(_,i)=>a[i]??'');
 const P=k=>T[lang].presets[k];
 // готовый вариант показываем на текущем языке, даже если записан на другом
-function showPreset(group,v){if(!v)return '';for(const l of ['ru','en']){const i=T[l].presets[group].indexOf(v);if(i>=0)return P(group)[i];}return v;}
+function showPreset(group,v){if(!v)return '';for(const l of ['ru','en','de']){const i=T[l].presets[group].indexOf(v);if(i>=0)return P(group)[i];}return v;}
 
 /* ---------- состояние ---------- */
 const KINDS=['food','drink','sport','sleep','stool'];
@@ -303,10 +328,10 @@ const fmtShort=d=>d.toLocaleDateString(T[lang].locale,{day:'numeric',month:'shor
 /* ---------- отрисовка ---------- */
 function applyTexts(){try{renderInApp();}catch(e){}
   document.documentElement.lang=lang;
-  document.title=(lang==='ru'?'Трекер здоровья':'Health tracker')+' — BIO-HACKER.ONE';
+  document.title=({ru:'Трекер здоровья',en:'Health tracker',de:'Gesundheitstracker'}[lang])+' — BIO-HACKER.ONE';
   document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
   document.querySelectorAll('[data-tt]').forEach(el=>{el.title=t(el.dataset.tt);el.setAttribute('aria-label',t(el.dataset.tt));});
-  $('langBtn').textContent=lang==='ru'?'EN':'RU';$('langBtn').title=lang==='ru'?'English':'Русский';
+  $('langBtn').value=lang;$('langBtn').title={ru:'Язык',en:'Language',de:'Sprache'}[lang];
   $('aName').placeholder='';$('aGo').textContent=t(authMode==='up'?'goUp':'goIn');
   $('helloTxt').textContent=S.user?t('hello',[S.name||S.user.email]):t('helloAnon');
 }
@@ -643,7 +668,7 @@ function syncReminder(e){try{
   const food=(x.food||'').trim();const what=food?` (${quote(food.length>40?food.slice(0,40)+'…':food)})`:'';
   sb.from('hh_reminders').upsert({id:e.id,at:at.toISOString(),title:t('notifTitle'),body:t('notifBody',[what]),url:'/tracker/?feel='+e.id,sent_at:null},{onConflict:'user_id,id'}).then(r=>{if(r.error)console.warn('reminder',r.error.message);});
 }catch(err){console.warn('reminder',err);}}
-const quote=s=>lang==='ru'?'«'+s+'»':'“'+s+'”';
+const quote=s=>lang==='ru'?'«'+s+'»':lang==='de'?'„'+s+'“':'“'+s+'”';
 function openFeelFromUrl(){
   const id=new URLSearchParams(location.search).get('feel');if(!id||!S.user||S.viewing)return;
   history.replaceState(null,'',location.pathname);
@@ -655,7 +680,7 @@ function openFeelFromUrl(){
 }
 
 $('addBtn').onclick=()=>{S.form=S.form?null:S.tab;S.editing=null;renderDiary();};
-$('langBtn').onclick=()=>{lang=lang==='ru'?'en':'ru';try{localStorage.setItem('hh-lang',lang)}catch(e){}
+$('langBtn').onchange=()=>{lang=$('langBtn').value;try{localStorage.setItem('hh-lang',lang)}catch(e){}
   if(S.user&&!$('app').classList.contains('hidden')){if(!$('clientsBox').classList.contains('hidden'))openClients();else{$('viewName').textContent=S.viewing?t('clientDiary',[S.viewName]):'';renderDiary();}}applyTexts();};
 
 let current; // undefined = ещё не проверяли

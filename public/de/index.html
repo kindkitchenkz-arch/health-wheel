@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gesundheitsrad</title>
+<meta name="description" content="Der Fragebogen „Gesundheitsrad“: Kreuzen Sie an, was schon zu Ihrem Leben gehört, und erhalten Sie Ihr Gesundheitsrad und Ihren Gesundheitsindex.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --z1:#dc3545; --z2:#e8601c; --z3:#d9a816; --z4:#7cc61f; --z5:#2ecc5b;
+  --bg:#ffffff; --card:#ffffff; --soft:#f5f7f6; --ink:#1b211e; --muted:#6b7570; --line:#e3e7e5;
+  --green:#3c6b55; --green-ink:#ffffff; --check:#3c6b55; --fill:rgba(60,107,85,.28); --warn:#b4472e;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141816; --card:#1b201d; --soft:#222826; --ink:#eef2f0; --muted:#9aa5a0; --line:#2f3733;
+    --green:#5d9a7c; --green-ink:#0f1411; --check:#7fbf9e; --fill:rgba(127,191,158,.3); --warn:#e88a73;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141816; --card:#1b201d; --soft:#222826; --ink:#eef2f0; --muted:#9aa5a0; --line:#2f3733;
+  --green:#5d9a7c; --green-ink:#0f1411; --check:#7fbf9e; --fill:rgba(127,191,158,.3); --warn:#e88a73;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:clamp(34px,8vw,52px);line-height:1.05;margin:8px 0 16px;text-align:center;font-weight:800;letter-spacing:-.02em}
+.lead{color:var(--muted);font-size:clamp(17px,4.2vw,20px);text-align:center;margin:0 auto 28px;max-width:620px}
+.axes{color:var(--muted);text-align:center;font-size:15px;margin:0 0 28px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 20px;box-shadow:0 2px 14px rgba(0,0,0,.04);margin-bottom:20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:14px;font-weight:600;margin-bottom:10px}
+.bar{height:6px;background:var(--soft);border-radius:6px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;background:var(--green);border-radius:6px;transition:width .3s}
+h2{text-align:center;font-size:clamp(24px,6vw,32px);margin:0 0 22px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.opt{display:flex;gap:16px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;font:inherit;font-size:17px;color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
+.opt:hover{background:var(--soft)}
+.opt[aria-checked="true"]{border-color:var(--check);background:color-mix(in srgb,var(--check) 8%,var(--card))}
+.box{flex:0 0 22px;height:22px;border:2px solid var(--check);border-radius:6px;margin-top:2px;display:grid;place-items:center}
+.opt[aria-checked="true"] .box{background:var(--check)}
+.box svg{width:14px;height:14px;opacity:0}
+.opt[aria-checked="true"] .box svg{opacity:1}
+.nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{font:inherit;font-size:17px;font-weight:600;border-radius:10px;padding:12px 22px;display:inline-flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
+.btn.primary{background:var(--green);border-color:var(--green);color:var(--green-ink)}
+.btn.wide{width:100%}
+.center{display:flex;justify-content:center}
+.hidden{display:none !important}
+.wheel{display:block;width:100%;max-width:600px;margin:0 auto}
+.wheel text{font-family:Manrope,sans-serif;fill:var(--ink)}
+.legend{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;color:var(--muted);font-size:15px;margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.total{text-align:center;color:var(--muted);font-size:clamp(18px,4.5vw,22px);margin:0 0 8px}
+.total b{color:var(--green);font-weight:800}
+.index{position:relative;height:40px;border-radius:10px;background:linear-gradient(90deg,var(--z1) 0 30%,var(--z2) 30% 50%,var(--z3) 50% 70%,var(--z4) 70% 90%,var(--z5) 90%);margin:18px 0 8px}
+.index i{position:absolute;top:-4px;width:4px;height:48px;border-radius:2px;background:var(--ink);transform:translateX(-50%)}
+.index-l{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.res{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.res-h{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:17px}
+.meter{height:8px;background:var(--soft);border-radius:8px;overflow:hidden;margin:10px 0 4px}
+.meter i{display:block;height:100%;border-radius:8px;background:var(--green)}
+.card details,.res details{margin-top:8px;color:var(--muted);font-size:15px}
+.card summary,.res summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.card ul,.res ul{margin:8px 0 0;padding-left:20px}
+.res li{margin:4px 0}
+.allok{color:var(--muted);font-size:15px;margin-top:6px}
+label.f{display:block;font-weight:600;margin:0 0 6px}
+input.f{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+input.f:focus{outline:2px solid var(--green);outline-offset:1px}
+.err{color:var(--warn);font-size:14px;margin-top:6px}
+.hint{color:var(--muted);font-size:14px;margin:10px 0 0;text-align:center}
+textarea.copy{width:100%;min-height:160px;font:inherit;font-size:14px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);margin-top:10px}
+.send{background:var(--soft)}
+.sub{color:var(--muted);text-align:center;font-size:17px;margin:0 0 22px}
+label.up{text-transform:uppercase;letter-spacing:.04em;font-size:14px;color:var(--muted)}
+.okmark{width:56px;height:56px;border-radius:50%;background:var(--green);color:var(--green-ink);display:grid;place-items:center;font-size:30px;font-weight:800;margin:0 auto 14px}
+.btn[disabled]{opacity:.6;cursor:default}
+.zpct{text-align:center;font-size:48px;font-weight:800;margin:18px 0 0;line-height:1.1}
+.zname{text-align:center;font-size:20px;font-weight:700;margin:4px 0 22px}
+.zone{background:var(--soft);border-radius:12px;padding:14px 16px;margin-bottom:12px;border-left:4px solid transparent}
+.zone b{display:flex;align-items:center;gap:10px;font-size:16px}
+.zone b::before{content:"";flex:0 0 12px;height:12px;border-radius:50%;background:var(--c)}
+.zone p{margin:6px 0 0 22px;color:var(--muted);font-size:15px}
+.zone.cur{border-left-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card))}
+.card h3{margin:0 0 12px;font-size:22px;font-weight:800}
+.lvl{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--c)}
+.pill{background:var(--c);color:#fff;border-radius:999px;padding:3px 12px;font-size:15px}
+.card .meter i{background:var(--c)}
+.card .desc{color:var(--muted);font-size:15px;margin:10px 0 0}
+.home{display:inline-block;color:var(--muted);text-decoration:none;font-size:14px;letter-spacing:.12em;margin-bottom:8px}
+.note{color:var(--muted);font-size:13px;text-align:center;margin-top:24px}
+.lang{display:flex;justify-content:flex-end;gap:6px;font-size:14px;font-weight:700;margin-bottom:4px}
+.lang a,.lang b{padding:5px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted);text-decoration:none}
+.lang b{background:var(--green);color:var(--green-ink);border-color:var(--green)}
+
+/* Нажатие видно: кнопка заметно уменьшается и темнеет (держится не меньше 0,22 с) */
+button,.btn,a.btn,[role=button],[role=radio],[role=checkbox],.opt,.tab,input[type=submit]{-webkit-tap-highlight-color:transparent;transition:scale .12s ease,filter .12s ease,background-color .15s ease}
+.is-pressed{scale:.93;filter:brightness(.8)}
+.opt.is-pressed{scale:.97;filter:brightness(.9)}
+button:disabled{opacity:.7}
+@keyframes stepin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.stepin{animation:stepin .35s ease}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <nav class="lang" aria-label="Language"><a href="/en/" hreflang="en">EN</a><a href="/" hreflang="ru">RU</a><b>DE</b></nav>
+  <h1>Gesundheitsrad</h1>
+  <p class="lead">Das Gesundheitsrad zeigt, wie ausgewogen Ihre Ernährung und Essgewohnheiten sind, wie gesund Ihr Lebensstil ist und wie gut die wichtigsten Systeme Ihres Körpers zusammenarbeiten – Verdauung, Nervensystem, Hormonsystem sowie Muskeln und Knochen.</p>
+
+  <section id="intro" class="panel">
+    <p class="axes" style="margin-bottom:20px">12 Bereiche. Kreuzen Sie alles an, was auf Sie zutrifft. Am Ende sehen Sie Ihr Rad und können eine Anfrage senden.</p>
+    <div class="center"><button class="btn primary" id="start">Los geht’s <span aria-hidden="true">→</span></button></div>
+  </section>
+
+  <section id="quiz" class="panel hidden">
+    <div class="top"><span id="stepTxt"></span><span id="cntTxt"></span></div>
+    <div class="bar"><i id="barFill"></i></div>
+    <h2 id="secTitle"></h2>
+    <div id="opts" role="group"></div>
+    <div class="nav">
+      <button class="btn" id="back"><span aria-hidden="true">←</span> Zurück</button>
+      <button class="btn primary" id="next">Weiter <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+
+  <div id="result" class="hidden">
+    <section class="panel">
+      <h2 style="margin-bottom:8px">Ergebnis des Gesundheitsrads</h2>
+      <p class="total">Ihr Gesamtergebnis: <b id="totalNum"></b> von <span id="totalMax"></span> (<span id="totalPct"></span>)</p>
+      <svg class="wheel" id="wheel" viewBox="-175 -45 790 630" role="img" aria-label="Gesundheitsrad"></svg>
+      <div class="legend">
+        <span><svg width="32" height="8"><line x1="0" y1="4" x2="32" y2="4" stroke="var(--green)" stroke-width="2.5" stroke-dasharray="6 4"/></svg>Ideales Rad</span>
+        <span><svg width="26" height="16"><polygon points="13,1 25,8 13,15 1,8" fill="var(--fill)" stroke="var(--green)" stroke-width="2"/></svg>Ihr Ergebnis</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-bottom:6px">Gesundheitsindex</h2>
+      <div class="index"><i id="idxMark"></i></div>
+      <div class="index-l"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+      <div class="zpct" id="zPct"></div>
+      <div class="zname" id="zName"></div>
+      <div id="zones"></div>
+    </section>
+
+    <div id="resList"></div>
+
+    <section class="panel send" id="sendBox">
+      <div id="sendForm">
+        <h2 style="margin-bottom:12px">Anfrage mit dem Fragebogen senden</h2>
+        <p class="sub">Bitte geben Sie Ihre Kontaktdaten an – wir melden uns, um Ihre Testergebnisse zu besprechen und Ihnen persönliche Empfehlungen für mehr Gesundheit und Energie zu geben.</p>
+        <label class="f up" for="name2">Vor- und Nachname *</label>
+        <input class="f" id="name2" autocomplete="name" placeholder="Ihr Name">
+        <div class="err hidden" id="name2Err">Bitte geben Sie Ihren Namen ein</div>
+        <label class="f up" for="phone" style="margin-top:18px">Telefon (mit Ländervorwahl) *</label>
+        <input class="f" id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+49 151 23456789">
+        <div class="err hidden" id="phoneErr">Bitte geben Sie Ihre vollständige Telefonnummer ein</div>
+        <div style="margin-top:20px"><button class="btn primary wide" id="send"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg><span id="sendTxt">Anfrage senden</span></button></div>
+        <div class="err hidden" id="sendErr" style="text-align:center">Senden fehlgeschlagen. Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.</div>
+      </div>
+      <div id="sentBox" class="hidden" style="text-align:center">
+        <div class="okmark" aria-hidden="true">✓</div>
+        <h2 style="margin-bottom:10px">Danke, dass Sie das Gesundheitsrad ausgefüllt haben!</h2>
+        <p class="sub" style="margin-bottom:0">Danke, dass Sie sich um Ihre Gesundheit kümmern. Wir melden uns, um einen Beratungstermin zu vereinbaren.</p>
+      </div>
+    </section>
+
+    <div style="display:grid;gap:12px">
+      <button class="btn wide" id="edit"><span aria-hidden="true">←</span> Antworten ändern</button>
+      <button class="btn wide" id="restart"><span aria-hidden="true">↻</span> Neu beginnen</button>
+    </div>
+  </div>
+
+  <p class="axes" style="margin-top:20px">Achsen des Rades: Wasser, Proteine, Fette, Kohlenhydrate, Ballaststoffe & Probiotika, Speiseröhre & Magen, Gallenblase, Stuhlgang, Schadstoffbelastung, Bewegung, Stress, Schlaf & Erholung</p>
+  <p class="note">Der Fragebogen hilft Ihnen, Ihre Gewohnheiten zu betrachten, und ersetzt keine Beratung durch eine Fachperson.</p>
+</div>
+
+<script>
+const FORM_KEY='70269ae7-dbb8-481e-8d21-ff80d6e9bd5a'; // Web3Forms key: applications go to the email linked to the key
+const SECTIONS = [
+  {title:'Wasser', short:'Wasser', items:[
+    'Ich trinke mindestens 30 ml sauberes Wasser pro kg Körpergewicht am Tag',
+    'Mein Urin ist hellgelb oder strohfarben',
+    'Ich beginne den Morgen mit einem Glas warmem Wasser',
+    'Ich filtere mein Trinkwasser',
+    'Ich trinke gleichmäßig über den Tag verteilt, nicht alles auf einmal',
+    'Ich spüle das Essen nicht mit Wasser hinunter',
+    'Ich gebe regelmäßig Zitrone, Gurke, Chlorophyll oder Elektrolyte ins Wasser',
+    'Morgens habe ich keine Schwellungen'
+  ]},
+  {title:'Proteine', short:'Proteine', items:[
+    'Zu jeder Mahlzeit gehört eiweißreiche Nahrung',
+    'Meine Ernährung enthält verschiedene Eiweißquellen',
+    'Ich habe kein Verlangen nach Süßem',
+    'Ich weiche Hülsenfrüchte und Nüsse vor der Zubereitung ein',
+    'Ich verdaue Eiweiß ohne Schweregefühl (kein Gefühl, dass das Essen „im Magen liegt“, keine Schwere in den ersten 1,5 Stunden nach dem Essen, keine Blähungen oder kein Aufstoßen)',
+    'Meine Gelenke tun nicht weh',
+    'Die Haut an Körper und Gesicht ist straff und elastisch',
+    'Meine Haare fallen nicht aus, und meine Nägel sind in ausgezeichnetem Zustand'
+  ]},
+  {title:'Fette', short:'Fette', items:[
+    'Meine Ernährung enthält täglich 2–3 Quellen gesunder Fette (Avocado, Olivenöl, Nüsse)',
+    'Ich nehme Omega-3 zu mir (Präparate, Chia, Leinsamen)',
+    'Ich koche mit hitzestabilen Fetten (Kokos, Avocado)',
+    'Ich esse keine Margarine, kein industrielles Gebäck und keine Transfette',
+    'Ich habe ein ausgezeichnetes Sehvermögen',
+    'Ich habe keine Hautprobleme und keine rissigen Fersen (Trockenheit)',
+    'Nach fettem Essen habe ich keine Schwere, keine Übelkeit und keinen schwimmenden Stuhl',
+    'Ich habe ein gutes Gedächtnis und keinen „Gehirnnebel“'
+  ]},
+  {title:'Kohlenhydrate', short:'Kohlenhydrate', items:[
+    'Ich trinke keine süßen Getränke (Limonaden, Säfte aus dem Tetrapak, süßen Tee, Sirupgetränke)',
+    'Kein Heißhunger auf Süßes und Snacks. Keine Anzeichen einer Unterzuckerung (Schwäche, Hunger 1–2 Stunden nach dem Essen)',
+    'Ich esse keine Süßwaren: Torten, Kuchen, Croissants, Schokoriegel (Twix, Mars usw.), Karamell und andere Desserts mit weißem Zucker, Sirupen und künstlichen Süßstoffen',
+    'Ich esse höchstens 1–2 Stück Obst am Tag',
+    'Ich gare Gemüse und Getreide al dente',
+    'Ich weiche Getreide und Hülsenfrüchte ein oder lasse sie keimen',
+    'Ich ernähre mich glutenfrei (ohne Weizen, Roggen, Gerste)',
+    'Ich beginne meine Mahlzeiten mit Gemüse und Kräutern, nicht mit kohlenhydratreichen Lebensmitteln (Obst, Getreide, Brot, Kartoffeln, Gebäck, Desserts, Frühstücksflocken, Trockenobst, Süßigkeiten)'
+  ]},
+  {title:'Ballaststoffe & Probiotika', short:'Ballaststoffe & Probiotika', items:[
+    'Ich esse jeden Tag Gemüse und Kräuter',
+    'Auf meinem Teller sind immer mehr als zwei Sorten rohes Gemüse oder Kräuter',
+    'Nach dem Essen habe ich keine Blähungen und kein Darmgrummeln',
+    'Ich habe keine Verstopfung (täglicher Stuhlgang)',
+    'Meine Ernährung enthält jeden Tag natürliche Präbiotika (Brokkoli, Spargel, Karotten, Rote Bete, Linsen, Kichererbsen, Bohnen, Leinsamen, Pistazien)',
+    'Ich esse regelmäßig Probiotika (Sauerkraut, Kimchi) – 3–5 Mal pro Woche',
+    'Die Hälfte meines Tellers besteht aus rohem Gemüse',
+    'Ich habe nie Antibiotika ohne begleitende Probiotika für 1–2 Monate eingenommen'
+  ]},
+  {title:'Speiseröhre & Magen', short:'Speiseröhre & Magen', items:[
+    'Ich habe kein Brennen hinter dem Brustbein – Sodbrennen stört mich nicht',
+    'Ich habe keine Schmerzen oder Beschwerden beim Schlucken – ich schlucke frei und ohne Mühe',
+    'Ich stoße während oder nach dem Essen keine Luft auf',
+    'Nach dem Essen habe ich kein „Kloßgefühl im Hals“ – das Schlucken bleibt angenehm',
+    'Nach dem Essen habe ich kein Sodbrennen und keinen sauren Rückfluss',
+    'Auf nüchternen Magen habe ich kein Brennen und keine Schmerzen im Oberbauch',
+    'Nach dem Essen spüre ich keine Schwere und kein „Stehenbleiben“ der Nahrung im Magen',
+    'Nach oder während der Mahlzeiten, besonders eiweißreicher, habe ich keine Übelkeit und kein Erbrechen'
+  ]},
+  {title:'Gallenblase', short:'Gallenblase', items:[
+    'Nach fettem Essen spüre ich keine Schwere, keine Schmerzen und kein Unwohlsein im rechten Oberbauch',
+    'Ich habe keinen bitteren Geschmack im Mund – weder morgens noch nach dem Essen',
+    'Nach gebratenem, fettem oder schwerem Essen habe ich keine Übelkeit und keinen Würgereiz',
+    'Meine Haut ist rein. Keine Ausschläge im Gesicht und am Körper',
+    'Haut, Zunge und das Weiße der Augen haben eine normale Farbe – ohne Gelbstich',
+    'Nach dem Essen spüre ich keine Blähungen, kein Völlegefühl und kein deutliches Unwohlsein',
+    'Essen, auch fettes, wird leicht verdaut, ohne Gefühl des Stillstands',
+    'In der Dämmerung und im Dunkeln sehe ich weiterhin gut'
+  ]},
+  {title:'Stuhlgang', short:'Stuhlgang', items:[
+    'Ich habe jeden Tag Stuhlgang – regelmäßig, ohne Verzögerung',
+    'Ich habe jeden Tag zur gleichen Zeit Stuhlgang',
+    'Mein Stuhl ist weich und geformt – nicht trocken, nicht klumpig',
+    'Mein Stuhl ist nicht flüssig',
+    'Der Stuhlgang erfolgt ohne Schmerzen, Brennen oder Krämpfe',
+    'Ich bemerke kein Blut im Stuhl oder auf dem Papier',
+    'Ich habe keinen Stuhlverhalt von mehr als 24 Stunden',
+    'Bei mir wechseln Durchfall und Verstopfung nicht grundlos ab'
+  ]},
+  {title:'Schadstoffbelastung', short:'Schadstoffe', items:[
+    'Ich rauche nicht',
+    'Ich trinke keinen Alkohol',
+    'Ich esse keine verarbeiteten Lebensmittel: Fast Food (Burger, Nuggets, Pommes, Döner, Samsa, frittierte Teigtaschen, Pizza aus Fast-Food-Ketten), Würstchen, Aufschnitt, Chips, Bonbons, gekaufte Torten, Kuchen und Kekse',
+    'Ich trinke keine Limonaden (Coca-Cola, Fanta, Sprite usw.) und keine Energydrinks (z. B. Red Bull)',
+    'Ich nehme nicht regelmäßig Medikamente (Schmerzmittel, Antibiotika, Hormonpräparate, Antidepressiva usw.)',
+    'Ich habe kein Plastikgeschirr, besonders nicht für heißes Essen',
+    'Ich trinke kein Wasser aus Plastikflaschen',
+    'Ich meide Teflon und habe mein Kochgeschirr durch sicherere Varianten ersetzt'
+  ]},
+  {title:'Bewegung', short:'Bewegung', items:[
+    'Ich bewege mich mindestens 60 Minuten am Tag (Gehen, Spaziergänge, Sport)',
+    'Ich trainiere mindestens zweimal pro Woche (egal was: Yoga, Fitnessstudio, Tanzen, Schwimmen usw.)',
+    'Ich bin beweglich und erreiche mit gestreckten Beinen beim Vorbeugen mit den Händen den Boden',
+    'Nach körperlicher Aktivität fühle ich mich voller Energie',
+    'Ich verbringe die Wochenenden gewöhnlich aktiv (Spaziergänge, Ausflüge, Aktivitäten)',
+    'Ich habe kein Übergewicht',
+    'Ich kann Treppen steigen, ohne stark außer Atem zu kommen',
+    'Ich achte auf meine Haltung, und mein Rücken fühlt sich gut an – ich habe keine Schmerzen oder Beschwerden im unteren oder oberen Rücken'
+  ]},
+  {title:'Stress', short:'Stress', items:[
+    'Ich fühle mich den ganzen Tag ruhig, auch bei hoher Belastung',
+    'Ich nehme mir Zeit für inneres Gleichgewicht (Gebet, Namaz, Meditation, Tagebuch und Reflexion, Arbeit mit Absichten, Dankbarkeitsübungen)',
+    'Ich habe wirksame Wege, Stress abzubauen (Meditation, Atemübungen, Spaziergänge, Sport usw.)',
+    'Ich schlafe leicht ein, und Stress hält mich nicht vom Schlafen ab',
+    'Ich habe nicht oft innere Anspannung oder Gereiztheit',
+    'Ich habe keine ständige Angst oder Sorge',
+    'Ich esse Stress nicht mit Süßem oder ungesundem Essen weg',
+    'Ich nutze keine Zigaretten, keinen Alkohol, keinen Kaffee und kein Überessen, um mit Gefühlen umzugehen'
+  ]},
+  {title:'Schlaf & Erholung', short:'Schlaf & Erholung', items:[
+    'Ich schlafe mindestens 7 Stunden am Tag',
+    'Ich wache ausgeruht und voller Energie auf',
+    'Ich schlafe leicht ein, ohne langes „Grübeln im Bett“',
+    'Ich wache nachts nicht auf',
+    'Mein Schlaf ist regelmäßig – ich gehe ungefähr zur gleichen Zeit ins Bett und stehe auf',
+    'Mein Schlafzimmer ist dunkel, kühl und gemütlich',
+    'Ich brauche kein Koffein, um wach zu werden und leistungsfähig zu sein',
+    'Ich habe keine chronische Müdigkeit und keinen ständigen Schlafmangel'
+  ]}
+];
+const KEY='health-wheel-de:v1';
+const fresh=()=>({step:0, name:'', phone:'', sent:false, ans:SECTIONS.map(s=>s.items.map(()=>false)), view:'intro'});
+let state=fresh();
+try{const s=JSON.parse(localStorage.getItem(KEY)); if(s&&Array.isArray(s.ans)&&s.ans.length===SECTIONS.length&&s.ans.every((a,i)=>a.length===SECTIONS[i].items.length)) state=s;}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+{const q=new URLSearchParams(location.search);if(q.get('name')){state.name=q.get('name');state.sent=false;}if(q.get('phone')){state.phone=q.get('phone');state.sent=false;}if(q.has('name')||q.has('phone')){save();history.replaceState(null,'',location.pathname);}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const score=i=>state.ans[i].filter(Boolean).length;
+const maxOf=i=>SECTIONS[i].items.length;
+const TOTAL_MAX=SECTIONS.reduce((a,s)=>a+s.items.length,0);
+const total=()=>SECTIONS.reduce((a,_,i)=>a+score(i),0);
+const CHECK='<svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+const toTop=el=>{const y=el.getBoundingClientRect().top+scrollY-12; if(scrollY>y) scrollTo({top:y,behavior:'smooth'});};
+
+$('name2').addEventListener('input',e=>{state.name=e.target.value;save();$('name2Err').classList.add('hidden');});
+const phoneDigits=v=>String(v).replace(/\D/g,'').slice(0,15);
+let prevPhone='';
+$('phone').addEventListener('input',e=>{e.target.value=e.target.value.replace(/[^\d+\-() ]/g,'').slice(0,24);state.phone=e.target.value;save();$('phoneErr').classList.add('hidden');});
+
+function show(v){state.view=v;save();['intro','quiz','result'].forEach(x=>$(x).classList.toggle('hidden',x!==v));if(v==='quiz')renderStep();if(v==='result')renderResult();}
+
+function renderStep(){
+  const i=state.step, s=SECTIONS[i];
+  const cnt=()=>{$('cntTxt').textContent=`Angekreuzt: ${score(i)} von ${maxOf(i)}`;};
+  $('stepTxt').textContent=`Bereich ${i+1} von ${SECTIONS.length}`;
+  cnt();
+  $('barFill').style.width=((i+1)/SECTIONS.length*100)+'%';
+  $('secTitle').textContent=s.title;const qz=$('quiz');qz.classList.remove('stepin');void qz.offsetWidth;qz.classList.add('stepin');
+  $('opts').innerHTML='';
+  s.items.forEach((t,j)=>{
+    const b=document.createElement('button');
+    b.className='opt';b.setAttribute('role','checkbox');b.setAttribute('aria-checked',String(state.ans[i][j]));
+    b.innerHTML=`<span class="box">${CHECK}</span><span></span>`;b.lastChild.textContent=t;
+    b.onclick=()=>{state.ans[i][j]=!state.ans[i][j];b.setAttribute('aria-checked',String(state.ans[i][j]));cnt();save();};
+    $('opts').appendChild(b);
+  });
+  $('next').innerHTML=i===SECTIONS.length-1?'Ergebnis anzeigen <span aria-hidden="true">→</span>':'Weiter <span aria-hidden="true">→</span>';
+}
+
+function wrapLabel(t){ // split long labels into two lines
+  if(t.length<=12) return [t];
+  const w=t.split(' '); if(w.length<2) return [t];
+  let best=[t],diff=1e9;
+  for(let k=1;k<w.length;k++){const a=w.slice(0,k).join(' '),b=w.slice(k).join(' ');const d=Math.abs(a.length-b.length);if(d<diff){diff=d;best=[a,b];}}
+  return best;
+}
+
+function renderResult(){
+  const n=SECTIONS.length, cx=220, cy=270, R=170, step=2*Math.PI/n;
+  const pt=(i,r)=>{const a=-Math.PI/2+i*step;return [cx+r*Math.cos(a),cy+r*Math.sin(a)];};
+  let g='';
+  for(let k=1;k<=4;k++){g+=`<circle cx="${cx}" cy="${cy}" r="${R*k/4}" fill="none" stroke="var(--line)"/>`;}
+  for(let i=0;i<n;i++){const [x,y]=pt(i,R);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/>`;}
+  const ideal=SECTIONS.map((_,i)=>pt(i,R).join(',')).join(' ');
+  g+=`<polygon points="${ideal}" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-dasharray="7 5"/>`;
+  const mine=SECTIONS.map((_,i)=>pt(i,R*score(i)/maxOf(i)).join(',')).join(' ');
+  g+=`<polygon points="${mine}" fill="var(--fill)" stroke="var(--green)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  SECTIONS.forEach((_,i)=>{const [x,y]=pt(i,R*score(i)/maxOf(i));g+=`<circle cx="${x}" cy="${y}" r="4" fill="var(--green)"/>`;});
+  SECTIONS.forEach((s,i)=>{
+    const a=-Math.PI/2+i*step, c=Math.cos(a), lx=cx+(R+22)*c, ly=cy+(R+22)*Math.sin(a);
+    const anchor=Math.abs(c)<.2?'middle':(c>0?'start':'end');
+    const lines=wrapLabel(s.short);
+    const up=Math.sin(a)<-.5?-(lines.length)*23:(Math.sin(a)>.5?12:-(lines.length-1)*11);
+    let t=`<text x="${lx}" y="${ly+up}" text-anchor="${anchor}" font-size="21" font-weight="600">`;
+    lines.forEach((l,k)=>{t+=`<tspan x="${lx}" dy="${k?23:6}">${esc(l)}</tspan>`;});
+    t+=`<tspan x="${lx}" dy="23" font-weight="500" fill="var(--muted)">${score(i)} von ${maxOf(i)}</tspan></text>`;
+    g+=t;
+  });
+  $('wheel').innerHTML=g;
+  const tt=total(), pct=Math.round(tt/TOTAL_MAX*100);
+  $('totalNum').textContent=tt; $('totalMax').textContent=TOTAL_MAX; $('totalPct').textContent=pct+'%';
+  $('idxMark').style.left=pct+'%';
+  $('name2').value=state.name||'';
+  $('phone').value=state.phone||'';prevPhone=$('phone').value;
+  $('sendForm').classList.toggle('hidden',!!state.sent);
+  $('sentBox').classList.toggle('hidden',!state.sent);
+  const z=zoneOf(pct);
+  $('zPct').textContent=pct+'%';$('zPct').style.color=z.c;
+  $('zName').textContent=z.name;$('zName').style.color=z.c;
+  $('zones').innerHTML=ZONES.map(x=>`<div class="zone${x===z?' cur':''}" style="--c:${x.c}"><b>${x.range} — ${x.name}</b><p>${x.d}</p></div>`).join('');
+  $('resList').innerHTML='';
+  SECTIONS.forEach((s,i)=>{
+    const sc=score(i), mx=maxOf(i), L=lvlOf(sc);
+    const miss=s.items.filter((_,j)=>!state.ans[i][j]);
+    const d=document.createElement('section');d.className='panel card';d.style.setProperty('--c',L.c);
+    d.innerHTML=`<h3></h3><div class="lvl"><span class="pill">${sc}/${mx}</span><span>${L.name}</span></div><div class="meter"><i style="width:${sc/mx*100}%"></i></div><p class="desc">${L.d}</p>`;
+    d.querySelector('h3').textContent=s.title;
+    if(miss.length){
+      const det=document.createElement('details');
+      det.innerHTML=`<summary>Woran Sie arbeiten können (${miss.length})</summary><ul></ul>`;
+      miss.forEach(t=>{const li=document.createElement('li');li.textContent=t;det.querySelector('ul').appendChild(li);});
+      d.appendChild(det);
+    }
+    $('resList').appendChild(d);
+  });
+}
+
+const LEVELS=[
+  {max:2,name:'Kritischer Mangel (0-2)',c:'var(--z1)',d:'Kritischer Mangel. Das ist ein Zeichen, dass das Gleichgewicht im Körper gestört ist und es sich lohnt, die Gesundheit insgesamt genauer anzuschauen. Gehen Sie konsequent und behutsam vor. Wichtig ist, mit Veränderungen zu beginnen und bei Bedarf eine Fachperson zu Rate zu ziehen.'},
+  {max:4,name:'Braucht Aufmerksamkeit (3-4)',c:'var(--z2)',d:'Aufmerksamkeitszone. Das ist ein Signal, diesem Teil des Rades Aufmerksamkeit zu schenken. Vielleicht braucht Ihr Körper genau hier Unterstützung. Beginnen Sie mit den Grundlagen, beobachten Sie Veränderungen regelmäßig und unterstützen Sie sich ohne übermäßige Strenge.'},
+  {max:6,name:'Mittel (5-6)',c:'var(--z3)',d:'Mittleres Gleichgewicht. Es gibt eine Grundlage und ein Verständnis der Prinzipien, aber es fehlen Stabilität oder Regelmäßigkeit. Wählen Sie 1–2 konkrete Schritte, um diesen Bereich zu stärken, und setzen Sie sie in den nächsten Wochen nach und nach um.'},
+  {max:8,name:'Im Gleichgewicht (7-8)',c:'var(--z4)',d:'Dieser Bereich ist im Gleichgewicht. Die Achse ist in gutem Zustand – Ihre Gewohnheiten sind stabil, und Sie spüren inneres und äußeres Gleichgewicht. Halten Sie das erreichte Niveau, verfeinern Sie die Details und lassen Sie die anderen Bereiche diesem Beispiel folgen.'}
+];
+const lvlOf=sc=>LEVELS.find(l=>sc<=l.max)||LEVELS[LEVELS.length-1];
+const level=sc=>lvlOf(sc).name;
+const ZONES=[
+  {min:90,range:'90–100%',name:'Optimum',c:'var(--z5)',d:'Harmonie von Körper und Gewohnheiten. Sie gehen gut mit Ihren Ressourcen um, und Vorsorge zahlt sich aus – viel Energie und langfristige Gesundheit'},
+  {min:70,range:'70–90%',name:'Bewusste Gesundheit',c:'var(--z4)',d:'Ein gesunder Lebensstil ist Teil Ihres Alltags. Es gibt kleine Schwächen, aber das Gleichgewicht bleibt erhalten'},
+  {min:50,range:'50–70%',name:'Scheinbare Norm',c:'var(--z3)',d:'Der Anschein von Gesundheit mit versteckten Mängeln und Ungleichgewicht. Unregelmäßige Ernährung, Stress, fehlende Routine. Zeit, eine stabile Grundlage aufzubauen'},
+  {min:30,range:'30–50%',name:'Ungleichgewicht und Erschöpfung',c:'var(--z2)',d:'Müdigkeit, schlechter Schlaf, Gewichtsschwankungen, Magen-Darm-Probleme. Ihr Lebensstil unterstützt die Gesundheit teilweise, aber die Reserven schwinden. Wichtig ist, rechtzeitig mit Veränderungen zu beginnen'},
+  {min:0,range:'0–30%',name:'Gefahrenzone',c:'var(--z1)',d:'Die Gesundheit ist angegriffen, schädliche Gewohnheiten, Beschwerden sind schon da. Eine schnelle und systematische Korrektur ist nötig'}
+];
+const zoneOf=p=>ZONES.find(z=>p>=z.min);
+function reportText(){
+  const nm=(state.name||'').trim(), ph=(state.phone||'').trim();
+  const tt=total(), pct=Math.round(tt/TOTAL_MAX*100);
+  const now=new Date().toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  let t=`Name: ${nm}\n\nTelefon: ${ph}\n\nZiele: (Anfrage mit den Ergebnissen des Gesundheitsrads)\n\nDatum der Anfrage: ${now}\n\nSprache: Deutsch\n\nErgebnisse des Gesundheitsrads:\n\nGESAMTERGEBNIS: ${tt}/${TOTAL_MAX} (${pct}%) - ${zoneOf(pct).name}\n\n`;
+  SECTIONS.forEach((s,i)=>{
+    t+=`${s.title.toUpperCase()}: ${score(i)}/${maxOf(i)} - ${level(score(i))}\n`;
+    t+=s.items.map((m,j)=>`  [${state.ans[i][j]?'+':'-'}] ${m}`).join('\n')+'\n\n';
+  });
+  return t.trim();
+}
+$('send').addEventListener('click',async()=>{
+  const nm=(state.name||'').trim(), ph=state.phone||'';
+  let bad=false;
+  if(phoneDigits(ph).length<7){$('phoneErr').classList.remove('hidden');$('phone').focus();bad=true;}
+  if(!nm){$('name2Err').classList.remove('hidden');$('name2').focus();bad=true;}
+  if(bad) return;
+  $('sendErr').classList.add('hidden');
+  $('send').disabled=true;$('sendTxt').textContent='Wird gesendet…';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({access_key:FORM_KEY,subject:`Gesundheitsrad (DE) — ${nm}`,from_name:'Gesundheitsrad (DE)',message:reportText()})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.success) throw new Error(j.message||r.status);
+    state.sent=true;save();
+    $('sendForm').classList.add('hidden');$('sentBox').classList.remove('hidden');
+  }catch(e){$('sendErr').classList.remove('hidden');}
+  finally{$('send').disabled=false;$('sendTxt').textContent='Anfrage senden';}
+});
+
+$('start').onclick=()=>{
+  state.step=0;show('quiz');toTop($('quiz'));
+};
+$('next').onclick=()=>{if(state.step<SECTIONS.length-1){state.step++;save();renderStep();toTop($('quiz'));}else{show('result');toTop($('result'));}};
+$('back').onclick=()=>{if(state.step>0){state.step--;save();renderStep();toTop($('quiz'));}else show('intro');};
+$('edit').onclick=()=>{state.step=0;state.sent=false;show('quiz');toTop($('quiz'));};
+$('restart').onclick=()=>{const nm=state.name,ph=state.phone;state=fresh();state.name=nm;state.phone=ph;save();show('intro');scrollTo({top:0,behavior:'smooth'});};
+show(state.view||'intro');
+</script>
+
+<script>(function(){var S='button,.btn,a.btn,[role=button],[role=radio],[role=checkbox],.opt,.tab,input[type=submit]';document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest(S);if(!b||b.disabled)return;b.classList.add('is-pressed');var t0=Date.now();function up(){document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);setTimeout(function(){b.classList.remove('is-pressed')},Math.max(0,220-(Date.now()-t0)))}document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)},{passive:true})})();</script>
+</body>
+</html>
