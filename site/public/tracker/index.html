@@ -72,7 +72,7 @@ input.f,select.f,textarea.f{width:100%;font-size:16px;padding:11px 14px;border:1
 input.f[type=date],input.f[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;min-height:47px;text-align:left}
 input.f::-webkit-date-and-time-value{text-align:left}
 .fld.bad label.f{color:var(--warn)}.fld.bad .f:not(label):not(.hidden){border-color:var(--warn);box-shadow:0 0 0 2px color-mix(in srgb,var(--warn) 25%,transparent)}
-.remind{margin:14px 20px 0;padding:12px 14px;border:1px solid var(--sand);background:var(--band);border-radius:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:15px}.remind p{margin:0;flex:1 1 220px}.remind .btn{padding:8px 14px;font-size:15px}.remind.on{border-color:color-mix(in srgb,var(--green) 35%,transparent);background:var(--chip)}
+.remind{margin:14px 20px 0;padding:12px 14px;border:1px solid var(--sand);background:var(--band);border-radius:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:15px}.remind p{margin:0;flex:1 1 220px}.remind .btn{padding:8px 14px;font-size:15px}.inapp{margin:14px 16px 0}.inapp .btns{display:flex;gap:8px;flex-wrap:wrap;width:100%}.remind.on{border-color:color-mix(in srgb,var(--green) 35%,transparent);background:var(--chip)}
 .feelhi select.f{border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 25%,transparent)}
 textarea.f{min-height:70px;resize:vertical}
 input.f:focus,select.f:focus,textarea.f:focus{outline:2px solid var(--green);outline-offset:1px}
@@ -173,6 +173,7 @@ button:disabled{opacity:.7}
 </header>
 
 <main>
+  <div id="inappBox"></div>
   <div id="loading" class="empty" data-t="loading"></div>
 
   <!-- вход и регистрация -->
@@ -228,7 +229,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 /* ---------- тексты ---------- */
 const T={
  ru:{tagline:'Ежедневные действия, ведущие к улучшению здоровья. Наша цель — восстановить баланс организма и оптимизировать его работу, чтобы тело поддерживало, а не отвлекало от жизненных целей.',
-  hello:'Привет, {0}!',remindOff:'🔔 Напоминать через 30 минут после еды отметить самочувствие',remindOn:'🔔 Через 30 минут после еды придёт напоминание отметить самочувствие',remindTurnOn:'Включить',remindTurnOff:'Выключить',remindIos:'🔔 Чтобы трекер напоминал через 30 минут после еды отметить самочувствие, добавьте его на экран «Домой». Важно: откройте эту страницу именно в Safari (не из Gmail, WhatsApp или Instagram). В Safari нажмите «Поделиться» (квадрат со стрелкой, иногда он внутри «•••») → «На экран „Домой“». Потом откройте трекер со значка и нажмите здесь «Включить».',remindDenied:'🔔 Уведомления для трекера запрещены в настройках телефона. Разрешите их, чтобы получать напоминание через 30 минут после еды.',remindNoServer:'Сервис напоминаний ещё не настроен. Попробуйте позже.',notifTitle:'Как вы себя чувствуете?',notifBody:'Прошло 30 минут после еды{0}. Отметьте ощущение в трекере.',feelNow:'Как вы себя чувствуете после еды? Выберите ощущение и нажмите «Сохранить».',showPass:'Показать пароль',hidePass:'Скрыть пароль',editName:'Изменить имя',askName:'Как вас зовут? Это имя увидит ваш специалист.',helloAnon:'Трекер здоровья',loading:'Загрузка…',signIn:'Вход',signUp:'Регистрация',name:'Имя',email:'Почта',password:'Пароль (не меньше 6 символов)',
+  hello:'Привет, {0}!',remindOff:'🔔 Напоминать через 30 минут после еды отметить самочувствие',remindOn:'🔔 Через 30 минут после еды придёт напоминание отметить самочувствие',remindTurnOn:'Включить',remindTurnOff:'Выключить',remindIos:'🔔 Чтобы трекер напоминал через 30 минут после еды отметить самочувствие, добавьте его на экран «Домой». Важно: откройте эту страницу именно в Safari (не из Gmail, WhatsApp или Instagram). В Safari нажмите «Поделиться» (квадрат со стрелкой, иногда он внутри «•••») → «На экран „Домой“». Потом откройте трекер со значка и нажмите здесь «Включить».',inApp:'📲 Сейчас трекер открыт внутри другого приложения (Gmail, WhatsApp, Instagram). Отсюда iPhone не даёт добавить его на экран «Домой». Нажмите «Открыть в Safari» — трекер откроется в Safari, вход сохранится. Там нажмите «Поделиться» (квадрат со стрелкой) → «На экран „Домой“».',inAppOpen:'Открыть в Safari',inAppCopy:'Скопировать ссылку',inAppCopied:'Ссылка скопирована — вставьте её в Safari',remindDenied:'🔔 Уведомления для трекера запрещены в настройках телефона. Разрешите их, чтобы получать напоминание через 30 минут после еды.',remindNoServer:'Сервис напоминаний ещё не настроен. Попробуйте позже.',notifTitle:'Как вы себя чувствуете?',notifBody:'Прошло 30 минут после еды{0}. Отметьте ощущение в трекере.',feelNow:'Как вы себя чувствуете после еды? Выберите ощущение и нажмите «Сохранить».',showPass:'Показать пароль',hidePass:'Скрыть пароль',editName:'Изменить имя',askName:'Как вас зовут? Это имя увидит ваш специалист.',helloAnon:'Трекер здоровья',loading:'Загрузка…',signIn:'Вход',signUp:'Регистрация',name:'Имя',email:'Почта',password:'Пароль (не меньше 6 символов)',
   goIn:'Войти',goUp:'Зарегистрироваться',privacy:'Ваши записи видите только вы и ваш специалист.',checkMail:'Подтвердите почту',
   waitTxt:'Мы отправили письмо на {0}. Откройте его и нажмите ссылку подтверждения. Потом вернитесь сюда — вход произойдёт сам.',back:'Назад',
   signOut:'Выйти',admin:'Админ',clients:'Клиенты',myDiary:'Мой дневник',backToClients:'← К списку клиентов',clientDiary:'Дневник: {0}',
@@ -252,7 +253,7 @@ const T={
    cons:['Очень плотный, трудно выйти','Плотный, «колбаской»','Нормальный, мягкий, оформленный','Мягкий, кашицеобразный','Жидкий / почти вода']},
   locale:'ru-RU'},
  en:{tagline:'Daily actions that lead to better health. Our goal is to restore your body’s balance and optimize how it works, so that your body supports you rather than distracts you from your life goals.',
-  hello:'Hello, {0}!',remindOff:'🔔 Remind me 30 minutes after a meal to note how I feel',remindOn:'🔔 A reminder to note how you feel will come 30 minutes after a meal',remindTurnOn:'Turn on',remindTurnOff:'Turn off',remindIos:'🔔 To get a reminder 30 minutes after a meal, add the tracker to your Home Screen. Important: open this page in Safari itself (not from Gmail, WhatsApp or Instagram). In Safari tap “Share” (square with an arrow, sometimes inside “•••”) → “Add to Home Screen”. Then open the tracker from the icon and tap “Turn on” here.',remindDenied:'🔔 Notifications for the tracker are blocked in your phone settings. Allow them to get a reminder 30 minutes after a meal.',remindNoServer:'The reminder service is not set up yet. Please try later.',notifTitle:'How do you feel?',notifBody:'It has been 30 minutes since your meal{0}. Note how you feel in the tracker.',feelNow:'How do you feel after the meal? Choose a feeling and tap “Save”.',showPass:'Show password',hidePass:'Hide password',editName:'Change name',askName:'What is your name? Your specialist will see it.',helloAnon:'Health tracker',loading:'Loading…',signIn:'Sign in',signUp:'Sign up',name:'Name',email:'Email',password:'Password (at least 6 characters)',
+  hello:'Hello, {0}!',remindOff:'🔔 Remind me 30 minutes after a meal to note how I feel',remindOn:'🔔 A reminder to note how you feel will come 30 minutes after a meal',remindTurnOn:'Turn on',remindTurnOff:'Turn off',remindIos:'🔔 To get a reminder 30 minutes after a meal, add the tracker to your Home Screen. Important: open this page in Safari itself (not from Gmail, WhatsApp or Instagram). In Safari tap “Share” (square with an arrow, sometimes inside “•••”) → “Add to Home Screen”. Then open the tracker from the icon and tap “Turn on” here.',inApp:'📲 The tracker is open inside another app (Gmail, WhatsApp, Instagram). From here iPhone can’t add it to the Home Screen. Tap “Open in Safari” — the tracker opens in Safari and you stay signed in. There tap “Share” (square with an arrow) → “Add to Home Screen”.',inAppOpen:'Open in Safari',inAppCopy:'Copy link',inAppCopied:'Link copied — paste it into Safari',remindDenied:'🔔 Notifications for the tracker are blocked in your phone settings. Allow them to get a reminder 30 minutes after a meal.',remindNoServer:'The reminder service is not set up yet. Please try later.',notifTitle:'How do you feel?',notifBody:'It has been 30 minutes since your meal{0}. Note how you feel in the tracker.',feelNow:'How do you feel after the meal? Choose a feeling and tap “Save”.',showPass:'Show password',hidePass:'Hide password',editName:'Change name',askName:'What is your name? Your specialist will see it.',helloAnon:'Health tracker',loading:'Loading…',signIn:'Sign in',signUp:'Sign up',name:'Name',email:'Email',password:'Password (at least 6 characters)',
   goIn:'Sign in',goUp:'Create account',privacy:'Only you and your specialist can see your entries.',checkMail:'Confirm your email',
   waitTxt:'We sent an email to {0}. Open it and click the confirmation link. Then come back here — you will be signed in automatically.',back:'Back',
   signOut:'Sign out',admin:'Admin',clients:'Clients',myDiary:'My diary',backToClients:'← Back to clients',clientDiary:'Diary: {0}',
@@ -301,7 +302,7 @@ const fmtDay=d=>d.toLocaleDateString(T[lang].locale,{weekday:'short',day:'numeri
 const fmtShort=d=>d.toLocaleDateString(T[lang].locale,{day:'numeric',month:'short'});
 
 /* ---------- отрисовка ---------- */
-function applyTexts(){
+function applyTexts(){try{renderInApp();}catch(e){}
   document.documentElement.lang=lang;
   document.title=(lang==='ru'?'Трекер здоровья':'Health tracker')+' — BIO-HACKER.ONE';
   document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
@@ -558,6 +559,17 @@ $('viewBack').onclick=()=>openClients();
 // ——— Напоминание через 30 минут после еды (web push; отправляет Cloudflare Worker, см. tracker/push.sql) ———
 const REMIND_MIN=30;
 const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+/* Встроенный браузер другого приложения (Gmail, WhatsApp, Instagram…) — из него нельзя добавить на экран «Домой».
+   Кнопка открывает трекер в Safari (x-safari-https, iOS 17+) и передаёт вход в #rt=, чтобы не вводить пароль снова. */
+const isInApp=isIOS&&!(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)&&(!/Safari\//.test(navigator.userAgent)||/GSA\/|FBAN|FBAV|Instagram|WhatsApp|Line\/|Telegram|Gmail/i.test(navigator.userAgent))&&!/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
+let curRT=null;
+function renderInApp(){
+  const box=$('inappBox');if(!box)return;if(!isInApp){box.innerHTML='';return;}
+  box.innerHTML=`<div class="remind inapp"><p>${esc(t('inApp'))}</p><div class="btns"><button class="btn" id="iaOpen">${esc(t('inAppOpen'))}</button><button class="btn ghost" id="iaCopy">${esc(t('inAppCopy'))}</button></div></div>`;
+  const url=()=>location.origin+'/tracker/'+(curRT?'#rt='+encodeURIComponent(curRT):'');
+  $('iaOpen').onclick=()=>{location.href='x-safari-'+url();};
+  $('iaCopy').onclick=async()=>{const u=location.origin+'/tracker/';try{await navigator.clipboard.writeText(u);}catch(e){prompt('',u);return;}$('iaCopy').textContent=t('inAppCopied');};
+}
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const canPush=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
 const unb64u=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;};
@@ -573,7 +585,7 @@ async function pushState(){
 async function renderRemind(show){
   const box=$('remindBox');if(!show){box.innerHTML='';return;}
   const st=await pushState();if(S.tab!=='food'||S.viewing){box.innerHTML='';return;}
-  if(st==='na'){box.innerHTML='';return;}
+  if(st==='na'||isInApp){box.innerHTML='';return;}
   const txt={on:'remindOn',off:'remindOff',ios:'remindIos',denied:'remindDenied'}[st];
   const btn=st==='on'?`<button class="btn ghost" id="rmOff">${esc(t('remindTurnOff'))}</button>`:st==='off'?`<button class="btn" id="rmOn">${esc(t('remindTurnOn'))}</button>`:'';
   box.innerHTML=`<div class="remind${st==='on'?' on':''}"><p>${esc(t(txt))}</p>${btn}</div><div class="err hidden" id="rmErr" style="margin:6px 20px 0"></div>`;
@@ -646,6 +658,7 @@ function rtSet(t){try{document.cookie='hh_rt='+encodeURIComponent(t)+'; Max-Age=
 function rtClear(){try{document.cookie='hh_rt=; Max-Age=0; Path=/; SameSite=Lax';}catch(e){}}
 sb.auth.onAuthStateChange((ev,session)=>{
   if(session&&session.refresh_token)rtSet(session.refresh_token);
+  curRT=(session&&session.refresh_token)||null;
   if(ev==='SIGNED_OUT')rtClear();
   if(ev==='INITIAL_SESSION')return;
   setTimeout(()=>onSession(session),0);
@@ -657,6 +670,9 @@ document.querySelectorAll('.tkhome').forEach(a=>a.addEventListener('click',e=>{
 applyTexts();setMode('in');
 (async()=>{
   let s=null;try{s=(await sb.auth.getSession()).data.session;}catch(e){}
+  const hm=location.hash.match(/(?:^#|&)rt=([^&]+)/);
+  if(hm){history.replaceState(null,'',location.pathname+location.search);
+    if(!s){try{const r=await sb.auth.refreshSession({refresh_token:decodeURIComponent(hm[1])});s=r.data&&r.data.session;}catch(e){}}}
   if(!s){const rt=rtGet();if(rt){try{const r=await sb.auth.refreshSession({refresh_token:rt});s=r.data&&r.data.session;}catch(e){}if(!s)rtClear();}}
   onSession(s);
 })();
