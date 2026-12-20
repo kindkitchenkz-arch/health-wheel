@@ -91,10 +91,10 @@ footer h3{font-size:22px;margin-bottom:18px}
 footer a{display:block;color:var(--muted);text-decoration:none;font-size:17px;margin:0 0 14px}
 footer .copy{color:var(--muted);font-size:13px;margin-top:28px}
 
-/* Нажатие видно: кнопка чуть уменьшается и темнеет */
-button,.btn,a.btn,[role=button],.opt,.tab,input[type=submit]{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,filter .12s ease,box-shadow .12s ease,background-color .15s ease}
-button:not(:disabled):active,.btn:active,a.btn:active,[role=button]:active,.tab:active,input[type=submit]:active{transform:scale(.95);filter:brightness(.88)}
-.opt:active{transform:scale(.98);filter:brightness(.95)}
+/* Нажатие видно: кнопка заметно уменьшается и темнеет (держится не меньше 0,22 с) */
+button,.btn,a.btn,[role=button],[role=radio],[role=checkbox],.opt,.tab,input[type=submit]{-webkit-tap-highlight-color:transparent;transition:scale .12s ease,filter .12s ease,background-color .15s ease}
+.is-pressed{scale:.93;filter:brightness(.8)}
+.opt.is-pressed{scale:.97;filter:brightness(.9)}
 button:disabled{opacity:.7}
 @keyframes stepin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .stepin{animation:stepin .35s ease}
@@ -308,6 +308,6 @@ $('wForm').addEventListener('submit',e=>{
   location.href='https://healthwheel.biohacker.workers.dev/en/?name='+encodeURIComponent(nm)+'&phone='+encodeURIComponent(ph.trim());
 });
 </script>
-<script>document.addEventListener("touchstart",function(){},{passive:true});</script>
+<script>(function(){var S='button,.btn,a.btn,[role=button],[role=radio],[role=checkbox],.opt,.tab,input[type=submit]';document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest(S);if(!b||b.disabled)return;b.classList.add('is-pressed');var t0=Date.now();function up(){document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);setTimeout(function(){b.classList.remove('is-pressed')},Math.max(0,220-(Date.now()-t0)))}document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)},{passive:true})})();</script>
 </body>
 </html>
