@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Трекер здоровья — BIO-HACKER.ONE</title>
 <meta name="description" content="Дневник питания, воды, активности, сна и стула.">
-<meta name="theme-color" content="#5e7b69">
+<meta name="theme-color" content="#276852">
+<link rel="manifest" href="/tracker/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/tracker/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Трекер">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -67,6 +72,8 @@ input.f,select.f,textarea.f{width:100%;font-size:16px;padding:11px 14px;border:1
 input.f[type=date],input.f[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;min-height:47px;text-align:left}
 input.f::-webkit-date-and-time-value{text-align:left}
 .fld.bad label.f{color:var(--warn)}.fld.bad .f:not(label):not(.hidden){border-color:var(--warn);box-shadow:0 0 0 2px color-mix(in srgb,var(--warn) 25%,transparent)}
+.remind{margin:14px 20px 0;padding:12px 14px;border:1px solid var(--sand);background:var(--band);border-radius:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:15px}.remind p{margin:0;flex:1 1 220px}.remind .btn{padding:8px 14px;font-size:15px}.remind.on{border-color:color-mix(in srgb,var(--green) 35%,transparent);background:var(--chip)}
+.feelhi select.f{border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 25%,transparent)}
 textarea.f{min-height:70px;resize:vertical}
 input.f:focus,select.f:focus,textarea.f:focus{outline:2px solid var(--green);outline-offset:1px}
 .seg{display:flex;gap:8px}
@@ -200,6 +207,7 @@ button:disabled{opacity:.7}
         <div class="chead"><h2 id="secTitle"></h2></div>
         <div class="addbar"><button class="btn" id="addBtn"></button></div>
         <div id="formBox"></div>
+        <div id="remindBox"></div>
         <div id="summary"></div>
         <div id="list"></div>
       </div>
@@ -220,7 +228,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 /* ---------- тексты ---------- */
 const T={
  ru:{tagline:'Ежедневные действия, ведущие к улучшению здоровья. Наша цель — восстановить баланс организма и оптимизировать его работу, чтобы тело поддерживало, а не отвлекало от жизненных целей.',
-  hello:'Привет, {0}!',showPass:'Показать пароль',hidePass:'Скрыть пароль',editName:'Изменить имя',askName:'Как вас зовут? Это имя увидит ваш специалист.',helloAnon:'Трекер здоровья',loading:'Загрузка…',signIn:'Вход',signUp:'Регистрация',name:'Имя',email:'Почта',password:'Пароль (не меньше 6 символов)',
+  hello:'Привет, {0}!',remindOff:'🔔 Напоминать через 30 минут после еды отметить самочувствие',remindOn:'🔔 Через 30 минут после еды придёт напоминание отметить самочувствие',remindTurnOn:'Включить',remindTurnOff:'Выключить',remindIos:'🔔 Чтобы трекер напоминал через 30 минут после еды отметить самочувствие, добавьте его на экран «Домой»: внизу Safari нажмите «Поделиться» (квадрат со стрелкой) → «На экран „Домой“». Потом откройте трекер со значка и нажмите здесь «Включить».',remindDenied:'🔔 Уведомления для трекера запрещены в настройках телефона. Разрешите их, чтобы получать напоминание через 30 минут после еды.',remindNoServer:'Сервис напоминаний ещё не настроен. Попробуйте позже.',notifTitle:'Как вы себя чувствуете?',notifBody:'Прошло 30 минут после еды{0}. Отметьте ощущение в трекере.',feelNow:'Как вы себя чувствуете после еды? Выберите ощущение и нажмите «Сохранить».',showPass:'Показать пароль',hidePass:'Скрыть пароль',editName:'Изменить имя',askName:'Как вас зовут? Это имя увидит ваш специалист.',helloAnon:'Трекер здоровья',loading:'Загрузка…',signIn:'Вход',signUp:'Регистрация',name:'Имя',email:'Почта',password:'Пароль (не меньше 6 символов)',
   goIn:'Войти',goUp:'Зарегистрироваться',privacy:'Ваши записи видите только вы и ваш специалист.',checkMail:'Подтвердите почту',
   waitTxt:'Мы отправили письмо на {0}. Откройте его и нажмите ссылку подтверждения. Потом вернитесь сюда — вход произойдёт сам.',back:'Назад',
   signOut:'Выйти',admin:'Админ',clients:'Клиенты',myDiary:'Мой дневник',backToClients:'← К списку клиентов',clientDiary:'Дневник: {0}',
@@ -244,7 +252,7 @@ const T={
    cons:['Очень плотный, трудно выйти','Плотный, «колбаской»','Нормальный, мягкий, оформленный','Мягкий, кашицеобразный','Жидкий / почти вода']},
   locale:'ru-RU'},
  en:{tagline:'Daily actions that lead to better health. Our goal is to restore your body’s balance and optimize how it works, so that your body supports you rather than distracts you from your life goals.',
-  hello:'Hello, {0}!',showPass:'Show password',hidePass:'Hide password',editName:'Change name',askName:'What is your name? Your specialist will see it.',helloAnon:'Health tracker',loading:'Loading…',signIn:'Sign in',signUp:'Sign up',name:'Name',email:'Email',password:'Password (at least 6 characters)',
+  hello:'Hello, {0}!',remindOff:'🔔 Remind me 30 minutes after a meal to note how I feel',remindOn:'🔔 A reminder to note how you feel will come 30 minutes after a meal',remindTurnOn:'Turn on',remindTurnOff:'Turn off',remindIos:'🔔 To get a reminder 30 minutes after a meal, add the tracker to your Home Screen: at the bottom of Safari tap “Share” (square with an arrow) → “Add to Home Screen”. Then open the tracker from the icon and tap “Turn on” here.',remindDenied:'🔔 Notifications for the tracker are blocked in your phone settings. Allow them to get a reminder 30 minutes after a meal.',remindNoServer:'The reminder service is not set up yet. Please try later.',notifTitle:'How do you feel?',notifBody:'It has been 30 minutes since your meal{0}. Note how you feel in the tracker.',feelNow:'How do you feel after the meal? Choose a feeling and tap “Save”.',showPass:'Show password',hidePass:'Hide password',editName:'Change name',askName:'What is your name? Your specialist will see it.',helloAnon:'Health tracker',loading:'Loading…',signIn:'Sign in',signUp:'Sign up',name:'Name',email:'Email',password:'Password (at least 6 characters)',
   goIn:'Sign in',goUp:'Create account',privacy:'Only you and your specialist can see your entries.',checkMail:'Confirm your email',
   waitTxt:'We sent an email to {0}. Open it and click the confirmation link. Then come back here — you will be signed in automatically.',back:'Back',
   signOut:'Sign out',admin:'Admin',clients:'Clients',myDiary:'My diary',backToClients:'← Back to clients',clientDiary:'Diary: {0}',
@@ -318,6 +326,7 @@ function renderDiary(){
   $('addBtn').innerHTML=S.form?esc(t('cancel')):`<span class="pl">+</span> ${esc(t('add'+k))}`;
   $('addBtn').classList.toggle('ghost',!!S.form);$('addBtn').classList.toggle('add',!S.form);
   $('formBox').innerHTML='';if(S.form&&!ro)renderForm();
+  renderRemind(k==='food'&&!ro);
   const list=S.entries.filter(e=>e.kind===k);
   // сводка воды за сегодня
   if(k==='drink'){const today=ymd(new Date());const td=list.filter(e=>ymd(new Date(e.at))===today);
@@ -419,6 +428,7 @@ async function saveEntry(){
     const r=e?await sb.from('hh_entries').update(row).eq('id',e.id).select().single():await sb.from('hh_entries').insert(row).select().single();
     if(r.error)throw r.error;
     S.entries=S.entries.filter(x=>x.id!==r.data.id).concat(r.data).sort((a,b)=>new Date(b.at)-new Date(a.at));
+    if(k==='food')syncReminder(r.data);
     S.form=null;S.editing=null;renderDiary();
   }catch(err){console.error(err);fail(dbErr(err)||t('errSave'));$('fSave').disabled=false;$('fSave').textContent=t(e?'save':'add');}
 }
@@ -429,6 +439,7 @@ async function delEntry(id){
   const r=await sb.from('hh_entries').delete().eq('id',id);
   if(r.error){alert(t('errSave'));return;}
   if(e&&e.data&&e.data.photo)sb.storage.from(BUCKET).remove([e.data.photo]);
+  if(e&&e.kind==='food')sb.from('hh_reminders').delete().eq('id',id).then(()=>{});
   S.entries=S.entries.filter(x=>x.id!==id);renderDiary();
 }
 
@@ -444,6 +455,7 @@ async function openDiary(uid,name){
   $('list').innerHTML=`<p class="empty">${esc(t('loading'))}</p>`;
   try{S.entries=await loadEntries(S.viewing||S.user.id);}catch(err){S.entries=[];renderDiary();$('list').innerHTML=`<p class="err">${esc(dbErr(err)||t('errGeneric',[err.message]))}</p>`;return;}
   renderDiary();
+  if(!S.viewing)openFeelFromUrl();
 }
 async function openClients(){
   $('diary').classList.add('hidden');$('viewBanner').classList.add('hidden');$('clientsBox').classList.remove('hidden');
@@ -543,6 +555,69 @@ $('nameBtn').onclick=askName;
 $('clientsBtn').onclick=()=>openClients();
 $('clientsClose').onclick=()=>openDiary(null);
 $('viewBack').onclick=()=>openClients();
+
+// ——— Напоминание через 30 минут после еды (web push; отправляет Cloudflare Worker, см. tracker/push.sql) ———
+const REMIND_MIN=30;
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const canPush=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const unb64u=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;};
+let swReg=null;
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/tracker/sw.js',{scope:'/tracker/'}).then(r=>{swReg=r;}).catch(()=>{});
+  navigator.serviceWorker.addEventListener('message',ev=>{if(ev.data&&ev.data.open){const u=new URL(ev.data.open);history.replaceState(null,'',u.pathname+u.search);openFeelFromUrl();}});}
+async function pushState(){
+  if(!canPush())return isIOS&&!isStandalone()?'ios':'na';
+  if(Notification.permission==='denied')return 'denied';
+  try{const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();
+    return sub&&Notification.permission==='granted'&&localStorage.getItem('hh-push-uid')===S.user.id?'on':'off';}catch(e){return 'off';}
+}
+async function renderRemind(show){
+  const box=$('remindBox');if(!show){box.innerHTML='';return;}
+  const st=await pushState();if(S.tab!=='food'||S.viewing){box.innerHTML='';return;}
+  if(st==='na'){box.innerHTML='';return;}
+  const txt={on:'remindOn',off:'remindOff',ios:'remindIos',denied:'remindDenied'}[st];
+  const btn=st==='on'?`<button class="btn ghost" id="rmOff">${esc(t('remindTurnOff'))}</button>`:st==='off'?`<button class="btn" id="rmOn">${esc(t('remindTurnOn'))}</button>`:'';
+  box.innerHTML=`<div class="remind${st==='on'?' on':''}"><p>${esc(t(txt))}</p>${btn}</div><div class="err hidden" id="rmErr" style="margin:6px 20px 0"></div>`;
+  if($('rmOn'))$('rmOn').onclick=enablePush;if($('rmOff'))$('rmOff').onclick=disablePush;
+}
+function rmErr(m){const e=$('rmErr');if(e){e.textContent=m;e.classList.remove('hidden');}}
+async function enablePush(){
+  const b=$('rmOn');if(b)b.disabled=true;
+  try{
+    const perm=await Notification.requestPermission();if(perm!=='granted'){renderRemind(true);return;}
+    const {data:key,error}=await sb.rpc('push_public_key');if(error)throw error;if(!key){rmErr(t('remindNoServer'));if(b)b.disabled=false;return;}
+    const reg=swReg||await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+    if(sub){const has=sub.options&&sub.options.applicationServerKey;const hk=has?btoa(String.fromCharCode(...new Uint8Array(has))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''):'';if(hk!==key){await sub.unsubscribe();sub=null;}}
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:unb64u(key)});
+    const j=sub.toJSON();await sb.from('hh_push_subs').delete().eq('endpoint',j.endpoint);
+    const ins=await sb.from('hh_push_subs').insert({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth});if(ins.error)throw ins.error;
+    try{localStorage.setItem('hh-push-uid',S.user.id);}catch(e){}
+    renderRemind(true);
+  }catch(err){console.error(err);rmErr(t('errGeneric',[err.message||String(err)]));if(b)b.disabled=false;}
+}
+async function disablePush(){
+  try{const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();
+    if(sub){await sb.from('hh_push_subs').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe();}
+    localStorage.removeItem('hh-push-uid');}catch(e){console.error(e);}
+  renderRemind(true);
+}
+function syncReminder(e){try{
+  const x=e.data||{},at=new Date(new Date(e.at).getTime()+REMIND_MIN*60000);
+  if(x.feel||at<=new Date()){sb.from('hh_reminders').delete().eq('id',e.id).then(()=>{});return;}
+  const food=(x.food||'').trim();const what=food?` (${quote(food.length>40?food.slice(0,40)+'…':food)})`:'';
+  sb.from('hh_reminders').upsert({id:e.id,at:at.toISOString(),title:t('notifTitle'),body:t('notifBody',[what]),url:'/tracker/?feel='+e.id,sent_at:null},{onConflict:'user_id,id'}).then(r=>{if(r.error)console.warn('reminder',r.error.message);});
+}catch(err){console.warn('reminder',err);}}
+const quote=s=>lang==='ru'?'«'+s+'»':'“'+s+'”';
+function openFeelFromUrl(){
+  const id=new URLSearchParams(location.search).get('feel');if(!id||!S.user||S.viewing)return;
+  history.replaceState(null,'',location.pathname);
+  const e=S.entries.find(x=>x.id===id&&x.kind==='food');if(!e)return;
+  S.tab='food';S.editing=e;S.form='food';renderDiary();
+  const fl=document.querySelector('select[data-combo="fFeel"]');
+  if(fl){const box=fl.closest('.fld');box.classList.add('feelhi');const note=document.createElement('p');note.className='sum';note.style.margin='0 0 8px';note.textContent=t('feelNow');box.prepend(note);
+    setTimeout(()=>{fl.scrollIntoView({behavior:'smooth',block:'center'});fl.focus();},150);}
+}
+
 $('addBtn').onclick=()=>{S.form=S.form?null:S.tab;S.editing=null;renderDiary();};
 $('langBtn').onclick=()=>{lang=lang==='ru'?'en':'ru';try{localStorage.setItem('hh-lang',lang)}catch(e){}
   if(S.user&&!$('app').classList.contains('hidden')){if(!$('clientsBox').classList.contains('hidden'))openClients();else{$('viewName').textContent=S.viewing?t('clientDiary',[S.viewName]):'';renderDiary();}}applyTexts();};
