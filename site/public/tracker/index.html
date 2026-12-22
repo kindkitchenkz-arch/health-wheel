@@ -157,6 +157,34 @@ button,.btn,a.btn,[role=button],[role=radio],[role=checkbox],.opt,.tab,input[typ
 button:disabled{opacity:.7}
 @keyframes stepin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .stepin{animation:stepin .35s ease}
+.hb.ico{position:relative}
+.spdot{position:absolute;top:7px;right:7px;width:10px;height:10px;border-radius:50%;background:#e2553f;border:2px solid var(--head)}
+.sp-who{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0 0;padding:10px 12px;background:var(--soft);border-radius:12px;font-size:14px}
+.sp-who small{display:block;color:var(--muted)}
+.sp-list{display:flex;flex-direction:column;gap:10px;margin:18px 0}
+.sp-b{max-width:86%;padding:10px 14px;border-radius:16px;background:var(--soft);white-space:pre-wrap;word-wrap:break-word;align-self:flex-start;border-bottom-left-radius:6px}
+.sp-b.me{align-self:flex-end;background:var(--green);color:var(--green-ink);border-bottom-left-radius:16px;border-bottom-right-radius:6px}
+.sp-b .who{display:block;font-size:12px;font-weight:600;color:var(--green);margin-bottom:2px}
+.sp-b .tm{display:block;font-size:11px;opacity:.65;margin-top:4px;text-align:right}
+.sp-b img{display:block;max-width:100%;border-radius:10px;margin-top:8px;cursor:pointer}
+.sp-b .btn{display:flex;margin-top:8px;padding:6px 12px;font-size:13px}
+.sp-b.me .btn{color:var(--green-ink);border-color:var(--green-ink)}
+.sp-comp{border-top:1px solid var(--line);padding-top:14px}
+.sp-comp textarea.f{min-height:90px}
+.sp-row{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:10px;align-items:center;margin-top:10px}
+.sp-row .btn{padding:10px 12px;font-size:14px}
+.sp-row .sp-attach{cursor:pointer}
+.sp-row .sp-attach.hidden+#spSend{grid-column:2}
+.sp-row .sp-attach svg{width:18px;height:18px;flex:none}
+.sp-row #spSend{min-width:104px}
+.sp-prev{display:flex;align-items:center;gap:10px;margin-top:10px}
+.sp-prev img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.sp-seg{margin:14px 0 6px;max-width:320px}
+.sp-tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 8px;margin-left:6px;background:var(--green);color:var(--green-ink)}
+.sp-tag.done{background:var(--soft);color:var(--muted)}
+.sp-th .last{color:var(--muted);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sp-th .when{color:var(--muted);font-size:13px;white-space:nowrap}
+.sp-th.unread b{font-weight:800}
 </style>
 </head>
 <body>
@@ -165,6 +193,7 @@ button:disabled{opacity:.7}
     <div class="brand"><a href="/tracker/" id="homeLink" class="tkhome">BIO-HACKER.ONE</a></div>
     <div class="hbtns">
       <select class="hb ico" id="langBtn" aria-label="Language"><option value="ru">RU</option><option value="en">EN</option><option value="de">DE</option></select>
+      <button class="hb ico hidden" id="supportBtn" data-tt="spTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="spdot hidden" id="supportDot"></span></button>
       <button class="hb ico hidden" id="clientsBtn" data-tt="admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></button>
       <button class="hb ico out hidden" id="outBtn" data-tt="signOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></button>
     </div>
@@ -205,6 +234,7 @@ button:disabled{opacity:.7}
       <div class="chead"><h2 data-t="clients"></h2><button class="btn ghost" id="clientsClose" data-t="myDiary"></button></div>
       <div id="clientsList"></div>
     </div>
+    <div id="supportBox" class="card hidden"></div>
     <div id="diary">
       <div class="tabsw"><nav class="tabs" id="tabs"></nav></div>
       <div class="card flat">
@@ -303,6 +333,26 @@ const T={
    cons:['Sehr hart, schwer auszuscheiden','Fest, wurstförmig','Normal, weich, gut geformt','Weich, breiig','Flüssig / fast wie Wasser']},
   locale:'de-DE'}
 };
+
+/* ---------- тексты «Поддержки» (22 дек 2026) ---------- */
+Object.assign(T.ru,{spTitle:'Поддержка',spInbox:'Обращения в поддержку',spTeam:'Поддержка BIO-HACKER.ONE',
+ spIntro:'Здравствуйте! Есть вопрос или что-то не работает? Напишите, что случилось, — ответим здесь. Можно приложить скриншот.',
+ spPh:'Ваше сообщение…',spAttach:'Приложить скриншот',spRemove:'Убрать',spSend:'Отправить',spShowShot:'Показать скриншот',
+ spLoadErr:'Не получилось загрузить переписку. Проверьте интернет и попробуйте ещё раз.',spSendErr:'Не получилось отправить. Попробуйте ещё раз.',
+ spOpen:'Открытые',spAll:'Все',spNew:'Новое',spDone:'Решено',spMarkDone:'Отметить решённым',spReopen:'Открыть снова',
+ spNone:'Обращений пока нет',spBack:'Назад к обращениям',spClient:'Клиент',spYou:'Вы'});
+Object.assign(T.en,{spTitle:'Support',spInbox:'Support requests',spTeam:'BIO-HACKER.ONE support',
+ spIntro:'Hello! Have a question or something not working? Tell us what happened and we will reply here. You can attach a screenshot.',
+ spPh:'Your message…',spAttach:'Attach a screenshot',spRemove:'Remove',spSend:'Send',spShowShot:'Show screenshot',
+ spLoadErr:'Could not load the conversation. Check your internet connection and try again.',spSendErr:'Could not send. Please try again.',
+ spOpen:'Open',spAll:'All',spNew:'New',spDone:'Resolved',spMarkDone:'Mark as resolved',spReopen:'Reopen',
+ spNone:'No requests yet',spBack:'Back to requests',spClient:'Client',spYou:'You'});
+Object.assign(T.de,{spTitle:'Support',spInbox:'Support-Anfragen',spTeam:'BIO-HACKER.ONE Support',
+ spIntro:'Hallo! Haben Sie eine Frage oder funktioniert etwas nicht? Schreiben Sie uns, was passiert ist – wir antworten hier. Sie können einen Screenshot anhängen.',
+ spPh:'Ihre Nachricht…',spAttach:'Screenshot anhängen',spRemove:'Entfernen',spSend:'Senden',spShowShot:'Screenshot anzeigen',
+ spLoadErr:'Der Verlauf konnte nicht geladen werden. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.',spSendErr:'Senden fehlgeschlagen. Bitte erneut versuchen.',
+ spOpen:'Offen',spAll:'Alle',spNew:'Neu',spDone:'Erledigt',spMarkDone:'Als erledigt markieren',spReopen:'Wieder öffnen',
+ spNone:'Noch keine Anfragen',spBack:'Zurück zu den Anfragen',spClient:'Kunde',spYou:'Sie'});
 let lang=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ru'||q==='de'){try{localStorage.setItem('hh-lang',q)}catch(e){}return q;}try{const s=localStorage.getItem('hh-lang');if(s==='en'||s==='ru'||s==='de')return s;}catch(e){}const n=navigator.language||'';return n.startsWith('ru')?'ru':n.startsWith('de')?'de':'en';})();
 const t=(k,a=[])=>String(T[lang][k]??k).replace(/\{(\d)\}/g,(_,i)=>a[i]??'');
 const P=k=>T[lang].presets[k];
@@ -338,7 +388,8 @@ function applyTexts(){try{renderInApp();}catch(e){}
   $('helloTxt').textContent=S.user?t('hello',[S.name||S.user.email]):t('helloAnon');
 }
 function show(which){['loading','authBox','waitBox','app'].forEach(id=>$(id).classList.toggle('hidden',id!==which));try{placeInApp();}catch(e){}
-  $('outBtn').classList.toggle('hidden',!S.user);$('nameBtn').classList.toggle('hidden',!S.user);$('clientsBtn').classList.toggle('hidden',!S.admin);applyTexts();}
+  $('outBtn').classList.toggle('hidden',!S.user);$('nameBtn').classList.toggle('hidden',!S.user);$('clientsBtn').classList.toggle('hidden',!S.admin);
+  $('supportBtn').classList.toggle('hidden',!S.user);$('supportBtn').dataset.tt=S.admin?'spInbox':'spTitle';applyTexts();}
 
 function renderTabs(){
   $('tabs').innerHTML=KINDS.map(k=>`<button class="tab${k===S.tab?' on':''}" data-k="${k}">${TAB_ICON[k]} ${esc(t(k))}</button>`).join('');
@@ -476,7 +527,7 @@ async function loadEntries(uid){
 }
 async function openDiary(uid,name){
   S.viewing=uid&&uid!==S.user.id?uid:null;S.viewName=name||'';S.form=null;S.editing=null;
-  $('clientsBox').classList.add('hidden');$('diary').classList.remove('hidden');
+  supportHide();$('clientsBox').classList.add('hidden');$('diary').classList.remove('hidden');
   $('viewBanner').classList.toggle('hidden',!S.viewing);$('viewName').textContent=S.viewing?t('clientDiary',[name]):'';
   $('list').innerHTML=`<p class="empty">${esc(t('loading'))}</p>`;
   try{S.entries=await loadEntries(S.viewing||S.user.id);}catch(err){S.entries=[];renderDiary();$('list').innerHTML=`<p class="err">${esc(dbErr(err)||t('errGeneric',[err.message]))}</p>`;return;}
@@ -484,7 +535,7 @@ async function openDiary(uid,name){
   if(!S.viewing)openFeelFromUrl();
 }
 async function openClients(){
-  $('diary').classList.add('hidden');$('viewBanner').classList.add('hidden');$('clientsBox').classList.remove('hidden');
+  supportHide();$('diary').classList.add('hidden');$('viewBanner').classList.add('hidden');$('clientsBox').classList.remove('hidden');
   $('clientsList').innerHTML=`<p class="empty">${esc(t('loading'))}</p>`;
   const [p,e]=await Promise.all([sb.from('hh_profiles').select('*').order('name'),sb.from('hh_entries').select('user_id,at').order('at',{ascending:false}).limit(50000)]);
   if(p.error||e.error){$('clientsList').innerHTML=`<p class="err">${esc(dbErr(p.error||e.error)||t('errSave'))}</p>`;return;}
@@ -629,7 +680,7 @@ const canPush=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notifi
 const unb64u=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;};
 let swReg=null;
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/tracker/sw.js',{scope:'/tracker/'}).then(r=>{swReg=r;}).catch(()=>{});
-  navigator.serviceWorker.addEventListener('message',ev=>{if(ev.data&&ev.data.open){const u=new URL(ev.data.open);history.replaceState(null,'',u.pathname+u.search);openFeelFromUrl();}});}
+  navigator.serviceWorker.addEventListener('message',ev=>{if(ev.data&&ev.data.open){const u=new URL(ev.data.open);history.replaceState(null,'',u.pathname+u.search);openFeelFromUrl();openSupportFromUrl();}});}
 async function pushState(){
   if(!canPush())return isIOS&&!isStandalone()?'ios':'na';
   if(Notification.permission==='denied')return 'denied';
@@ -684,15 +735,119 @@ function openFeelFromUrl(){
     setTimeout(()=>{fl.scrollIntoView({behavior:'smooth',block:'center'});fl.focus();},150);}
 }
 
+/* ---------- «Поддержка» (22 дек 2026): переписка клиента со специалистом, tracker/support.sql ---------- */
+const SP={uid:null,th:null,msgs:null,err:false,shot:null,shots:{},timer:0,filter:'open',threads:null,inbox:false};
+const spWhen=s=>{const d=new Date(s);return ymd(d)===ymd(new Date())?hm(d):fmtShort(d)+', '+hm(d);};
+const spAsAdmin=()=>S.admin&&SP.uid&&SP.uid!==S.user.id;
+function supportHide(){clearInterval(SP.timer);SP.timer=0;const b=$('supportBox');if(b)b.classList.add('hidden');}
+function spPoll(fn){clearInterval(SP.timer);SP.timer=setInterval(()=>{if(!document.hidden&&!$('supportBox').classList.contains('hidden'))fn();},10000);}
+async function openSupport(uid){
+  $('diary').classList.add('hidden');$('viewBanner').classList.add('hidden');$('clientsBox').classList.add('hidden');
+  $('supportBox').classList.remove('hidden');window.scrollTo({top:0});
+  if(S.admin&&(!uid||uid===S.user.id)){SP.inbox=true;SP.uid=null;spPoll(()=>renderInbox(true));return renderInbox();}
+  SP.inbox=false;SP.uid=uid||S.user.id;SP.msgs=null;SP.err=false;SP.shot=null;SP.th=null;
+  renderChat();renderMsgs();
+  if(spAsAdmin()){const r=await sb.from('hh_support_threads').select('*').eq('user_id',SP.uid).maybeSingle();SP.th=r.data||null;renderChat();}
+  await loadChat();spPoll(loadChat);
+}
+function openSupportFromUrl(){
+  const v=new URLSearchParams(location.search).get('support');if(!v||!S.user)return;
+  history.replaceState(null,'',location.pathname);openSupport(S.admin&&v!=='1'?v:null);
+}
+async function loadChat(){
+  const uid=SP.uid;if(!uid)return;
+  const r=await sb.from('hh_support_messages').select('id,user_id,from_admin,body,has_screenshot,created_at').eq('user_id',uid).order('created_at').limit(500);
+  if(uid!==SP.uid)return;
+  if(r.error){SP.err=true;if(!SP.msgs)SP.msgs=[];renderMsgs();return;}
+  const changed=SP.err||!SP.msgs||r.data.length!==SP.msgs.length;SP.err=false;SP.msgs=r.data;
+  if(changed){renderMsgs();sb.rpc('hh_support_mark_read',{p_user:uid}).then(()=>refreshSupportDot());}
+}
+function renderChat(){
+  const draft=$('spText')?$('spText').value:'';
+  const adm=spAsAdmin(),th=SP.th;
+  const who=adm?`<div class="sp-who"><span><b>${esc((th&&th.name)||t('spClient'))}</b><small>${esc((th&&th.email)||'')}</small></span>${th?`<button class="btn ghost" id="spDone">${esc(t(th.resolved?'spReopen':'spMarkDone'))}</button>`:''}</div>`:'';
+  $('supportBox').innerHTML=`<div class="chead"><h2>${esc(t(adm?'spInbox':'spTitle'))}</h2><button class="btn ghost" id="spBackBtn">${esc(t(adm?'spBack':'myDiary'))}</button></div>${who}
+   <div class="sp-list" id="spList"></div>
+   <div class="sp-comp"><textarea class="f" id="spText" rows="3" placeholder="${esc(t('spPh'))}"></textarea><div id="spPrev"></div>
+   <div class="sp-row"><label class="btn ghost sp-attach" id="spAttach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>${esc(t('spAttach'))}<input type="file" accept="image/*" id="spFile" class="hidden"></label>
+   <button class="btn" id="spSend">${esc(t('spSend'))}</button></div><div class="err hidden" id="spErr"></div></div>`;
+  $('spText').value=draft;
+  $('spBackBtn').onclick=()=>adm?openSupport(null):openDiary(null);
+  if($('spDone'))$('spDone').onclick=async()=>{const v=!th.resolved;const r=await sb.rpc('hh_support_set_resolved',{p_user:SP.uid,p_value:v});if(!r.error){th.resolved=v;renderChat();renderMsgs();}};
+  $('spFile').onchange=async()=>{const f=$('spFile').files[0];$('spFile').value='';if(!f)return;try{SP.shot=await spShrink(f);}catch(e){SP.shot=null;}renderPrev();};
+  $('spSend').onclick=spSend;renderPrev();
+}
+function renderPrev(){
+  $('spAttach').classList.toggle('hidden',!!SP.shot);
+  $('spPrev').innerHTML=SP.shot?`<div class="sp-prev"><img src="${SP.shot}" alt=""><button class="btn ghost" id="spRm">${esc(t('spRemove'))}</button></div>`:'';
+  if($('spRm'))$('spRm').onclick=()=>{SP.shot=null;renderPrev();};
+}
+function renderMsgs(){
+  const box=$('spList');if(!box)return;const adm=spAsAdmin();
+  let h=adm?'':`<div class="sp-b"><span class="who">${esc(t('spTeam'))}</span>${esc(t('spIntro'))}</div>`;
+  if(SP.msgs===null)h+=`<p class="empty">${esc(t('loading'))}</p>`;
+  (SP.msgs||[]).forEach(m=>{const me=adm?m.from_admin:!m.from_admin;
+    const name=me?'':adm?((SP.th&&SP.th.name)||t('spClient')):t('spTeam');
+    const shot=m.has_screenshot?(SP.shots[m.id]?`<img src="${SP.shots[m.id]}" alt="" data-big>`:`<button class="btn ghost" data-shot="${m.id}">${esc(t('spShowShot'))}</button>`):'';
+    h+=`<div class="sp-b${me?' me':''}">${name?`<span class="who">${esc(name)}</span>`:''}${esc(m.body)}${shot}<span class="tm">${esc(spWhen(m.created_at))}</span></div>`;});
+  if(SP.err)h+=`<p class="err">${esc(t('spLoadErr'))}</p>`;
+  box.innerHTML=h;
+  box.querySelectorAll('[data-shot]').forEach(b=>b.onclick=async()=>{b.disabled=true;const r=await sb.from('hh_support_messages').select('screenshot').eq('id',b.dataset.shot).maybeSingle();
+    if(r.data&&r.data.screenshot){SP.shots[b.dataset.shot]=r.data.screenshot;renderMsgs();}else b.disabled=false;});
+  box.querySelectorAll('img[data-big]').forEach(im=>im.onclick=()=>{const o=document.createElement('div');o.className='big';o.innerHTML=`<img src="${im.src}" alt="">`;o.onclick=()=>o.remove();document.body.appendChild(o);});
+}
+function spShrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{const k=Math.min(1,1200/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.8));};
+  img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('image'));};img.src=u;});}
+async function spSend(){
+  const body=$('spText').value.trim();if(!body&&!SP.shot)return;
+  $('spSend').disabled=true;$('spErr').classList.add('hidden');
+  const r=await sb.from('hh_support_messages').insert({user_id:SP.uid,from_admin:spAsAdmin(),body,screenshot:SP.shot,lang});
+  $('spSend').disabled=false;
+  if(r.error){console.warn('support',r.error);$('spErr').textContent=t('spSendErr');$('spErr').classList.remove('hidden');return;}
+  $('spText').value='';SP.shot=null;renderPrev();await loadChat();
+  if(SP.th&&SP.th.resolved===false)SP.th.last_from_admin=true;
+}
+const spUnreadAdmin=th=>!th.last_from_admin&&th.last_at&&(!th.admin_read_at||new Date(th.admin_read_at)<new Date(th.last_at));
+async function renderInbox(quiet){
+  if(!quiet||!$('spThreads')){
+    $('supportBox').innerHTML=`<div class="chead"><h2>${esc(t('spInbox'))}</h2><button class="btn ghost" id="spBackBtn">${esc(t('myDiary'))}</button></div>
+     <div class="seg sp-seg"><button data-f="open" class="${SP.filter==='open'?'on':''}">${esc(t('spOpen'))}</button><button data-f="all" class="${SP.filter==='all'?'on':''}">${esc(t('spAll'))}</button></div>
+     <div id="spThreads"><p class="empty">${esc(t('loading'))}</p></div>`;
+    $('spBackBtn').onclick=()=>openDiary(null);
+    $('supportBox').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{SP.filter=b.dataset.f;renderInbox();});
+  }
+  const r=await sb.from('hh_support_threads').select('*').order('last_at',{ascending:false}).limit(500);
+  if(!SP.inbox||!$('spThreads'))return;
+  if(r.error){$('spThreads').innerHTML=`<p class="err">${esc(t('spLoadErr'))}</p>`;return;}
+  const list=(r.data||[]).filter(th=>SP.filter==='all'||!th.resolved).sort((a,b)=>(spUnreadAdmin(b)-spUnreadAdmin(a))||String(b.last_at).localeCompare(String(a.last_at)));
+  $('spThreads').innerHTML=list.length?list.map(th=>{const nm=th.name||th.email||t('spClient'),un=spUnreadAdmin(th);
+    return `<button class="client sp-th${un?' unread':''}" data-u="${th.user_id}"><span class="who"><span class="ava">${esc(nm.trim().charAt(0).toUpperCase()||'?')}</span><span><b>${esc(nm)}</b>${un?`<span class="sp-tag">${esc(t('spNew'))}</span>`:''}${th.resolved?`<span class="sp-tag done">${esc(t('spDone'))}</span>`:''}<small>${esc(th.email||'')}</small><span class="last">${th.last_from_admin?esc(t('spYou'))+': ':''}${esc(th.last_body||'')}</span></span></span><span class="when">${th.last_at?esc(spWhen(th.last_at)):''}</span></button>`;}).join('')
+    :`<p class="empty">${esc(t('spNone'))}</p>`;
+  $('spThreads').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>openSupport(b.dataset.u));
+  $('supportDot').classList.toggle('hidden',!(r.data||[]).some(spUnreadAdmin));
+}
+async function refreshSupportDot(){
+  if(!S.user)return;let on=false;
+  if(S.admin){const r=await sb.from('hh_support_threads').select('last_at,last_from_admin,admin_read_at').limit(500);on=!r.error&&(r.data||[]).some(spUnreadAdmin);}
+  else{const r=await sb.from('hh_support_threads').select('last_at,last_from_admin,user_read_at').eq('user_id',S.user.id).maybeSingle();
+    const th=r.data;on=!!(th&&th.last_from_admin&&(!th.user_read_at||new Date(th.user_read_at)<new Date(th.last_at)));}
+  if(S.user)$('supportDot').classList.toggle('hidden',!on);
+}
+$('supportBtn').onclick=()=>openSupport(null);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.user)refreshSupportDot();});
+
 $('addBtn').onclick=()=>{S.form=S.form?null:S.tab;S.editing=null;renderDiary();};
 $('langBtn').onchange=()=>{lang=$('langBtn').value;try{localStorage.setItem('hh-lang',lang)}catch(e){}
+  if(S.user&&!$('supportBox').classList.contains('hidden')){applyTexts();if(SP.inbox)renderInbox();else{renderChat();renderMsgs();}return;}
   if(S.user&&!$('app').classList.contains('hidden')){if(!$('clientsBox').classList.contains('hidden'))openClients();else{$('viewName').textContent=S.viewing?t('clientDiary',[S.viewName]):'';renderDiary();}}applyTexts();};
 
 let current; // undefined = ещё не проверяли
 async function onSession(session){
   const u=(session&&session.user)||null;
   if(current!==undefined&&(u&&u.id)===(current&&current.id))return;current=u;
-  if(!u){S.user=null;S.admin=false;S.entries=[];S.photos={};show('authBox');return;}
+  if(!u){supportHide();$('supportDot').classList.add('hidden');S.user=null;S.admin=false;S.entries=[];S.photos={};show('authBox');return;}
   S.user=u;show('loading');
   const meta=(u.user_metadata&&u.user_metadata.name)||'';
   try{
@@ -702,7 +857,7 @@ async function onSession(session){
     else{S.name=meta||u.email.split('@')[0];await sb.from('hh_profiles').insert({name:S.name,email:u.email});}
     const a=await sb.rpc('hh_is_admin');S.admin=!!a.data;
   }catch(err){S.name=meta;console.error(err);}
-  show('app');openDiary(null);
+  show('app');openDiary(null);openSupportFromUrl();refreshSupportDot();
   const k='hh-asked-name-'+u.id;let asked=false;try{asked=!!localStorage.getItem(k);localStorage.setItem(k,'1');}catch(e){}
   if(!asked&&S.name===u.email.split('@')[0])setTimeout(askName,600);
 }
