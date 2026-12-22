@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIO-HACKER.ONE – жеке тәсілмен денсаулық</title>
+<meta name="description" content="Тамақтану және өмір салты бойынша жеке кеңес пен сүйемелдеу. «Денсаулық дөңгелегі» тесті.">
+<link rel="alternate" hreflang="kk" href="https://bio-hacker.one/kz/">
+<link rel="alternate" hreflang="ru" href="https://bio-hacker.one/">
+<link rel="alternate" hreflang="en" href="https://bio-hacker.one/en/">
+<link rel="alternate" hreflang="de" href="https://bio-hacker.one/de/">
+<link rel="alternate" hreflang="x-default" href="https://bio-hacker.one/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1f1e;--muted:#6f7471;--line:#e3e6e4;--soft:#f5f6f5;--page:#fafafa;--green:#386651;--green-ink:#fff;--gold:#a8834a;--card:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--card);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+h1,h2,h3{line-height:1.2;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(32px,8vw,44px);font-weight:700;text-align:center}
+.lead{color:var(--muted);font-size:clamp(17px,4.5vw,19px);text-align:center;margin:14px auto 0;max-width:620px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;font:inherit;font-size:18px;font-weight:500;border:1px solid var(--green);background:var(--green);color:var(--green-ink);border-radius:12px;padding:16px 28px;cursor:pointer;text-decoration:none}
+.btn.wide{width:100%}
+.btn[disabled]{opacity:.6;cursor:default}
+
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,.55),rgba(0,0,0,.7)),url(../img/hero.jpg) center/cover #4a4c4b;color:#fff;padding:0}
+.brand{letter-spacing:.32em;font-size:15px;font-weight:500;padding:36px 20px 0;max-width:760px;margin:0 auto;width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lang{display:flex;gap:6px;letter-spacing:.06em;font-size:14px;font-weight:600}
+.lang a,.lang b{padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.55);color:#fff;text-decoration:none}
+.lang b{background:#fff;color:#1d1f1e;border-color:#fff}
+.hero .in{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px 80px;max-width:760px;margin:0 auto}
+.hero h1{font-size:clamp(34px,9vw,56px);font-weight:700}
+.hero p{font-size:clamp(16px,4.3vw,19px);opacity:.9;margin:22px 0 36px}
+.hero .btn{border-radius:999px;padding:22px 40px;font-size:clamp(18px,5vw,21px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+
+/* lists */
+ul.dots{list-style:none;padding:0;margin:24px 0 0}
+ul.dots li{position:relative;padding-left:28px;margin:0 0 16px;color:var(--muted);font-size:17px}
+ul.dots li::before{content:"";position:absolute;left:4px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--green)}
+ul.dots li b{display:block;color:var(--ink);font-weight:600}
+h3.sub{font-size:22px;font-weight:700;margin:40px 0 0;text-align:center}
+
+.svc{border:1.5px solid var(--green);border-radius:20px;padding:32px 24px;margin-top:32px;background:var(--card)}
+.svc.alt{border-width:3px;background:var(--soft)}
+.svc h3{font-size:clamp(26px,6.5vw,32px);text-align:center;font-weight:700}
+.svc .intro{color:var(--muted);font-size:17px;margin:14px 0 0}
+.svc h4{font-size:19px;margin:28px 0 0}
+.svc hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.svc .fmt{color:var(--muted);font-size:16px;margin:0}
+.svc .price{color:var(--green);font-size:34px;font-weight:800;margin:14px 0 0}
+
+/* forms */
+.form{background:var(--page)}
+label.f{display:block;font-size:14px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;margin:24px 0 8px}
+input.f,textarea.f{width:100%;font:inherit;font-size:17px;padding:14px 18px;border:1px solid #d6d9d7;border-radius:12px;background:#fff;color:var(--ink)}
+textarea.f{min-height:170px;resize:vertical}
+input.f:focus,textarea.f:focus{outline:2px solid var(--green);outline-offset:1px}
+.err{color:#b4472e;font-size:14px;margin-top:6px}
+.small{color:var(--muted);font-size:14px;text-align:center;margin:18px 0 0}
+.hidden{display:none !important}
+.done{text-align:center;padding:24px 0}
+.okmark{width:56px;height:56px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:30px;font-weight:800;margin:0 auto 14px}
+
+/* team */
+.team h2{text-transform:uppercase}
+.person{margin-top:40px;text-align:center}
+.person img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.12);display:block}
+.person h3{font-size:clamp(26px,7vw,32px);margin-top:18px;font-weight:700}
+.block{margin-top:56px}
+.block h3{font-size:clamp(26px,7vw,34px);font-weight:700}
+.block p{color:var(--muted);font-size:17px}
+.tags{font-weight:700;font-size:18px;color:var(--ink) !important;margin-top:18px}
+.block p b{color:var(--ink)}
+
+/* wheel card */
+.wheel{border:1.5px solid #cfdcd5;border-radius:20px;padding:36px 24px;text-align:center;background:var(--card)}
+.wicon{width:120px;height:120px;border-radius:50%;background:#edf1ef;display:grid;place-items:center;margin:0 auto 28px;box-shadow:0 8px 20px rgba(0,0,0,.06)}
+.wheel h3{font-size:30px;font-weight:700}
+.wheel .tag{color:var(--muted);font-size:19px;margin:12px 0 0}
+.wheel p{color:var(--muted);font-size:17px}
+.wheel form{text-align:left;max-width:420px;margin:0 auto}
+
+.mission{background:var(--page)}
+.mbox{border:2px solid var(--green);border-radius:22px;padding:40px 28px;text-align:center;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.mbox h2{margin-bottom:22px}
+.mbox p{font-size:clamp(19px,5vw,22px);margin:0}
+
+footer{border-top:1px solid var(--line);padding:48px 0 64px}
+footer h3{font-size:22px;margin-bottom:18px}
+footer a{display:block;color:var(--muted);text-decoration:none;font-size:17px;margin:0 0 14px}
+footer .copy{color:var(--muted);font-size:13px;margin-top:28px}
+
+/* Нажатие видно: кнопка заметно уменьшается и темнеет (держится не меньше 0,22 с) */
+button,.btn,a.btn,[role=button],[role=radio],[role=checkbox],.opt,.tab,input[type=submit]{-webkit-tap-highlight-color:transparent;transition:scale .12s ease,filter .12s ease,background-color .15s ease}
+.is-pressed{scale:.93;filter:brightness(.8)}
+.opt.is-pressed{scale:.97;filter:brightness(.9)}
+button:disabled{opacity:.7}
+@keyframes stepin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.stepin{animation:stepin .35s ease}
+
+/* ===== v2 (22 дек 2026): современный светлый вид, как Plan Space. Зелёный – только кнопки и акценты, без зелёных фонов ===== */
+:root{--ink:#1f2a24;--muted:#626b65;--line:#e8e8e4;--soft:#f4f4f1;--page:#f7f7f5;--green:#2f6a50}
+body{background:#fff}
+.wrap{max-width:1080px}
+section{padding:72px 0}
+h2{font-size:clamp(30px,6vw,44px);letter-spacing:-.025em}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+.tb-in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+.tb-brand{font-weight:800;letter-spacing:.14em;font-size:14px;color:var(--green);text-decoration:none;margin-right:auto;white-space:nowrap}
+.tb-links{display:flex;gap:22px}.tb-links a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:500}
+.topbar .lang{gap:4px}
+.topbar .lang a,.topbar .lang b{border:0;color:var(--muted);padding:5px 8px;font-size:13px;letter-spacing:.04em}
+.topbar .lang b{background:var(--soft);color:var(--ink)}
+.btn{border-radius:999px;font-weight:600;font-size:16px;padding:14px 26px}
+.btn.sm{padding:9px 18px;font-size:14px}
+.btn.ghost{background:transparent;color:var(--green);border-color:#cfd8d3}
+.hero{min-height:0;background:#fff;color:var(--ink);display:block}
+.hero-in{max-width:1080px;margin:0 auto;padding:56px 20px 64px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero-text{text-align:left}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--green);font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:22px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+.hero h1{font-size:clamp(34px,5.4vw,58px);letter-spacing:-.03em;line-height:1.08}
+.hero p{color:var(--muted);opacity:1;font-size:17px;margin:20px 0 30px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn{padding:15px 26px;font-size:16px;box-shadow:none}
+.hero-img img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px;display:block;box-shadow:0 30px 60px -24px rgba(31,42,36,.35)}
+h3.sub{text-align:left;font-size:20px;margin-top:44px}
+ul.dots.grid2{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;margin-top:20px;border-top:1px solid var(--line)}
+ul.dots.grid2 li{margin:0;padding:20px 0 20px 40px;border-bottom:1px solid var(--line);color:var(--ink);font-size:16px;line-height:1.5}
+ul.dots.grid2 li::before{left:0;top:19px;width:22px;height:22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6.5 11.3l3 3 6-6.3' fill='none' stroke='%232f6a50' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:inset 0 0 0 1px #c9d6cf}
+.svcs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px;align-items:start}
+.svc,.svc.alt{border:1px solid var(--line);border-radius:24px;padding:30px 26px;margin:0;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.03),0 12px 32px -14px rgba(31,42,36,.14)}
+.svc.alt{border:2px solid var(--green)}
+.svc h3{text-align:left;font-size:clamp(24px,3vw,28px)}
+.svc .price{font-size:36px;letter-spacing:-.02em;margin:10px 0 18px}
+.form{background:var(--page)}
+#zayavka .wrap,#koleso .wrap,.mission .wrap{max-width:680px}
+label.f{text-transform:none;letter-spacing:0;font-size:14.5px;color:var(--muted)}
+input.f,textarea.f{border-color:var(--line);border-radius:14px}
+.team h2{text-transform:none}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+.person{margin:0}.person img{border-radius:24px}.person h3{font-size:24px}
+.block{max-width:760px;margin:56px auto 0}
+ul.dots.chips{display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px;border-top:1px solid var(--line)}
+ul.dots.chips li{margin:0;padding:13px 0 13px 18px;border-bottom:1px solid var(--line);color:var(--ink);font-size:15.5px}
+ul.dots.chips li::before{display:block;left:0;top:1.35em;width:6px;height:6px}
+@media (max-width:820px){ul.dots.chips{grid-template-columns:1fr 1fr;column-gap:20px}}
+.wheel{border:1px solid var(--line);background:#fff;border-radius:28px;box-shadow:0 12px 32px -14px rgba(31,42,36,.14)}
+.wicon{background:var(--soft);box-shadow:none}
+.mission{background:#fff}
+.mbox{border:0;background:var(--page);border-radius:28px;box-shadow:none}
+footer{background:var(--page);border-top:0}
+@media (max-width:820px){.hero-in{grid-template-columns:1fr;gap:28px;padding-top:28px}.hero-img img{aspect-ratio:4/3}.svcs,.people,ul.dots.grid2{grid-template-columns:1fr}.tb-links{display:none}}
+@media (max-width:560px){.tb-book{display:none}.tb-in{gap:10px}}
+
+/* ===== v3 (22 дек 2026): ещё премиальнее – факты под первым экраном, спокойные заголовки, миссия цитатой ===== */
+.eyebrow{display:block;color:var(--green);font-weight:600;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:20px}
+.eyebrow::before{display:none}
+h2{font-weight:650;letter-spacing:-.03em}
+.hero h1{font-weight:650;letter-spacing:-.035em}
+.facts{max-width:1080px;margin:0 auto;padding:0 20px}
+.facts-in{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fact{padding:26px 22px}
+.fact+.fact{border-left:1px solid var(--line)}
+.fact b{display:block;font-size:28px;font-weight:650;letter-spacing:-.02em;color:var(--ink);line-height:1.1}
+.fact span{display:block;color:var(--muted);font-size:14px;margin-top:6px}
+.svc.alt{border:1px solid var(--line);position:relative;box-shadow:0 1px 2px rgba(0,0,0,.03),0 24px 48px -18px rgba(31,42,36,.22)}
+.badge{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+.badge::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:8px;vertical-align:1px}
+.svc .price{color:var(--ink)}
+.svc ul.dots li::before{width:6px;height:6px;top:.7em}
+.person img{box-shadow:none}
+.person h3{font-weight:650}
+.mbox{background:transparent;padding:24px 0}
+.mbox h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:600;margin-bottom:22px}
+.mbox p{font-size:clamp(24px,4.4vw,34px);line-height:1.3;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
+.mission .wrap{max-width:820px}
+footer{background:#fff;border-top:1px solid var(--line)}
+@media (max-width:820px){.facts-in{grid-template-columns:1fr 1fr}.fact:nth-child(3){border-left:0}.fact:nth-child(n+3){border-top:1px solid var(--line)}.fact{padding:20px 16px}.fact b{font-size:23px}}
+
+/* ===== v4 (22 дек 2026): фото Айгерим на первом экране, команда – портреты кружками ===== */
+.hero-img img{object-position:50% 30%}
+.people{grid-template-columns:repeat(2,minmax(0,280px));justify-content:center;gap:56px}
+.person{text-align:center}
+.ava{width:200px;height:200px;border-radius:50%;margin:0 auto;background-repeat:no-repeat;background-color:var(--soft)}
+.person h3{font-size:22px;margin-top:20px}
+@media (max-width:820px){.people{grid-template-columns:1fr 1fr;gap:16px}.ava{width:140px;height:140px}.person h3{font-size:18px}.hero-img img{aspect-ratio:4/5;object-position:50% 25%}}
+</style>
+</head>
+<body>
+
+<nav class="topbar"><div class="tb-in"><a class="tb-brand" href="/kz/">BIO-HACKER.ONE</a><span class="tb-links"><a href="#uslugi">Қызметтер</a><a href="#komanda">Команда</a><a href="#koleso">Тест</a></span><span class="lang"><b>KZ</b><a href="/" hreflang="ru">RU</a><a href="/en/" hreflang="en">EN</a><a href="/de/" hreflang="de">DE</a></span><a class="btn sm tb-book" href="#zayavka">Жазылу</a></div></nav>
+<header class="hero"><div class="hero-in">
+  <div class="hero-text"><span class="eyebrow">Нутрициология · биохимия · өмір салты</span><h1>Денсаулығыңызды жеке тәсілмен өзгертіңіз</h1><p>Біздің мақсатымыз – белгілерді жай ғана жою емес, олардың түпкі себебін анықтау, ағзаның тепе-теңдігін қалпына келтіру және оның оңтайлы жұмысын қамтамасыз ету, сонда дене өмірлік мақсаттарыңыздан алаңдатпайды. Сізде ғылыми деректерге және ағза биохимиясын терең түсінуге негізделген тамақтану мен өмір салты болады – олар денсаулықты, сұлулықты және жоғары энергияны қолдайды.</p>
+  <div class="hero-cta"><a class="btn" href="#zayavka">Кеңеске жазылу</a><a class="btn ghost" href="#koleso">Тегін тесттен өту</a></div></div>
+  <div class="hero-img"><img src="../img/aigerim.jpg" alt="Айгерім Әділ"></div>
+</div></header>
+<div class="facts"><div class="facts-in"><div class="fact"><b>2 сағат</b><span>кеңес</span></div><div class="fact"><b>8 апта</b><span>сүйемелдеу</span></div><div class="fact"><b>Онлайн</b><span>немесе кездесу</span></div><div class="fact"><b>Ғылым</b><span>биохимия және физиология</span></div></div></div>
+
+
+<section id="uslugi">
+  <div class="wrap">
+    <h2>Қызметтер</h2>
+    <p class="lead">Өзіңізге қолайлы жұмыс форматын таңдаңыз</p>
+    <h3 class="sub">Кімге сәйкес келеді? Егер сізде:</h3>
+    <ul class="dots grid2">
+      <li>созылмалы шаршау, энергияның төмендеуі, әлсіздік сезімі</li>
+      <li>тері жағдайының өзгеруі (акне, майлылық, құрғақтық, пигментация және т.б.)</li>
+      <li>шаш пен тырнақ жағдайының нашарлауы (түсу, сынғыштық, баяу өсу)</li>
+      <li>дене салмағының ауытқуы: салмақ қосу, азаю немесе салмақты ұстап тұру қиындығы</li>
+      <li>гормондық және метаболизмдік теңгерімсіздік (қалқанша без, инсулин реттелуі)</li>
+      <li>ас қорыту, ұйқы, зейін мен назардың бұзылуы</li>
+      <li>қабыну және аллергиялық реакцияларға бейімділік</li>
+      <li>ішек пен шырышты қабық микробиотасының бұзылуы (кандидозға ұқсас және басқа дисбиоздық жағдайларды қоса)</li>
+      <li>буындардағы жайсыздық пен қабыну белгілері</li>
+      <li>жоғары стресс жүктемесі және жүйке жүйесінің шамадан тыс жүктелу белгілері</li>
+      <li>бұлшықет массасын жинау және сақтау, дене жүктемесінен кейін қалпына келу</li>
+      <li>аурудан, отадан немесе ұзақ әлсіреу кезеңдерінен кейін қалпына келу</li>
+      <li>тамақтануды денсаулық, қалпына келу және алдын алу құралы ретінде құру ниеті</li>
+    </ul>
+
+    <div class="svcs">
+    <div class="svc" id="konsultaciya">
+      <h3>Жеке кеңес</h3>
+      <p class="intro">Жеке диагностикалық кездесу: денсаулығыңыздың жағдайын түсінесіз және көңіл-күйіңізді жақсартуға арналған нақты бағдар аласыз.</p>
+      <h4>Кеңеске не кіреді?</h4>
+      <ul class="dots">
+        <li>Қазіргі денсаулық жағдайын, шағымдар мен жеке сұраныстарды кешенді талдау</li>
+        <li>«Денсаулық, тамақтану және өмір салты» тесті бойынша денсаулықты, тамақтану мен өмір салтын талдау</li>
+        <li>Тамақтану, күн тәртібі және негізгі денсаулық әдеттері бойынша жеке ұсыныстар</li>
+        <li>Тапшылық жағдайлары мен функционалдық бұзылыстарды алдын ала бағалау</li>
+        <li>Сұрақтарыңызға толық жауаптар</li>
+      </ul>
+      <hr>
+      <h4 style="margin-top:0">Алғашқы кездесудің өзінде сіз аласыз</h4>
+      <ul class="dots">
+        <li>Қазіргі жағдайдың себептерін және көңіл-күйіңізге әсер ететін факторларды түсіну</li>
+        <li>Кеңестен кейін бірден бастауға болатын нақты қадамдар</li>
+        <li>Ұзақ мерзімді сүйемелдеу қажет пе – соны түсіну</li>
+      </ul>
+      <hr>
+      <p class="fmt">Формат: кездесу немесе қоңырау (2 сағат)</p>
+      <p class="price">30 000 ₸</p>
+      <a class="btn wide ghost" href="#zayavka">Жазылу</a>
+    </div>
+
+    <div class="svc alt" id="soprovozhdenie">
+      <span class="badge">Ең толық формат</span>
+      <h3>Жеке сүйемелдеу<br>8 апта</h3>
+      <h4>Сіз не аласыз?</h4>
+      <ul class="dots">
+        <li><b>Жеке клиникалық тәсіл</b>Биохимиялық талдауларды, белгілерді және ағзаның функционалдық жағдайын талдау. Қабыну мен теңгерімсіздіктің түпкі себептерімен жұмыс.</li>
+        <li><b>Тамақтануды денсаулықтың, энергия мен сұлулықтың негізі ретінде түсіну</b>Макро- және микронутриенттердің, дәрумендер мен минералдардың рөлін, олардың сіңімділігі мен оңтайлы үйлесімін терең түсіну.</li>
+        <li><b>Пайдалы рацион құру</b>Жеке қажеттіліктерді ескере отырып, күрделі есептеусіз күнделікті теңгерімді тамақтануды құру дағдысы, тағамдық уытты жүктеме факторларын талдап, азайту.</li>
+        <li><b>Денсаулықтың басқа негізгі факторлары</b>Биоырғақтар, ұйқы мен қалпына келу, дене белсенділігі, стрессті басқару, тамақтану гигиенасы мен экологиясы – көңіл-күйді жақсарту үшін осы көрсеткіштерді түсіндіру және кезең-кезеңімен түзету.</li>
+        <li><b>14 күндік детокс-мәзір</b>Денсаулықты және ағзаның табиғи детоксикация процестерін қолдауға бағытталған теңгерімді әрі дәмді рецептер.</li>
+        <li><b>Күнделікті жеке сүйемелдеуі бар онлайн денсаулық күнделігі</b>Тамақтану, су ішу режимі, ұйқы және дене белсенділігі – тұрақты әдеттер қалыптастыру және денсаулыққа қамқорлықтың тұрақты жүйесін құру.</li>
+        <li><b>Тұрақты кәсіби сүйемелдеу</b>Тұрақты байланыс, сұрақтарға жауап, қолдау және жұмыстың әр кезеңінде жеке ұсыныстар.</li>
+      </ul>
+      <hr>
+      <p class="fmt">Формат: күнделікті сүйемелдеу + апта сайынғы жеке кездесулер немесе қоңыраулар</p>
+      <p class="price">200 000 ₸</p>
+      <a class="btn wide" href="#zayavka">Жазылу</a>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="form" id="zayavka">
+  <div class="wrap">
+    <h2>Денсаулыққа апаратын жолыңызды бастаңыз</h2>
+    <div id="leadForm">
+      <label class="f" for="lName">Толық аты-жөніңіз *</label>
+      <input class="f" id="lName" autocomplete="name" placeholder="Атыңызды жазыңыз">
+      <div class="err hidden" id="lNameErr">Атыңызды жазыңыз</div>
+      <label class="f" for="lPhone">Телефон *</label>
+      <input class="f" id="lPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__">
+      <div class="err hidden" id="lPhoneErr">Нөміріңізді толық жазыңыз</div>
+      <label class="f" for="lGoals">Денсаулыққа қатысты мақсаттарыңыз бен шағымдарыңыз (міндетті емес)</label>
+      <textarea class="f" id="lGoals" placeholder="Негізгі мақсаттарыңызды көрсетіңіз: салмақ тастау, тері жағдайын жақсарту, ас қорытуды қалыпқа келтіру, энергияны арттыру, ұйқыны жақсарту, бұлшықет массасын жинау немесе басқа."></textarea>
+      <div class="err hidden" id="lGoalsErr">Мақсаттарыңыз туралы бірер сөз жазыңыз</div>
+      <div style="margin-top:28px"><button class="btn wide" id="lSend">Өтінім жіберу</button></div>
+      <div class="err hidden" id="lSendErr" style="text-align:center">Жіберу мүмкін болмады. Интернетті тексеріп, қайталап көріңіз.</div>
+      <p class="small">Деректеріңіз қорғалған және үшінші тұлғаларға берілмейді</p>
+    </div>
+    <div id="leadDone" class="done hidden">
+      <div class="okmark" aria-hidden="true">✓</div>
+      <h3 style="font-size:26px">Рақмет, өтінім жіберілді!</h3>
+      <p class="lead">Кеңес уақытын келісу үшін сізбен хабарласамыз.</p>
+    </div>
+  </div>
+</section>
+
+<section class="team" id="komanda">
+  <div class="wrap">
+    <h2>Біздің команда</h2>
+    <p class="lead">Денсаулық, ұзақ өмір сүру, қартаю, жауапкершілік, міндеттер, этика және құқық салаларындағы пәнаралық зерттеушілер.</p>
+    <div class="people"><div class="person"><div class="ava" role="img" aria-label="Айгерім Әділ" style="background-image:url(../img/aigerim.jpg);background-size:200% auto;background-position:47% 13%"></div><h3>Айгерім Әділ</h3></div>
+    <div class="person"><div class="ava" role="img" aria-label="Динара Байдала" style="background-image:url(../img/dinara.jpg);background-size:150% auto;background-position:50% 6%"></div><h3>Динара Байдала</h3></div></div>
+
+    <div class="block">
+      <h3>Командамыздың тәжірибесі</h3>
+      <p>Біз сүйемелдеген адамдарда не емделді:</p>
+      <ul class="dots chips">
+        <li>Паркинсон ауруы</li><li>гипотиреоз</li><li>демікпе</li><li>бауырдың майлы гепатозы</li><li>созылмалы цистит</li>
+        <li>созылмалы қайталамалы кандидоз</li><li>артық салмақ</li><li>аллергия</li><li>созылмалы бас ауруы</li>
+        <li>терінің қабыну аурулары</li><li>акне</li><li>терінің құрғауы</li><li>шаштың сынғыштығы</li><li>тырнақтың сынғыштығы</li><li>энергияның төмендеуі</li>
+      </ul>
+      <p>Бұл тәжірибе – физиологияны терең түсінудің, жүйелі талдаудың және көпжылдық практиканың нәтижесі. Біз не істейтінімізді білеміз және таңдалған тәсілдің неге нәтиже беретінін түсінеміз.</p>
+    </div>
+
+    <div class="block">
+      <h3>Зерттеу бағыттары</h3>
+      <p class="tags">Адам денсаулығы · Қартаю · Ұзақ өмір · Міндеттер · Құқықтар · Жауапкершілік · Этика</p>
+      <p>Адам денсаулығын айқындайтын заңдылықтардан – қоғам денсаулығын айқындайтын заңдылықтарға дейін.</p>
+    </div>
+
+    <div class="block">
+      <h3>Кәсіби тәсіл</h3>
+      <p><b>Ғылымилық</b> – заманауи ғылыми деректерге, биохимия мен физиологияға сүйену.</p>
+      <p><b>Жүйелілік</b> – денсаулықты жеке белгілердің жиынтығы емес, өзара байланысты жүйе ретінде қарастыру.</p>
+    </div>
+  </div>
+</section>
+
+<section id="koleso" style="padding-top:16px">
+  <div class="wrap">
+    <div class="wheel">
+      <div class="wicon"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="var(--green)" stroke-width="5"/><circle cx="32" cy="32" r="6" fill="var(--green)"/></svg></div>
+      <h3>Денсаулық дөңгелегі</h3>
+      <p class="tag">Денсаулық, тамақтану және өмір салты</p>
+      <p>Тесттен өтіп, рационыңыз қаншалықты үйлесімді екенін, ағзаның қай салаларында бәрі теңгерімде, ал қайда көбірек назар қажет екенін біліңіз.</p>
+      <p>Нәтижесі бойынша денсаулығыңызды жақсартуға арналған алғашқы тегін жеке ұсыныстар бере аламыз.</p>
+      <form id="wForm" novalidate>
+        <label class="f" for="wName">Толық аты-жөніңіз *</label>
+        <input class="f" id="wName" autocomplete="name" placeholder="Атыңызды жазыңыз">
+        <div class="err hidden" id="wNameErr">Атыңызды жазыңыз</div>
+        <label class="f" for="wPhone">Телефон *</label>
+        <input class="f" id="wPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__">
+        <div class="err hidden" id="wPhoneErr">Нөміріңізді толық жазыңыз</div>
+        <div style="margin-top:28px;text-align:center"><button class="btn" type="submit">Тесттен өту <span aria-hidden="true">→</span></button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="mission">
+  <div class="wrap">
+    <div class="mbox">
+      <h2>Миссия</h2>
+      <p>Ағзаның тепе-теңдігін қалпына келтіріп, оның жұмысын оңтайландыру – дене өмірлік мақсаттардан алаңдатпай, керісінше қолдау көрсетсін.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h3>Қызметтер</h3>
+    <a href="#konsultaciya">Жеке кеңес</a>
+    <a href="#soprovozhdenie">Жеке сүйемелдеу – 8 апта</a>
+    <a href="#uslugi">Кеңес құны</a>
+    <a href="#koleso">Денсаулық дөңгелегі</a>
+    <p class="copy">© BIO-HACKER.ONE</p>
+  </div>
+</footer>
+
+<script>
+const FORM_KEY='70269ae7-dbb8-481e-8d21-ff80d6e9bd5a'; // ключ Web3Forms, письма приходят на почту клиники
+const $=id=>document.getElementById(id);
+const phoneDigits=v=>{v=String(v);let d=v.replace(/\D/g,'');if(v.trim().startsWith('+7'))d=d.slice(1);else if(d.length===11&&/^[78]/.test(d))d=d.slice(1);return d.slice(0,10);};
+const fmtPhone=d=>{if(!d)return '';let t='+7 ('+d.slice(0,3);if(d.length>3)t+=') '+d.slice(3,6);if(d.length>6)t+='-'+d.slice(6,8);if(d.length>8)t+='-'+d.slice(8,10);return t;};
+function phoneMask(el,errId){
+  let prev='',plusOnly=false;
+  el.addEventListener('input',()=>{const v=el.value;let d=phoneDigits(v);
+    if(!v.trim().startsWith('+7')&&v.replace(/\D/g,'')==='8')d='';
+    if(plusOnly&&d==='7')d='';plusOnly=v.trim()==='+';
+    el.value=d?fmtPhone(d):(v&&v.length>prev.length?'+7 (':'');prev=el.value;$(errId).classList.add('hidden');});
+}
+phoneMask($('lPhone'),'lPhoneErr');phoneMask($('wPhone'),'wPhoneErr');
+['lName','lGoals','wName'].forEach(id=>$(id).addEventListener('input',()=>$(id+'Err').classList.add('hidden')));
+const need=(ok,id)=>{if(!ok){$(id+'Err').classList.remove('hidden');$(id).focus();}return ok;};
+
+$('lSend').addEventListener('click',async()=>{
+  const nm=$('lName').value.trim(), d=phoneDigits($('lPhone').value), goals=$('lGoals').value.trim();
+  const ok=[need(d.length===10,'lPhone'),need(!!nm,'lName')].every(Boolean);
+  if(!ok) return;
+  $('lSendErr').classList.add('hidden');$('lSend').disabled=true;$('lSend').textContent='Жіберілуде…';
+  const now=new Date().toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  // Заявка уходит в два места: на почту (Web3Forms) и в Plan Space (Supabase). Достаточно, чтобы дошла хотя бы одна.
+  const toMail=fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({access_key:FORM_KEY,subject:`Кеңеске өтінім (KZ) – ${nm}`,from_name:'BIO-HACKER.ONE',
+        message:`Имя: ${nm}\n\nТелефон: +7${d}\n\nЦели: ${goals||"не указаны"}\n\nДата заявки: ${now}`})}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw new Error(j.message||r.status);});
+  const toApp=fetch('https://cjqwqngxreahfntpwcvb.supabase.co/rest/v1/planspace_site_leads',{method:'POST',
+      headers:{'Content-Type':'application/json','apikey':'sb_publishable_4CFhMPLm9ksgvAKrm38myg_fDu4MP_R','Prefer':'return=minimal'},
+      body:JSON.stringify({name:nm,phone:'+7'+d,goals:goals||null,lang:'kz'})}).then(r=>{if(!r.ok)throw new Error(r.status);});
+  try{
+    const res=await Promise.allSettled([toMail,toApp]);
+    if(!res.some(x=>x.status==='fulfilled')) throw new Error('send');
+    $('leadForm').classList.add('hidden');$('leadDone').classList.remove('hidden');
+  }catch(e){$('lSendErr').classList.remove('hidden');}
+  finally{$('lSend').disabled=false;$('lSend').textContent='Өтінім жіберу';}
+});
+
+$('wForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const nm=$('wName').value.trim(), ph=$('wPhone').value, d=phoneDigits(ph);
+  const ok=[need(d.length===10,'wPhone'),need(!!nm,'wName')].every(Boolean);
+  if(!ok) return;
+  location.href='https://healthwheel.biohacker.workers.dev/kz/?name='+encodeURIComponent(nm)+'&phone='+encodeURIComponent(fmtPhone(d));
+});
+</script>
+<script>(function(){var S='button,.btn,a.btn,[role=button],[role=radio],[role=checkbox],.opt,.tab,input[type=submit]';document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest(S);if(!b||b.disabled)return;b.classList.add('is-pressed');var t0=Date.now();function up(){document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);setTimeout(function(){b.classList.remove('is-pressed')},Math.max(0,220-(Date.now()-t0)))}document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)},{passive:true})})();</script>
+</body>
+</html>

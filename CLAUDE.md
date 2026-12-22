@@ -72,3 +72,7 @@
 
 ## Короткое тире (22 дек 2026)
 - Так попросила пользователь: в текстах трекера, колеса и сайтов короткое тире «–», не длинное «—».
+
+## Казахская версия колеса (KZ, 22 дек 2026)
+- `public/kz/index.html` → healthwheel…/kz/ (зеркало bio-hacker.one/nutrition-wheel-kz), ключ `health-wheel-kz:v1`. Письмо с результатами – на русском (`RU_SECTIONS`/`RU_LEVELS`/`RU_ZONES` в kz-файле), тема «… (KZ) – имя». Переключатель KZ | RU | EN | DE на всех четырёх анкетах. Кнопка теста на bio-hacker.one/kz/ ведёт на /kz/.
+- Сайт bio-hacker.one теперь правится в bio-hacker-site- и копируется сюда в site/public (index.html, kz, en, de).
