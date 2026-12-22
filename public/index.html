@@ -445,10 +445,15 @@ $('send').addEventListener('click',async()=>{
   $('sendErr').classList.add('hidden');
   $('send').disabled=true;$('sendTxt').textContent='Отправляем…';
   try{
-    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({access_key:FORM_KEY,subject:`Заявка «Колесо здоровья» – ${nm}`,from_name:'Колесо здоровья',message:reportText()})});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok||!j.success) throw new Error(j.message||r.status);
+    const rep=reportText(), sum=(rep.split('\n').find(x=>/\d+\/\d+ \(\d+%\)/.test(x))||'').trim();
+    // Результат уходит в два места: на почту (Web3Forms) и в Plan Space (Supabase). Достаточно, чтобы дошёл хотя бы один.
+    const toMail=fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({access_key:FORM_KEY,subject:`Заявка «Колесо здоровья» – ${nm}`,from_name:'Колесо здоровья',message:rep})}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw new Error(j.message||r.status);});
+    const toApp=fetch('https://cjqwqngxreahfntpwcvb.supabase.co/rest/v1/planspace_site_leads',{method:'POST',
+      headers:{'Content-Type':'application/json','apikey':'sb_publishable_4CFhMPLm9ksgvAKrm38myg_fDu4MP_R','Prefer':'return=minimal'},
+      body:JSON.stringify({name:nm.slice(0,200),phone:'+7'+phoneDigits(ph),goals:sum||null,lang:'ru',kind:'test',report:rep.slice(0,20000)})}).then(r=>{if(!r.ok)throw new Error(r.status);});
+    const res=await Promise.allSettled([toMail,toApp]);
+    if(!res.some(x=>x.status==='fulfilled')) throw new Error('send');
     state.sent=true;save();
     $('sendForm').classList.add('hidden');$('sentBox').classList.remove('hidden');
   }catch(e){$('sendErr').classList.remove('hidden');}
