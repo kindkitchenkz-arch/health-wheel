@@ -366,7 +366,7 @@ footer{background:#fff;border-top:1px solid var(--line)}
     <a href="#soprovozhdenie">Индивидуальное сопровождение 8 недель</a>
     <a href="#uslugi">Стоимость консультаций</a>
     <a href="#koleso">Колесо здоровья</a>
-    <p class="copy">© BIO-HACKER.ONE</p>
+    <p class="copy">© <span class="yr"></span> BIO-HACKER.ONE</p>
   </div>
 </footer>
 
@@ -416,5 +416,6 @@ $('wForm').addEventListener('submit',e=>{
 });
 </script>
 <script>(function(){var S='button,.btn,a.btn,[role=button],[role=radio],[role=checkbox],.opt,.tab,input[type=submit]';document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest(S);if(!b||b.disabled)return;b.classList.add('is-pressed');var t0=Date.now();function up(){document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);setTimeout(function(){b.classList.remove('is-pressed')},Math.max(0,220-(Date.now()-t0)))}document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)},{passive:true})})();</script>
+<script>document.querySelectorAll(".yr").forEach(function(e){e.textContent=new Date().getFullYear()})</script>
 </body>
 </html>

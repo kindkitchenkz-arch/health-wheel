@@ -179,6 +179,7 @@ button:disabled{opacity:.7}
 
   <p class="axes" style="margin-top:20px">Оси колеса: Вода, Белки, Жиры, Углеводы, Клетчатка и пробиотики, Пищевод и желудок, Желчный, Дефекация, Факторы токсической нагрузки, Физическая активность, Стресс, Сон и восстановление</p>
   <p class="note">Анкета помогает посмотреть на свои привычки и не заменяет консультацию специалиста.</p>
+  <p class="note" style="margin-top:6px">© <span class="yr"></span> BIO-HACKER.ONE</p>
 </div>
 
 <script>
@@ -465,5 +466,6 @@ show(state.view||'intro');
 </script>
 
 <script>(function(){var S='button,.btn,a.btn,[role=button],[role=radio],[role=checkbox],.opt,.tab,input[type=submit]';document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest(S);if(!b||b.disabled)return;b.classList.add('is-pressed');var t0=Date.now();function up(){document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);setTimeout(function(){b.classList.remove('is-pressed')},Math.max(0,220-(Date.now()-t0)))}document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)},{passive:true})})();</script>
+<script>document.querySelectorAll(".yr").forEach(function(e){e.textContent=new Date().getFullYear()})</script>
 </body>
 </html>
