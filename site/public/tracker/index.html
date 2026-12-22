@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Трекер здоровья — BIO-HACKER.ONE</title>
 <meta name="description" content="Дневник питания, воды, активности, сна и стула.">
-<meta name="theme-color" content="#276852">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13221b" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="/tracker/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/tracker/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -185,6 +186,57 @@ button:disabled{opacity:.7}
 .sp-th .last{color:var(--muted);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sp-th .when{color:var(--muted);font-size:13px;white-space:nowrap}
 .sp-th.unread b{font-weight:800}
+
+/* ===== v2 (22 дек 2026): светлое оформление как у Plan Space — белая шапка, один зелёный, списки без рамок ===== */
+:root{--bg:#fff;--card:#fff;--head:#fff;--ink:#1f2a24;--muted:#626b65;--line:#e8e8e4;--soft:#f3f3f0;--tabs:#f3f3f0;--chip:#e8f0eb;--band:#fff;--iconbg:#e8f0eb;--green:#2f6a50;--gold:#2f6a50;--sand:#2f6a50;--sand-ink:#fff;--on-head:#1f2a24;--on-head-muted:#626b65;--on-head-soft:#f3f3f0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--head:#13221b;--bg:#11120f;--card:#11120f;--soft:#1f201b;--tabs:#1f201b;--chip:#1f2a24;--band:#11120f;--iconbg:#1f2a24;--line:#2a2b26;--green:#8fc9aa;--green-ink:#11120f;--gold:#8fc9aa;--sand:#8fc9aa;--sand-ink:#11120f;--on-head:#fff;--on-head-muted:rgba(255,255,255,.75);--on-head-soft:rgba(255,255,255,.12)}}
+:root[data-theme="dark"]{--head:#13221b;--bg:#11120f;--card:#11120f;--soft:#1f201b;--tabs:#1f201b;--chip:#1f2a24;--band:#11120f;--iconbg:#1f2a24;--line:#2a2b26;--green:#8fc9aa;--green-ink:#11120f;--gold:#8fc9aa;--sand:#8fc9aa;--sand-ink:#11120f;--on-head:#fff;--on-head-muted:rgba(255,255,255,.75);--on-head-soft:rgba(255,255,255,.12)}
+header.top{color:var(--on-head);padding:14px 16px 6px}
+.brand{letter-spacing:.14em;font-size:14px;font-weight:700;opacity:1;color:var(--green)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .brand{color:var(--on-head)}}
+.hbtns{gap:6px}
+.hb.ico{width:40px;height:40px;border-radius:12px;background:transparent;color:var(--on-head)}
+.hb.ico:hover{background:var(--on-head-soft)}
+.hb.ico svg{width:21px;height:21px}
+#langBtn{border-radius:12px;background:var(--on-head-soft);color:var(--on-head);font-size:14px}
+.hb.out{background:transparent;color:var(--on-head-muted)}
+.spdot{border-color:var(--head)}
+.hello{margin:10px 0 0}
+.hello h1{font-size:clamp(24px,6.4vw,30px);font-weight:700;letter-spacing:-.02em}
+.nmb{background:var(--on-head-soft);color:var(--on-head-muted);width:30px;height:30px;font-size:15px}
+.hello p{opacity:1;color:var(--on-head-muted);font-size:14.5px;margin-top:6px}
+main{padding-top:14px}
+.tabsw{background:none;border:0;box-shadow:none;padding:0;margin-bottom:18px}
+.tabs{padding:4px;border-radius:16px;background:var(--tabs)}
+.tab{flex-direction:row;gap:6px;min-width:0;flex:1 0 auto;padding:10px 12px;font-size:15px;font-weight:600;color:var(--muted)}
+.tab svg{width:18px;height:18px;color:var(--muted)}
+.tab.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.tab.on svg{color:var(--green)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tab.on{background:#f1f0ea;color:#11120f;box-shadow:none}:root:not([data-theme="light"]) .tab.on svg{color:#2f6b4f}}
+:root[data-theme="dark"] .tab.on{background:#f1f0ea;color:#11120f;box-shadow:none}:root[data-theme="dark"] .tab.on svg{color:#2f6b4f}
+.card{box-shadow:none}
+.card.flat{border:0;border-radius:0;overflow:visible;background:transparent}
+.card.flat .chead{padding:4px 0 12px}
+.chead h2{font-size:24px;font-weight:700;letter-spacing:-.015em;gap:12px}
+.sico{width:38px;height:38px;border-radius:11px}
+.sico svg{width:21px;height:21px}
+.addbar{justify-content:flex-start;padding:0 0 8px;background:none;border:0}
+#formBox,#summary{padding:0}
+.btn{border-radius:12px}
+.btn.add{background:var(--green);border-color:var(--green);color:var(--green-ink);font-weight:600;font-size:15px;padding:11px 20px;border-radius:999px}
+.btn.add .pl{color:inherit;font-size:20px}
+.sum{background:var(--chip);color:var(--green)}
+.remind{margin:14px 0 0;border-color:var(--line);background:var(--soft)}
+table.ct{font-size:15.5px}
+table.ct th{font-size:13.5px;padding:12px 10px;border-bottom:1px solid var(--line)}
+table.ct td{padding:14px 10px}
+table.ct th:first-child,table.ct td:first-child{padding-left:0}
+table.ct th:last-child,table.ct td:last-child{padding-right:0}
+.cons,.sp-tag{background:var(--chip);color:var(--green)}
+footer a{color:var(--green)}
+.linkbtn{display:block;margin:12px auto 0;border:0;background:none;color:var(--green);font-weight:600;font-size:15px;cursor:pointer;padding:6px}
+.okmsg{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--chip);color:var(--ink);font-size:14px}
+@media (max-width:440px){.tab svg{display:none}.tab{padding:10px 6px;font-size:14.5px}.chead h2{font-size:22px}}
 </style>
 </head>
 <body>
@@ -215,8 +267,19 @@ button:disabled{opacity:.7}
     <div class="fld"><label class="f" for="aEmail" data-t="email"></label><input class="f" id="aEmail" type="email" autocomplete="email" inputmode="email"></div>
     <div class="fld"><label class="f" for="aPass" data-t="password"></label><div class="pw"><input class="f" id="aPass" type="password" autocomplete="current-password"><button type="button" class="eye" id="aEye" data-tt="showPass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
     <button class="btn wide" id="aGo"></button>
+    <button type="button" class="linkbtn" id="aForgot" data-t="forgot"></button>
     <div class="err hidden" id="aErr"></div>
+    <div class="okmsg hidden" id="aInfo"></div>
     <p class="note" data-t="privacy"></p>
+  </section>
+
+  <!-- новый пароль по ссылке из письма -->
+  <section id="recBox" class="auth card hidden">
+    <h2 style="margin:0 0 8px" data-t="newPassTitle"></h2>
+    <p class="note" style="margin:0 0 14px" data-t="newPassNote"></p>
+    <div class="fld"><label class="f" for="rPass" data-t="password"></label><input class="f" id="rPass" type="password" autocomplete="new-password"></div>
+    <button class="btn wide" id="rGo" data-t="newPassSave"></button>
+    <div class="err hidden" id="rErr"></div>
   </section>
 
   <!-- ожидание подтверждения почты -->
@@ -256,13 +319,14 @@ const SUPABASE_KEY='sb_publishable_4CFhMPLm9ksgvAKrm38myg_fDu4MP_R'; // публ
 const BUCKET='hh-photos';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storageKey:'hh-tracker-auth'}});
 const $=id=>document.getElementById(id);
+let recovering=/type=recovery/.test(location.hash);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- тексты ---------- */
 const T={
  ru:{tagline:'Ежедневные действия, ведущие к улучшению здоровья. Наша цель — восстановить баланс организма и оптимизировать его работу, чтобы тело поддерживало, а не отвлекало от жизненных целей.',
   hello:'Привет, {0}!',remindOff:'🔔 Напоминать через 30 минут после еды отметить самочувствие?',remindSteps:'🔔 Напоминание через 30 минут после еды работает в приложении. Если трекер ещё не на экране «Домой» — нажмите «Поделиться» → «На экран „Домой“». Если уже добавлен — откройте его со значка.',remindOn:'🔔 Через 30 минут после еды придёт напоминание отметить самочувствие',remindTurnOn:'Включить',remindTurnOff:'Выключить',inApp:'📲 Сейчас трекер открыт внутри другого приложения (Gmail, WhatsApp, Instagram). Отсюда iPhone не даёт добавить его на экран «Домой». Нажмите «Открыть в Safari» — трекер откроется в Safari, вход сохранится. Там нажмите «Поделиться» (квадрат со стрелкой) → «На экран „Домой“».',inAppOpen:'Открыть в Safari',inAppOld:'📲 Сейчас трекер открыт внутри другого приложения (Gmail, WhatsApp, Instagram). Отсюда iPhone не даёт добавить его на экран «Домой». Нажмите «Скопировать ссылку», откройте Safari, вставьте ссылку в адресную строку и откройте. Там нажмите «Поделиться» (квадрат со стрелкой) → «На экран „Домой“».',inAppA:'📲 Сейчас трекер открыт внутри другого приложения. Чтобы установить его на телефон как приложение, нажмите «Открыть в Chrome» — вход сохранится.',inAppOpenA:'Открыть в Chrome',installPc:'💻 Установите Health Tracker на компьютер — он будет открываться отдельным окном со значка, как обычная программа.',install:'📲 Установите Health Tracker на телефон — он будет открываться со значка, как обычное приложение.',installBtn:'Установить',later:'Не сейчас',inAppCopy:'Скопировать ссылку',inAppCopied:'Ссылка скопирована — вставьте её в Safari',inAppCopiedA:'Ссылка скопирована — вставьте её в Chrome',remindDenied:'🔔 Уведомления для трекера запрещены в настройках телефона. Разрешите их, чтобы получать напоминание через 30 минут после еды.',remindNoServer:'Сервис напоминаний ещё не настроен. Попробуйте позже.',notifTitle:'Как вы себя чувствуете?',notifBody:'Прошло 30 минут после еды{0}. Отметьте ощущение в трекере.',feelNow:'Как вы себя чувствуете после еды? Выберите ощущение и нажмите «Сохранить».',showPass:'Показать пароль',hidePass:'Скрыть пароль',editName:'Изменить имя',askName:'Как вас зовут? Это имя увидит ваш специалист.',helloAnon:'Трекер здоровья',loading:'Загрузка…',signIn:'Вход',signUp:'Регистрация',name:'Имя',email:'Почта',password:'Пароль (не меньше 6 символов)',
-  goIn:'Войти',goUp:'Зарегистрироваться',privacy:'Ваши записи видите только вы и ваш специалист.',checkMail:'Подтвердите почту',
+  forgot:'Забыли пароль?',resetSent:'Письмо со ссылкой отправлено на {0}. Откройте его и нажмите ссылку — здесь откроется окно для нового пароля.',newPassTitle:'Новый пароль',newPassNote:'Придумайте новый пароль — не меньше 6 символов.',newPassSave:'Сохранить пароль',newPassOk:'Пароль изменён.',goIn:'Войти',goUp:'Зарегистрироваться',privacy:'Ваши записи видите только вы и ваш специалист.',checkMail:'Подтвердите почту',
   waitTxt:'Мы отправили письмо на {0}. Откройте его и нажмите ссылку подтверждения. Потом вернитесь сюда — вход произойдёт сам.',back:'Назад',
   signOut:'Выйти',admin:'Админ',clients:'Клиенты',myDiary:'Мой дневник',backToClients:'← К списку клиентов',clientDiary:'Дневник: {0}',
   food:'Еда',drink:'Напитки',sport:'Спорт',sleep:'Сон',stool:'Стул',
@@ -286,7 +350,7 @@ const T={
   locale:'ru-RU'},
  en:{tagline:'Daily actions that lead to better health. Our goal is to restore your body’s balance and optimize how it works, so that your body supports you rather than distracts you from your life goals.',
   hello:'Hello, {0}!',remindOff:'🔔 Remind you 30 minutes after a meal to note how you feel?',remindSteps:'🔔 The reminder 30 minutes after a meal works in the app. If the tracker isn’t on your Home Screen yet — tap “Share” → “Add to Home Screen”. If it is already there — open it from the icon.',remindOn:'🔔 A reminder to note how you feel will come 30 minutes after a meal',remindTurnOn:'Turn on',remindTurnOff:'Turn off',inApp:'📲 The tracker is open inside another app (Gmail, WhatsApp, Instagram). From here iPhone can’t add it to the Home Screen. Tap “Open in Safari” — the tracker opens in Safari and you stay signed in. There tap “Share” (square with an arrow) → “Add to Home Screen”.',inAppOpen:'Open in Safari',inAppOld:'📲 The tracker is open inside another app (Gmail, WhatsApp, Instagram). From here iPhone can’t add it to the Home Screen. Tap “Copy link”, open Safari, paste the link into the address bar and open it. There tap “Share” (square with an arrow) → “Add to Home Screen”.',inAppA:'📲 The tracker is open inside another app. To install it on your phone as an app, tap “Open in Chrome” — you stay signed in.',inAppOpenA:'Open in Chrome',installPc:'💻 Install Health Tracker on your computer — it will open in its own window from an icon, like a regular program.',install:'📲 Install Health Tracker on your phone — it will open from an icon, like a regular app.',installBtn:'Install',later:'Not now',inAppCopy:'Copy link',inAppCopied:'Link copied — paste it into Safari',inAppCopiedA:'Link copied — paste it into Chrome',remindDenied:'🔔 Notifications for the tracker are blocked in your phone settings. Allow them to get a reminder 30 minutes after a meal.',remindNoServer:'The reminder service is not set up yet. Please try later.',notifTitle:'How do you feel?',notifBody:'It has been 30 minutes since your meal{0}. Note how you feel in the tracker.',feelNow:'How do you feel after the meal? Choose a feeling and tap “Save”.',showPass:'Show password',hidePass:'Hide password',editName:'Change name',askName:'What is your name? Your specialist will see it.',helloAnon:'Health tracker',loading:'Loading…',signIn:'Sign in',signUp:'Sign up',name:'Name',email:'Email',password:'Password (at least 6 characters)',
-  goIn:'Sign in',goUp:'Create account',privacy:'Only you and your specialist can see your entries.',checkMail:'Confirm your email',
+  forgot:'Forgot your password?',resetSent:'We sent a link to {0}. Open the email and tap the link — a window for a new password will open here.',newPassTitle:'New password',newPassNote:'Choose a new password — at least 6 characters.',newPassSave:'Save password',newPassOk:'Password changed.',goIn:'Sign in',goUp:'Create account',privacy:'Only you and your specialist can see your entries.',checkMail:'Confirm your email',
   waitTxt:'We sent an email to {0}. Open it and click the confirmation link. Then come back here — you will be signed in automatically.',back:'Back',
   signOut:'Sign out',admin:'Admin',clients:'Clients',myDiary:'My diary',backToClients:'← Back to clients',clientDiary:'Diary: {0}',
   food:'Food',drink:'Drinks',sport:'Activity',sleep:'Sleep',stool:'Stool',
@@ -310,7 +374,7 @@ const T={
   locale:'en-GB'},
  de:{tagline:'Tägliche Schritte zu besserer Gesundheit. Unser Ziel ist es, das Gleichgewicht Ihres Körpers wiederherzustellen und seine Arbeit zu optimieren, damit der Körper Sie unterstützt, statt Sie von Ihren Lebenszielen abzulenken.',
   hello:'Hallo, {0}!',remindOff:'🔔 30 Minuten nach dem Essen daran erinnern, Ihr Befinden einzutragen?',remindSteps:'🔔 Die Erinnerung 30 Minuten nach dem Essen funktioniert in der App. Wenn der Tracker noch nicht auf dem Home-Bildschirm ist — tippen Sie auf „Teilen“ → „Zum Home-Bildschirm“. Wenn er schon dort ist — öffnen Sie ihn über das Symbol.',remindOn:'🔔 30 Minuten nach dem Essen kommt eine Erinnerung, Ihr Befinden einzutragen',remindTurnOn:'Einschalten',remindTurnOff:'Ausschalten',inApp:'📲 Der Tracker ist in einer anderen App geöffnet (Gmail, WhatsApp, Instagram). Von hier aus kann das iPhone ihn nicht zum Home-Bildschirm hinzufügen. Tippen Sie auf „In Safari öffnen“ — der Tracker öffnet sich in Safari und Sie bleiben angemeldet. Dort tippen Sie auf „Teilen“ (Quadrat mit Pfeil) → „Zum Home-Bildschirm“.',inAppOpen:'In Safari öffnen',inAppOld:'📲 Der Tracker ist in einer anderen App geöffnet (Gmail, WhatsApp, Instagram). Von hier aus kann das iPhone ihn nicht zum Home-Bildschirm hinzufügen. Tippen Sie auf „Link kopieren“, öffnen Sie Safari, fügen Sie den Link in die Adresszeile ein und öffnen Sie ihn. Dort tippen Sie auf „Teilen“ (Quadrat mit Pfeil) → „Zum Home-Bildschirm“.',inAppA:'📲 Der Tracker ist in einer anderen App geöffnet. Um ihn als App auf dem Handy zu installieren, tippen Sie auf „In Chrome öffnen“ — Sie bleiben angemeldet.',inAppOpenA:'In Chrome öffnen',installPc:'💻 Installieren Sie Health Tracker auf dem Computer — er öffnet sich dann in einem eigenen Fenster über ein Symbol, wie ein normales Programm.',install:'📲 Installieren Sie Health Tracker auf Ihrem Handy — er öffnet sich dann über ein Symbol, wie eine normale App.',installBtn:'Installieren',later:'Nicht jetzt',inAppCopy:'Link kopieren',inAppCopied:'Link kopiert — fügen Sie ihn in Safari ein',inAppCopiedA:'Link kopiert — fügen Sie ihn in Chrome ein',remindDenied:'🔔 Mitteilungen für den Tracker sind in den Einstellungen Ihres Handys blockiert. Erlauben Sie sie, um 30 Minuten nach dem Essen eine Erinnerung zu erhalten.',remindNoServer:'Der Erinnerungsdienst ist noch nicht eingerichtet. Bitte versuchen Sie es später.',notifTitle:'Wie fühlen Sie sich?',notifBody:'Seit Ihrer Mahlzeit{0} sind 30 Minuten vergangen. Tragen Sie Ihr Befinden im Tracker ein.',feelNow:'Wie fühlen Sie sich nach dem Essen? Wählen Sie ein Befinden und tippen Sie auf „Speichern“.',showPass:'Passwort anzeigen',hidePass:'Passwort verbergen',editName:'Namen ändern',askName:'Wie heißen Sie? Ihre Fachperson sieht diesen Namen.',helloAnon:'Gesundheitstracker',loading:'Wird geladen…',signIn:'Anmelden',signUp:'Registrieren',name:'Name',email:'E-Mail',password:'Passwort (mindestens 6 Zeichen)',
-  goIn:'Anmelden',goUp:'Konto erstellen',privacy:'Ihre Einträge sehen nur Sie und Ihre Fachperson.',checkMail:'Bestätigen Sie Ihre E-Mail',
+  forgot:'Passwort vergessen?',resetSent:'Wir haben einen Link an {0} gesendet. Öffnen Sie die E-Mail und tippen Sie auf den Link — hier öffnet sich ein Fenster für ein neues Passwort.',newPassTitle:'Neues Passwort',newPassNote:'Wählen Sie ein neues Passwort — mindestens 6 Zeichen.',newPassSave:'Passwort speichern',newPassOk:'Passwort geändert.',goIn:'Anmelden',goUp:'Konto erstellen',privacy:'Ihre Einträge sehen nur Sie und Ihre Fachperson.',checkMail:'Bestätigen Sie Ihre E-Mail',
   waitTxt:'Wir haben eine E-Mail an {0} gesendet. Öffnen Sie sie und klicken Sie auf den Bestätigungslink. Kommen Sie dann hierher zurück — Sie werden automatisch angemeldet.',back:'Zurück',
   signOut:'Abmelden',admin:'Admin',clients:'Klienten',myDiary:'Mein Tagebuch',backToClients:'← Zurück zu den Klienten',clientDiary:'Tagebuch: {0}',
   food:'Essen',drink:'Getränke',sport:'Bewegung',sleep:'Schlaf',stool:'Stuhl',
@@ -387,7 +451,7 @@ function applyTexts(){try{renderInApp();}catch(e){}
   $('aName').placeholder='';$('aGo').textContent=t(authMode==='up'?'goUp':'goIn');
   $('helloTxt').textContent=S.user?t('hello',[S.name||S.user.email]):t('helloAnon');
 }
-function show(which){['loading','authBox','waitBox','app'].forEach(id=>$(id).classList.toggle('hidden',id!==which));try{placeInApp();}catch(e){}
+function show(which){if(recovering&&which!=='recBox')which='recBox';['loading','authBox','waitBox','recBox','app'].forEach(id=>$(id).classList.toggle('hidden',id!==which));try{placeInApp();}catch(e){}
   $('outBtn').classList.toggle('hidden',!S.user);$('nameBtn').classList.toggle('hidden',!S.user);$('clientsBtn').classList.toggle('hidden',!S.admin);
   $('supportBtn').classList.toggle('hidden',!S.user);$('supportBtn').dataset.tt=S.admin?'spInbox':'spTitle';applyTexts();}
 
@@ -622,6 +686,25 @@ $('aGo').onclick=async()=>{
 $('aEye').onclick=()=>{const i=$('aPass'),on=i.type==='password';i.type=on?'text':'password';const b=$('aEye');b.classList.toggle('on',on);b.dataset.tt=on?'hidePass':'showPass';b.title=t(b.dataset.tt);b.setAttribute('aria-label',b.title);
   b.innerHTML=on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><line x1="3" y1="3" x2="21" y2="21"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';i.focus();};
 $('aPass').onkeydown=e=>{if(e.key==='Enter')$('aGo').click();};
+/* «Забыли пароль?»: письмо со ссылкой; по ссылке Supabase присылает PASSWORD_RECOVERY → окно «Новый пароль» (22 дек 2026) */
+$('aForgot').onclick=async()=>{
+  const email=$('aEmail').value.trim();$('aInfo').classList.add('hidden');
+  if(!/^\S+@\S+\.\S+$/.test(email)){$('aEmail').focus();return aFail(t('errEmail'));}
+  $('aErr').classList.add('hidden');$('aForgot').disabled=true;
+  try{const r=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+    if(r.error)return aFail(t('errGeneric',[r.error.message]));
+    $('aInfo').textContent=t('resetSent',[email]);$('aInfo').classList.remove('hidden');
+  }finally{$('aForgot').disabled=false;}
+};
+$('rGo').onclick=async()=>{
+  const password=$('rPass').value;if(password.length<6){$('rErr').textContent=t('errPass');$('rErr').classList.remove('hidden');return;}
+  $('rGo').disabled=true;
+  try{const r=await sb.auth.updateUser({password});
+    if(r.error){$('rErr').textContent=t('errGeneric',[r.error.message]);$('rErr').classList.remove('hidden');return;}
+    recovering=false;alert(t('newPassOk'));const s=(await sb.auth.getSession()).data.session;current=undefined;onSession(s);
+  }finally{$('rGo').disabled=false;}
+};
+$('rPass').onkeydown=e=>{if(e.key==='Enter')$('rGo').click();};
 // после регистрации пробуем войти каждые 15 с — как только почта подтверждена, вход происходит сам
 function startWait(email,password){waitCreds={email,password};$('waitTxt').textContent=t('waitTxt',[email]);show('waitBox');clearInterval(waitTimer);waitTimer=setInterval(tryWait,15000);}
 async function tryWait(){if(!waitCreds||document.hidden)return;const r=await sb.auth.signInWithPassword(waitCreds);if(!r.error){clearInterval(waitTimer);waitCreds=null;}}
@@ -867,6 +950,7 @@ function rtGet(){try{const m=document.cookie.match(/(?:^|;\s*)hh_rt=([^;]+)/);re
 function rtSet(t){try{document.cookie='hh_rt='+encodeURIComponent(t)+'; Max-Age=2592000; Path=/; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');}catch(e){}}
 function rtClear(){try{document.cookie='hh_rt=; Max-Age=0; Path=/; SameSite=Lax';}catch(e){}}
 sb.auth.onAuthStateChange((ev,session)=>{
+  if(ev==='PASSWORD_RECOVERY'){recovering=true;show('recBox');return;}
   if(session&&session.refresh_token)rtSet(session.refresh_token);
   curRT=(session&&session.refresh_token)||null;
   if(ev==='SIGNED_OUT')rtClear();
