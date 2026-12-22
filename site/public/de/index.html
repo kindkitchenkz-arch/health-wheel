@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BIO-HACKER.ONE — Gesundheit mit persönlichem Ansatz</title>
+<title>BIO-HACKER.ONE – Gesundheit mit persönlichem Ansatz</title>
 <meta name="description" content="Individuelle Beratungen und Begleitung zu Ernährung und Lebensstil. Der Test „Gesundheitsrad“.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -291,7 +291,7 @@ $('lSend').addEventListener('click',async()=>{
   const now=new Date().toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
   try{
     const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({access_key:FORM_KEY,subject:`Beratungsanfrage (DE) — ${nm}`,from_name:'BIO-HACKER.ONE',
+      body:JSON.stringify({access_key:FORM_KEY,subject:`Beratungsanfrage (DE) – ${nm}`,from_name:'BIO-HACKER.ONE',
         message:`Name: ${nm}\n\nTelefon: ${ph}\n\nZiele: ${goals||"nicht angegeben"}\n\nDatum der Anfrage: ${now}\n\nSprache: Deutsch`})});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.success) throw new Error(j.message||r.status);

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BIO-HACKER.ONE — health with a personal approach</title>
+<title>BIO-HACKER.ONE – health with a personal approach</title>
 <meta name="description" content="Individual consultations and coaching on nutrition and lifestyle. The Health Wheel test.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -106,7 +106,7 @@ button:disabled{opacity:.7}
   <div class="brand"><span>BIO-HACKER.ONE</span><span class="lang"><b>EN</b><a href="/" hreflang="ru">RU</a><a href="/de/" hreflang="de">DE</a></span></div>
   <div class="in">
     <h1>Transform your health with a personal approach</h1>
-    <p>Our goal is not just to relieve symptoms, but to find their root cause, restore the body's balance and support its optimal functioning, so that your body doesn't distract you from what matters in life. You will have a diet and lifestyle based on scientific evidence and a deep understanding of the body's biochemistry — ones that support health, beauty and high energy.</p>
+    <p>Our goal is not just to relieve symptoms, but to find their root cause, restore the body's balance and support its optimal functioning, so that your body doesn't distract you from what matters in life. You will have a diet and lifestyle based on scientific evidence and a deep understanding of the body's biochemistry – ones that support health, beauty and high energy.</p>
     <a class="btn" href="#zayavka">Book a consultation</a>
   </div>
 </header>
@@ -161,10 +161,10 @@ button:disabled{opacity:.7}
       <ul class="dots">
         <li><b>A personal clinical approach</b>Review of your blood tests, symptoms and the body's functional state. Working on the root causes of inflammation and imbalances.</li>
         <li><b>Understanding nutrition as the foundation of health, energy and beauty</b>A deep understanding of the role of macro- and micronutrients, vitamins and minerals, their bioavailability and best combinations.</li>
-        <li><b>Building a healthy diet</b>The skill of eating a balanced diet every day, tailored to your needs, without complicated calculations — and reducing dietary toxic load.</li>
-        <li><b>Other key health factors</b>Biorhythms, sleep and recovery, physical activity, stress management, food hygiene and safety — explained and adjusted step by step to improve your well-being.</li>
+        <li><b>Building a healthy diet</b>The skill of eating a balanced diet every day, tailored to your needs, without complicated calculations – and reducing dietary toxic load.</li>
+        <li><b>Other key health factors</b>Biorhythms, sleep and recovery, physical activity, stress management, food hygiene and safety – explained and adjusted step by step to improve your well-being.</li>
         <li><b>A 14-day detox menu</b>Balanced and tasty recipes that support your health and the body's natural detox processes.</li>
-        <li><b>An online health diary with daily personal support</b>Nutrition, water intake, sleep and physical activity — building lasting habits and a stable system of caring for your health.</li>
+        <li><b>An online health diary with daily personal support</b>Nutrition, water intake, sleep and physical activity – building lasting habits and a stable system of caring for your health.</li>
         <li><b>Ongoing professional support</b>Constant contact, answers to your questions, support and personal recommendations at every stage.</li>
       </ul>
       <hr>
@@ -225,8 +225,8 @@ button:disabled{opacity:.7}
 
     <div class="block">
       <h3>Professional approach</h3>
-      <p><b>Science-based</b> — grounded in current scientific evidence, biochemistry and physiology.</p>
-      <p><b>Systemic</b> — seeing health as an interconnected system, not a set of separate symptoms.</p>
+      <p><b>Science-based</b> – grounded in current scientific evidence, biochemistry and physiology.</p>
+      <p><b>Systemic</b> – seeing health as an interconnected system, not a set of separate symptoms.</p>
     </div>
   </div>
 </section>
@@ -291,7 +291,7 @@ $('lSend').addEventListener('click',async()=>{
   const now=new Date().toLocaleString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
   try{
     const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({access_key:FORM_KEY,subject:`Consultation request (EN) — ${nm}`,from_name:'BIO-HACKER.ONE',
+      body:JSON.stringify({access_key:FORM_KEY,subject:`Consultation request (EN) – ${nm}`,from_name:'BIO-HACKER.ONE',
         message:`Name: ${nm}\n\nPhone: ${ph}\n\nGoals: ${goals||"not specified"}\n\nApplication date: ${now}\n\nLanguage: English`})});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.success) throw new Error(j.message||r.status);

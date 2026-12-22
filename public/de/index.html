@@ -385,7 +385,7 @@ function renderResult(){
   const z=zoneOf(pct);
   $('zPct').textContent=pct+'%';$('zPct').style.color=z.c;
   $('zName').textContent=z.name;$('zName').style.color=z.c;
-  $('zones').innerHTML=ZONES.map(x=>`<div class="zone${x===z?' cur':''}" style="--c:${x.c}"><b>${x.range} — ${x.name}</b><p>${x.d}</p></div>`).join('');
+  $('zones').innerHTML=ZONES.map(x=>`<div class="zone${x===z?' cur':''}" style="--c:${x.c}"><b>${x.range} – ${x.name}</b><p>${x.d}</p></div>`).join('');
   $('resList').innerHTML='';
   SECTIONS.forEach((s,i)=>{
     const sc=score(i), mx=maxOf(i), L=lvlOf(sc);
@@ -440,7 +440,7 @@ $('send').addEventListener('click',async()=>{
   $('send').disabled=true;$('sendTxt').textContent='Wird gesendet…';
   try{
     const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({access_key:FORM_KEY,subject:`Gesundheitsrad (DE) — ${nm}`,from_name:'Gesundheitsrad (DE)',message:reportText()})});
+      body:JSON.stringify({access_key:FORM_KEY,subject:`Gesundheitsrad (DE) – ${nm}`,from_name:'Gesundheitsrad (DE)',message:reportText()})});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.success) throw new Error(j.message||r.status);
     state.sent=true;save();

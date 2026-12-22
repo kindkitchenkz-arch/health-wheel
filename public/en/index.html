@@ -111,7 +111,7 @@ button:disabled{opacity:.7}
 <div class="wrap">
   <nav class="lang" aria-label="Language"><b>EN</b><a href="/" hreflang="ru">RU</a><a href="/de/" hreflang="de">DE</a></nav>
   <h1>Health Wheel</h1>
-  <p class="lead">The Health Wheel shows how balanced your diet and eating habits are, how healthy your lifestyle is, and how well your body's main systems work together — digestive, nervous, endocrine, and musculoskeletal.</p>
+  <p class="lead">The Health Wheel shows how balanced your diet and eating habits are, how healthy your lifestyle is, and how well your body's main systems work together – digestive, nervous, endocrine, and musculoskeletal.</p>
 
   <section id="intro" class="panel">
     <p class="axes" style="margin-bottom:20px">12 sections. Tick everything that applies to you. At the end you will see your wheel and can send an application.</p>
@@ -154,7 +154,7 @@ button:disabled{opacity:.7}
     <section class="panel send" id="sendBox">
       <div id="sendForm">
         <h2 style="margin-bottom:12px">Send your application with the questionnaire</h2>
-        <p class="sub">Please fill in your contact details — we will contact you to discuss your test results and give personal recommendations to improve your health and energy levels.</p>
+        <p class="sub">Please fill in your contact details – we will contact you to discuss your test results and give personal recommendations to improve your health and energy levels.</p>
         <label class="f up" for="name2">Full name *</label>
         <input class="f" id="name2" autocomplete="name" placeholder="Enter your name">
         <div class="err hidden" id="name2Err">Please enter your name</div>
@@ -235,10 +235,10 @@ const SECTIONS = [
     'I have never taken antibiotics without probiotic support for 1–2 months'
   ]},
   {title:'Esophagus & Stomach', short:'Esophagus & Stomach', items:[
-    "I don't experience burning behind the breastbone — heartburn doesn't bother me",
-    "I don't feel pain or discomfort when swallowing — I swallow freely and without difficulty",
+    "I don't experience burning behind the breastbone – heartburn doesn't bother me",
+    "I don't feel pain or discomfort when swallowing – I swallow freely and without difficulty",
     "I don't burp air during or after meals",
-    "After eating I don't have a “lump in the throat” sensation — swallowing remains comfortable",
+    "After eating I don't have a “lump in the throat” sensation – swallowing remains comfortable",
     "I don't experience heartburn or acid reflux after eating",
     'I have no burning or pain in the upper abdomen on an empty stomach',
     "After eating I don't feel heaviness or food stagnation in the stomach",
@@ -246,18 +246,18 @@ const SECTIONS = [
   ]},
   {title:'Gallbladder', short:'Gallbladder', items:[
     "After fatty food I don't feel heaviness, pain, or discomfort in the right upper abdomen",
-    "I don't get a bitter taste in my mouth — neither in the morning nor after eating",
+    "I don't get a bitter taste in my mouth – neither in the morning nor after eating",
     "I don't experience nausea or gagging after fried, fatty, or heavy food",
     'My skin is clear. No rashes on face and body',
-    'My skin, tongue, and the whites of my eyes have a normal color — without yellowness',
+    'My skin, tongue, and the whites of my eyes have a normal color – without yellowness',
     "After eating I don't feel bloating, distension, or pronounced discomfort",
     'Food, including fatty food, digests easily, without a feeling of stagnation',
     'My vision in twilight and darkness remains good'
   ]},
   {title:'Bowel Movements', short:'Bowel Movements', items:[
-    'I have a bowel movement every day — regularly, without delays',
+    'I have a bowel movement every day – regularly, without delays',
     'I have a bowel movement at the same time each day',
-    'My stool is soft and well-formed — not dry, not lumpy',
+    'My stool is soft and well-formed – not dry, not lumpy',
     'My stool is not loose',
     'Bowel movements happen without pain, burning, or cramps',
     "I don't notice blood in my stool or on the paper",
@@ -282,7 +282,7 @@ const SECTIONS = [
     'I have a habit of spending active weekends (walks, trips, activities)',
     "I don't have excess weight",
     'I can climb stairs without severe shortness of breath',
-    "I watch my posture, and my back feels good — I don't experience pain or discomfort in my lower or upper back"
+    "I watch my posture, and my back feels good – I don't experience pain or discomfort in my lower or upper back"
   ]},
   {title:'Stress', short:'Stress', items:[
     'I feel calm throughout the day, even under heavy load',
@@ -299,7 +299,7 @@ const SECTIONS = [
     'I wake up rested and full of energy',
     'I fall asleep easily, without long “thinking in bed”',
     "I don't wake up at night",
-    'My sleep is regular — I go to bed and get up at about the same time',
+    'My sleep is regular – I go to bed and get up at about the same time',
     'My bedroom is dark, cool, and comfortable',
     "I don't need caffeine to wake up and function",
     "I don't have chronic fatigue or constant sleep deprivation"
@@ -385,7 +385,7 @@ function renderResult(){
   const z=zoneOf(pct);
   $('zPct').textContent=pct+'%';$('zPct').style.color=z.c;
   $('zName').textContent=z.name;$('zName').style.color=z.c;
-  $('zones').innerHTML=ZONES.map(x=>`<div class="zone${x===z?' cur':''}" style="--c:${x.c}"><b>${x.range} — ${x.name}</b><p>${x.d}</p></div>`).join('');
+  $('zones').innerHTML=ZONES.map(x=>`<div class="zone${x===z?' cur':''}" style="--c:${x.c}"><b>${x.range} – ${x.name}</b><p>${x.d}</p></div>`).join('');
   $('resList').innerHTML='';
   SECTIONS.forEach((s,i)=>{
     const sc=score(i), mx=maxOf(i), L=lvlOf(sc);
@@ -407,12 +407,12 @@ const LEVELS=[
   {max:2,name:'Critical deficit (0-2)',c:'var(--z1)',d:'Critical deficit. This is a sign that the balance in your body is disrupted and it is worth taking a deeper look at your overall health. Act consistently and gently. It is important to start making changes and, if needed, consult a specialist.'},
   {max:4,name:'Needs attention (3-4)',c:'var(--z2)',d:'Attention zone. This is a signal to pay attention to this part of the wheel. This may be exactly where your body needs support. Start with the basics, observe changes regularly, and support yourself without excessive strictness.'},
   {max:6,name:'Moderate (5-6)',c:'var(--z3)',d:'Moderate level of balance. There is a foundation and an understanding of the principles, but stability or regularity is lacking. Choose 1–2 specific steps to strengthen this area and implement them gradually over the coming weeks.'},
-  {max:8,name:'Balanced (7-8)',c:'var(--z4)',d:'This area is balanced. The axis is in good shape — your habits are stable, and you feel both inner and outer balance. Maintain the level you have achieved, refine the details, and help your other areas align to this example.'}
+  {max:8,name:'Balanced (7-8)',c:'var(--z4)',d:'This area is balanced. The axis is in good shape – your habits are stable, and you feel both inner and outer balance. Maintain the level you have achieved, refine the details, and help your other areas align to this example.'}
 ];
 const lvlOf=sc=>LEVELS.find(l=>sc<=l.max)||LEVELS[LEVELS.length-1];
 const level=sc=>lvlOf(sc).name;
 const ZONES=[
-  {min:90,range:'90–100%',name:'Optimum',c:'var(--z5)',d:'Harmony of body and habits. You manage your resources, and prevention pays off — high energy and long-term health'},
+  {min:90,range:'90–100%',name:'Optimum',c:'var(--z5)',d:'Harmony of body and habits. You manage your resources, and prevention pays off – high energy and long-term health'},
   {min:70,range:'70–90%',name:'Conscious health',c:'var(--z4)',d:'A healthy lifestyle is built into your daily life. There are minor flaws, but balance is maintained'},
   {min:50,range:'50–70%',name:'Conditional norm',c:'var(--z3)',d:'The appearance of health with hidden deficits and imbalance. Chaotic nutrition, stress, irregularity. Time to build a stable foundation'},
   {min:30,range:'30–50%',name:'Imbalance and depletion',c:'var(--z2)',d:'Fatigue, poor sleep, weight fluctuations, GI problems. Your lifestyle partially supports health, but resources are declining. It is important to start changes in time'},
@@ -440,7 +440,7 @@ $('send').addEventListener('click',async()=>{
   $('send').disabled=true;$('sendTxt').textContent='Sending…';
   try{
     const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({access_key:FORM_KEY,subject:`Health Wheel (EN) — ${nm}`,from_name:'Health Wheel (EN)',message:reportText()})});
+      body:JSON.stringify({access_key:FORM_KEY,subject:`Health Wheel (EN) – ${nm}`,from_name:'Health Wheel (EN)',message:reportText()})});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.success) throw new Error(j.message||r.status);
     state.sent=true;save();
