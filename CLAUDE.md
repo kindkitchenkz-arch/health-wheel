@@ -27,6 +27,7 @@
 - Зона bio-hacker.one в Cloudflare добавлена, но не активна (nameservers не сменить) — не используется.
 
 ## Английские версии (16 дек 2026)
+- 24 дек 2026 (так попросила пользователь): форма «Пройти тест» на bio-hacker.one ведёт на свой адрес `/nutrition-wheel{,-kz,-en,-de}/?name=…&phone=…`, а не на healthwheel…workers.dev.
 - Анкета EN: `public/en/index.html` → https://healthwheel.biohacker.workers.dev/en/ (тексты из старого `nutrition-wheel-en.tsx`; свой ключ localStorage `health-wheel-en:v1`; телефон — международный, свободный ввод, минимум 7 цифр; тема письма «Health Wheel (EN) — имя»).
 - Сайт EN: `site/public/en/index.html` → https://bio-hacker.one/en/ (картинки `../img/`; тема письма «Consultation request (EN) — имя»; карточка колеса ведёт на `/en/` анкеты).
 - Переключатель «EN | RU» вверху на всех четырёх страницах. `/nutrition-wheel-en` → анкета EN.
