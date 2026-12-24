@@ -464,7 +464,7 @@ $('wForm').addEventListener('submit',e=>{
   const nm=$('wName').value.trim(), ph=$('wPhone').value, d=phoneDigits(ph);
   const ok=[need(d.length>=7,'wPhone'),need(!!nm,'wName')].every(Boolean);
   if(!ok) return;
-  location.href='https://healthwheel.biohacker.workers.dev/de/?name='+encodeURIComponent(nm)+'&phone='+encodeURIComponent(ph.trim());
+  location.href='/nutrition-wheel-de/?name='+encodeURIComponent(nm)+'&phone='+encodeURIComponent(ph.trim());
 });
 </script>
 <script>(function(){var S='button,.btn,a.btn,[role=button],[role=radio],[role=checkbox],.opt,.tab,input[type=submit]';document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest(S);if(!b||b.disabled)return;b.classList.add('is-pressed');var t0=Date.now();function up(){document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);setTimeout(function(){b.classList.remove('is-pressed')},Math.max(0,220-(Date.now()-t0)))}document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)},{passive:true})})();</script>
