@@ -244,7 +244,7 @@ footer a{color:var(--green)}
   <div class="in">
     <div class="brand"><a href="/tracker/" id="homeLink" class="tkhome">BIO-HACKER.ONE</a></div>
     <div class="hbtns">
-      <select class="hb ico" id="langBtn" aria-label="Language"><option value="ru">RU</option><option value="en">EN</option><option value="de">DE</option></select>
+      <select class="hb ico" id="langBtn" aria-label="Language"><option value="kz">KZ</option><option value="ru">RU</option><option value="en">EN</option><option value="de">DE</option></select>
       <button class="hb ico hidden" id="supportBtn" data-tt="spTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="spdot hidden" id="supportDot"></span></button>
       <button class="hb ico hidden" id="clientsBtn" data-tt="admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></button>
       <button class="hb ico out hidden" id="outBtn" data-tt="signOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></button>
@@ -417,11 +417,52 @@ Object.assign(T.de,{spTitle:'Support',spInbox:'Support-Anfragen',spTeam:'BIO-HAC
  spLoadErr:'Der Verlauf konnte nicht geladen werden. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.',spSendErr:'Senden fehlgeschlagen. Bitte erneut versuchen.',
  spOpen:'Offen',spAll:'Alle',spNew:'Neu',spDone:'Erledigt',spMarkDone:'Als erledigt markieren',spReopen:'Wieder öffnen',
  spNone:'Noch keine Anfragen',spBack:'Zurück zu den Anfragen',spClient:'Kunde',spYou:'Sie'});
-let lang=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ru'||q==='de'){try{localStorage.setItem('hh-lang',q)}catch(e){}return q;}try{const s=localStorage.getItem('hh-lang');if(s==='en'||s==='ru'||s==='de')return s;}catch(e){}const n=navigator.language||'';return n.startsWith('ru')?'ru':n.startsWith('de')?'de':'en';})();
+/* ---------- казахский (KZ, 2 янв 2027) ---------- */
+T.kz={tagline:'Денсаулықты жақсартуға апаратын күнделікті әрекеттер. Біздің мақсатымыз – ағзаның тепе-теңдігін қалпына келтіріп, оның жұмысын жақсарту, сонда дене өмірлік мақсаттарыңыздан алаңдатпай, керісінше сізді қолдайды.',
+  hello:'Сәлем, {0}!',remindOff:'🔔 Тамақтан кейін 30 минуттан соң көңіл-күйіңізді белгілеуді еске салайық па?',remindSteps:'🔔 Тамақтан 30 минут өткен соң еске салу қосымшада жұмыс істейді. Трекер әлі «Басты экранда» болмаса – «Бөлісу» → «Басты экранға» түймесін басыңыз. Егер бар болса – оны белгішеден ашыңыз.',remindOn:'🔔 Тамақтан 30 минут өткен соң көңіл-күйді белгілеу туралы еске салу келеді',remindTurnOn:'Қосу',remindTurnOff:'Өшіру',
+  inApp:'📲 Трекер басқа қосымшаның ішінде ашылды (Gmail, WhatsApp, Instagram). Мұнда iPhone оны «Басты экранға» қоса алмайды. «Safari-де ашу» түймесін басыңыз – трекер Safari-де ашылады, кіру сақталады. Сонда «Бөлісу» (жебесі бар шаршы) → «Басты экранға» басыңыз.',inAppOpen:'Safari-де ашу',
+  inAppOld:'📲 Трекер басқа қосымшаның ішінде ашылды (Gmail, WhatsApp, Instagram). Мұнда iPhone оны «Басты экранға» қоса алмайды. «Сілтемені көшіру» түймесін басыңыз, Safari-ді ашып, сілтемені мекенжай жолына қойып, ашыңыз. Сонда «Бөлісу» (жебесі бар шаршы) → «Басты экранға» басыңыз.',
+  inAppA:'📲 Трекер басқа қосымшаның ішінде ашылды. Оны телефонға қосымша ретінде орнату үшін «Chrome-да ашу» түймесін басыңыз – кіру сақталады.',inAppOpenA:'Chrome-да ашу',
+  installPc:'💻 Health Tracker-ді компьютерге орнатыңыз – ол кәдімгі бағдарлама сияқты белгішеден өз терезесінде ашылады.',install:'📲 Health Tracker-ді телефонға орнатыңыз – ол кәдімгі қосымша сияқты белгішеден ашылады.',installBtn:'Орнату',later:'Кейін',
+  inAppCopy:'Сілтемені көшіру',inAppCopied:'Сілтеме көшірілді – оны Safari-ге қойыңыз',inAppCopiedA:'Сілтеме көшірілді – оны Chrome-ға қойыңыз',
+  remindDenied:'🔔 Трекер хабарландырулары телефон параметрлерінде тыйым салынған. Тамақтан 30 минут өткен соң еске салу алу үшін оларға рұқсат беріңіз.',remindNoServer:'Еске салу қызметі әлі бапталмаған. Кейінірек көріңіз.',
+  notifTitle:'Көңіл-күйіңіз қалай?',notifBody:'Тамақтан кейін 30 минут өтті{0}. Көңіл-күйіңізді трекерде белгілеңіз.',feelNow:'Тамақтан кейін өзіңізді қалай сезінесіз? Сезімді таңдап, «Сақтау» түймесін басыңыз.',
+  showPass:'Құпиясөзді көрсету',hidePass:'Құпиясөзді жасыру',editName:'Атын өзгерту',askName:'Атыңыз кім? Оны маманыңыз көреді.',helloAnon:'Денсаулық трекері',loading:'Жүктелуде…',
+  signIn:'Кіру',signUp:'Тіркелу',name:'Аты',email:'Пошта',password:'Құпиясөз (кемінде 6 таңба)',
+  forgot:'Құпиясөзді ұмыттыңыз ба?',resetSent:'{0} мекенжайына сілтемесі бар хат жіберілді. Хатты ашып, сілтемені басыңыз – мұнда жаңа құпиясөз терезесі ашылады.',newPassTitle:'Жаңа құпиясөз',newPassNote:'Жаңа құпиясөз ойлап табыңыз – кемінде 6 таңба.',newPassSave:'Құпиясөзді сақтау',newPassOk:'Құпиясөз өзгертілді.',goIn:'Кіру',goUp:'Тіркелгі жасау',privacy:'Жазбаларыңызды тек сіз және маманыңыз көреді.',checkMail:'Поштаңызды растаңыз',
+  waitTxt:'{0} мекенжайына хат жібердік. Оны ашып, растау сілтемесін басыңыз. Содан кейін осында оралыңыз – кіру өздігінен болады.',back:'Артқа',
+  signOut:'Шығу',admin:'Әкімші',clients:'Клиенттер',myDiary:'Менің күнделігім',backToClients:'← Клиенттер тізіміне',clientDiary:'Күнделік: {0}',
+  food:'Тамақ',drink:'Сусындар',sport:'Спорт',sleep:'Ұйқы',stool:'Үлкен дәрет',
+  foodTitle:'Тамақтану күнделігі',drinkTitle:'Су және басқа сусындар',sportTitle:'Дене белсенділігі',sleepTitle:'Ұйқы',stoolTitle:'Үлкен дәрет',
+  addfood:'Тамақ қосу',adddrink:'Сусын қосу',addsport:'Белсенділік қосу',addsleep:'Ұйқы қосу',addstool:'Жазба қосу',cancel:'Болдырмау',
+  date:'Күні',time:'Уақыты',foodDesc:'Не жедіңіз (қысқаша) және/немесе тағамның суреті',foodPh:'мыс. Авокадо тост',photo:'Тағамның суреті',choosePhoto:'Сурет таңдау',removePhoto:'Суретті алып тастау',
+  feelFood:'Тамақтан кейінгі сезім (30–60 минуттан соң)',pick:'Таңдаңыз немесе өз нұсқаңызды жазыңыз',ownVariant:'Өз нұсқаңызды енгізу',ownPh:'Өз нұсқаңызды жазыңыз',comment:'Түсініктеме (міндетті емес)',commentPh:'Қосымша жазбалар…',
+  save:'Сақтау',add:'Қосу',saving:'Сақталуда…',volume:'Көлемі (мл)',drinkName:'Сусын',activity:'Белсенділік түрі',minutes:'Ұзақтығы (мин)',feelSport:'Кейінгі сезім',
+  wakeDate:'Күні (оянған күніңіз)',bed:'Ұйықтауға жаттым',wake:'Тұрдым',quality:'Ұйқы сапасы (1–5)',q1:'Мазасыз',q5:'Терең және қалпына келтіретін',
+  nocturia:'Түнде кіші дәретке шығу',was:'Болды',wasNot:'Болмады',consistency:'Консистенциясы',chooseCons:'Консистенцияны таңдаңыз',pain:'Ауырсыну',painYes:'Ауырсыну: бар',painNo:'Ауырсыну: жоқ',yes:'Иә',no:'Жоқ',
+  empty:'Әзірге жазба жоқ. «{0}» түймесін басыңыз.',emptyView:'Бұл бөлімде клиенттің әзірге жазбасы жоқ.',min:'{0} мин',ml:'{0} мл',
+  waterToday:'Бүгін ішілді: {0} мл (су: {1} мл)',slept:'{0} сағ {1} мин',del:'Жазбаны жою керек пе?',delBtn:'Жою',edit:'Өзгерту',
+  needFood:'Не жегеніңізді жазыңыз немесе сурет қосыңыз',needVal:'Бұл өрісті толтырыңыз',needDrink:'Сусынды таңдаңыз («Сусын» өрісі қызылмен белгіленген)',needMl:'Көлемін мл-мен көрсетіңіз (өріс қызылмен белгіленген)',needAct:'Белсенділік түрін таңдаңыз (өріс қызылмен белгіленген)',needCons:'Консистенцияны таңдаңыз (өріс қызылмен белгіленген)',errSave:'Сақтау мүмкін болмады. Интернетті тексеріп, қайталап көріңіз.',
+  errDb:'Трекер базасы әлі бапталмаған (Supabase-те tracker/schema.sql орындау керек).',errLogin:'Пошта немесе құпиясөз қате.',errNotConfirmed:'Пошта әлі расталмаған – хатты ашып, сілтемені басыңыз.',
+  errEmail:'Поштаны тексеріңіз',errPass:'Құпиясөз – кемінде 6 таңба',errName:'Атыңызды жазыңыз',errExists:'Бұл пошта тіркелген – кіріңіз.',errGeneric:'Қате: {0}',
+  noClients:'Әзірге клиенттер жоқ.',thNoc:'Түнде дәретханаға',thFood:'Тамақ',thFeel:'Сезім',thDrink:'Сусын',thType:'Түрі',thDur:'Ұзақтығы',thWell:'Көңіл-күй',thBed:'Жатты',thWake:'Оянды',thQual:'Сапасы',thCons:'Консистенциясы',thComment:'Түсініктеме',thSchedule:'Кесте (ұйқы уақыты)',thPhoto:'Сурет',thAct:'Белсенділік',thStool:'Уақыты / Консистенциясы / Ауырсыну',trackerName:'Денсаулық трекері',project:'жобасы',rights:'© '+new Date().getFullYear()+' Барлық құқықтар қорғалған',
+  woke:'Түнде оянды',entries:'жазбалар: {0}',lastEntry:'соңғысы: {0}',never:'жазба жоқ',you:'сіз',
+  presets:{feelFood:['Жеңілдік / тұрақты қуат','Ұйқышылдық / бас тұманданады','Әлсіздік / қуаттың төмендеуі','Асқазанда ауырлық','Іштің кебуі / шұрылдау','Түйілу / спазм','Жүрек айну'],
+   drink:['Су','Шай','Кофе','Шырын','Сүт','Смузи','Басқа'],sport:['Йога','Серуен','Жүгіру','Бассейн','Күш жаттығулары'],
+   feelSport:['Денеде жеңілдік','Жағымды шаршау','Тұрақты қуат / сергектік','Әлсіреу немесе қатты шаршау','Жүрек айну / бас айналу','Бұлшықеттің дірілі немесе ауыр тыныс'],
+   cons:['Өте қатты, шығуы қиын','Тығыз, «шұжық» тәрізді','Қалыпты, жұмсақ, пішінді','Жұмсақ, ботқа тәрізді','Сұйық / су сияқты']},
+  locale:(()=>{try{return /M\d/.test(new Date(2026,11,5).toLocaleDateString('kk-KZ',{month:'long'}))?'ru-RU':'kk-KZ'}catch(e){return 'ru-RU'}})(),
+  spTitle:'Қолдау',spInbox:'Қолдауға өтініштер',spTeam:'BIO-HACKER.ONE қолдау қызметі',
+  spIntro:'Сәлеметсіз бе! Сұрағыңыз бар ма немесе бірдеңе жұмыс істемей ме? Не болғанын жазыңыз – осында жауап береміз. Скриншот тіркеуге болады.',
+  spPh:'Хабарламаңыз…',spAttach:'Скриншот тіркеу',spRemove:'Алып тастау',spSend:'Жіберу',spShowShot:'Скриншотты көрсету',
+  spLoadErr:'Хат алмасуды жүктеу мүмкін болмады. Интернетті тексеріп, қайталап көріңіз.',spSendErr:'Жіберу мүмкін болмады. Қайталап көріңіз.',
+  spOpen:'Ашық',spAll:'Барлығы',spNew:'Жаңа',spDone:'Шешілді',spMarkDone:'Шешілді деп белгілеу',spReopen:'Қайта ашу',
+  spNone:'Әзірге өтініштер жоқ',spBack:'Өтініштерге оралу',spClient:'Клиент',spYou:'Сіз'};
+let lang=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='kk')q='kz';if(q==='kz'||q==='en'||q==='ru'||q==='de'){try{localStorage.setItem('hh-lang',q)}catch(e){}return q;}try{const s=localStorage.getItem('hh-lang');if(s==='kz'||s==='en'||s==='ru'||s==='de')return s;}catch(e){}const n=navigator.language||'';return n.startsWith('kk')?'kz':n.startsWith('ru')?'ru':n.startsWith('de')?'de':'en';})();
 const t=(k,a=[])=>String(T[lang][k]??k).replace(/\{(\d)\}/g,(_,i)=>a[i]??'');
 const P=k=>T[lang].presets[k];
 // готовый вариант показываем на текущем языке, даже если записан на другом
-function showPreset(group,v){if(!v)return '';for(const l of ['ru','en','de']){const i=T[l].presets[group].indexOf(v);if(i>=0)return P(group)[i];}return v;}
+function showPreset(group,v){if(!v)return '';for(const l of ['ru','en','de','kz']){const i=T[l].presets[group].indexOf(v);if(i>=0)return P(group)[i];}return v;}
 
 /* ---------- состояние ---------- */
 const KINDS=['food','drink','sport','sleep','stool'];
@@ -443,11 +484,11 @@ const fmtShort=d=>d.toLocaleDateString(T[lang].locale,{day:'numeric',month:'shor
 
 /* ---------- отрисовка ---------- */
 function applyTexts(){try{renderInApp();}catch(e){}
-  document.documentElement.lang=lang;
-  document.title=({ru:'Трекер здоровья',en:'Health tracker',de:'Gesundheitstracker'}[lang])+' – BIO-HACKER.ONE';
+  document.documentElement.lang=lang==='kz'?'kk':lang;
+  document.title=({ru:'Трекер здоровья',en:'Health tracker',de:'Gesundheitstracker',kz:'Денсаулық трекері'}[lang])+' – BIO-HACKER.ONE';
   document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
   document.querySelectorAll('[data-tt]').forEach(el=>{el.title=t(el.dataset.tt);el.setAttribute('aria-label',t(el.dataset.tt));});
-  $('langBtn').value=lang;$('langBtn').title={ru:'Язык',en:'Language',de:'Sprache'}[lang];
+  $('langBtn').value=lang;$('langBtn').title={ru:'Язык',en:'Language',de:'Sprache',kz:'Тіл'}[lang];
   $('aName').placeholder='';$('aGo').textContent=t(authMode==='up'?'goUp':'goIn');
   $('helloTxt').textContent=S.user?t('hello',[S.name||S.user.email]):t('helloAnon');
 }
@@ -807,7 +848,7 @@ function syncReminder(e){try{
   const food=(x.food||'').trim();const what=food?` (${quote(food.length>40?food.slice(0,40)+'…':food)})`:'';
   sb.from('hh_reminders').upsert({id:e.id,at:at.toISOString(),title:t('notifTitle'),body:t('notifBody',[what]),url:'/tracker/?feel='+e.id,sent_at:null},{onConflict:'user_id,id'}).then(r=>{if(r.error)console.warn('reminder',r.error.message);});
 }catch(err){console.warn('reminder',err);}}
-const quote=s=>lang==='ru'?'«'+s+'»':lang==='de'?'„'+s+'“':'“'+s+'”';
+const quote=s=>lang==='ru'||lang==='kz'?'«'+s+'»':lang==='de'?'„'+s+'“':'“'+s+'”';
 function openFeelFromUrl(){
   const id=new URLSearchParams(location.search).get('feel');if(!id||!S.user||S.viewing)return;
   history.replaceState(null,'',location.pathname);
